@@ -107,9 +107,9 @@ export const properties: Property[] = [
     hospitablePropertyId: "2351088",
     geo: { latitude: 35.97, longitude: -83.92 },
     reviews: {
-      count: 150,
+      count: 154,
       average: 4.96,
-      asOf: "November 2026",
+      asOf: "December 2026",
       excerpts: [
         {
           text: "Location is outstanding for access to the old city and downtown. Apartment is well appointed/stocked, clean and easy to access. I would recommend it to anyone interested in exploring Knoxville’s attractions and dining/cocktail/entertainment options.",
@@ -222,9 +222,9 @@ export const properties: Property[] = [
     hospitablePropertyId: "2351089",
     geo: { latitude: 35.97, longitude: -83.92 },
     reviews: {
-      count: 65,
-      average: 5.0,
-      asOf: "November 2026",
+      count: 68,
+      average: 4.99,
+      asOf: "December 2026",
       excerpts: [
         {
           text: "We really loved this place! Plenty of room to spread out, and the two bedrooms with king beds were great. We hung out in the living room and enjoyed some foosball. Excellent location, walkable to all kinds of great restaurants and activities.",
@@ -342,9 +342,9 @@ export const properties: Property[] = [
     hospitablePropertyId: "2351090",
     geo: { latitude: 35.96, longitude: -83.9 },
     reviews: {
-      count: 49,
+      count: 52,
       average: 5.0,
-      asOf: "November 2026",
+      asOf: "December 2026",
       excerpts: [
         {
           text: "This was the perfect spot for our Knoxville trip! 5 minutes from Neyland Stadium and downtown. Extremely clean, and all around beautiful air bnb. Would 100% recommend!",
@@ -415,9 +415,9 @@ export const properties: Property[] = [
     hospitablePropertyId: "2351092",
     geo: { latitude: 35.97, longitude: -83.92 },
     reviews: {
-      count: 39,
+      count: 40,
       average: 4.97,
-      asOf: "November 2026",
+      asOf: "December 2026",
       excerpts: [
         {
           text: "Wonderful space! The high ceilings really made it feel spacious. The brick walls really absorbed outside noise. Great amenities and very comfortable.",
