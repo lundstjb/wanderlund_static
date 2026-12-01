@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Property } from "../data/properties";
 import {
+  guideSchema,
   jsonLdString,
   managementServiceSchema,
   organizationSchema,
@@ -110,6 +111,28 @@ describe("managementServiceSchema", () => {
       "Routine Inspections",
       "Financial Reporting",
     ]);
+  });
+});
+
+describe("guideSchema", () => {
+  const guide = {
+    slug: "vols-game-day",
+    title: "Vols Game Day",
+    description: "Where to stay and park.",
+    published: new Date("2026-12-01T00:00:00Z"),
+  };
+
+  it("builds an Article published by Wanderlund", () => {
+    const schema = guideSchema(guide);
+    expect(schema["@type"]).toBe("Article");
+    expect(schema.url).toBe("https://www.wanderlund.com/guides/vols-game-day/");
+    expect(schema.publisher).toEqual({ "@id": "https://www.wanderlund.com/#organization" });
+  });
+
+  it("uses the publish date as modified date until the guide is updated", () => {
+    expect(guideSchema(guide).dateModified).toBe("2026-12-01");
+    const updated = guideSchema({ ...guide, updated: new Date("2027-01-15T00:00:00Z") });
+    expect(updated.dateModified).toBe("2027-01-15");
   });
 });
 

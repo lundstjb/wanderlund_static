@@ -52,3 +52,25 @@ describe("llmsFull", () => {
     expect(llmsFull([inactive])).not.toContain("Hidden Flat");
   });
 });
+
+describe("guides in llms.txt", () => {
+  const guide = {
+    slug: "vols-game-day",
+    title: "Vols Game Day",
+    description: "Where to stay and park for a game at Neyland Stadium.",
+    audience: "guest" as const,
+  };
+
+  it("leaves the section out when there are no guides", () => {
+    expect(llmsSummary([base])).not.toContain("## Guides");
+  });
+
+  it("lists guides by audience in both versions", () => {
+    const owner = { ...guide, slug: "owner-guide", title: "Owner Guide", audience: "owner" as const };
+    for (const text of [llmsSummary([base], [guide, owner]), llmsFull([base], [guide, owner])]) {
+      expect(text).toContain("For guests visiting Knoxville:");
+      expect(text).toContain("[Vols Game Day](https://www.wanderlund.com/guides/vols-game-day/)");
+      expect(text).toContain("For Knoxville property owners:");
+    }
+  });
+});

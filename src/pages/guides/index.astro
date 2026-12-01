@@ -1,0 +1,145 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import { publishedGuides, type Guide } from "../../lib/guides";
+
+const guides = await publishedGuides();
+const sections: { heading: string; intro: string; items: Guide[] }[] = [
+  {
+    heading: "Visiting Knoxville",
+    intro: "Game days, neighborhoods and weekends, from people who host here.",
+    items: guides.filter((g) => g.data.audience === "guest"),
+  },
+  {
+    heading: "For property owners",
+    intro: "How short-term rental management works in Knoxville.",
+    items: guides.filter((g) => g.data.audience === "owner"),
+  },
+].filter((s) => s.items.length > 0);
+
+const dateLabel = (d: Date) =>
+  d.toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+---
+
+<Layout
+  title="Knoxville Guides"
+  description="Local guides from Wanderlund for visiting Knoxville, TN and for owners considering short-term rental management."
+>
+  <Header />
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h1>Knoxville Guides</h1>
+          <p>Practical local knowledge for guests and property owners.</p>
+        </div>
+
+        {
+          sections.length === 0 && (
+            <p class="empty">
+              Our first guides are on the way. In the meantime,{" "}
+              <a href="/properties/">browse our properties</a> or{" "}
+              <a href="/contact/">get in touch</a>.
+            </p>
+          )
+        }
+
+        {
+          sections.map((section) => (
+            <div class="guide-group">
+              <h2>{section.heading}</h2>
+              <p class="group-intro">{section.intro}</p>
+              <ul class="guide-list">
+                {section.items.map((guide) => (
+                  <li>
+                    <a href={`/guides/${guide.id}/`} class="guide-card">
+                      <h3>{guide.data.title}</h3>
+                      <p>{guide.data.description}</p>
+                      <span class="guide-date">
+                        {dateLabel(guide.data.updated ?? guide.data.published)}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .section-header {
+    margin-bottom: 4rem;
+    text-align: center;
+  }
+
+  .section-header p,
+  .empty {
+    font-size: 1.15rem;
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .empty a {
+    color: var(--accent-text);
+    text-decoration: underline;
+  }
+
+  .guide-group + .guide-group {
+    margin-top: 5rem;
+  }
+
+  .group-intro {
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+  }
+
+  .guide-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+  }
+
+  .guide-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    height: 100%;
+    padding: 2rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text-primary);
+    transition: border-color 0.2s ease;
+  }
+
+  .guide-card:hover {
+    border-color: var(--accent);
+  }
+
+  .guide-card p {
+    color: var(--text-secondary);
+    flex: 1;
+  }
+
+  .guide-date {
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+  }
+
+  @media (max-width: 480px) {
+    .guide-list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

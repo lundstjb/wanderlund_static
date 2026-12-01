@@ -1,5 +1,9 @@
 ---
 import { Home } from "lucide-astro";
+import { publishedGuides } from "../lib/guides";
+
+// The Guides link appears once the first guide is published.
+const hasGuides = (await publishedGuides()).length > 0;
 ---
 
 <header class="header">
@@ -16,6 +20,7 @@ import { Home } from "lucide-astro";
         <li>
           <a href="/services/">For Owners</a>
         </li>
+        {hasGuides && <li><a href="/guides/">Guides</a></li>}
         <li><a href="/about/">About</a></li>
         <li>
           <a href="/contact/">Contact</a>
@@ -47,6 +52,7 @@ import { Home } from "lucide-astro";
         <li>
           <a href="/services/">For Owners</a>
         </li>
+        {hasGuides && <li><a href="/guides/">Guides</a></li>}
         <li><a href="/about/">About</a></li>
         <li>
           <a href="/contact/">Contact</a>

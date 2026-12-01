@@ -1,3 +1,9 @@
+---
+import { publishedGuides } from "../lib/guides";
+
+const hasGuides = (await publishedGuides()).length > 0;
+---
+
 <footer class="footer">
   <div class="container">
     <div class="footer-grid">
@@ -17,6 +23,13 @@
           <li>
             <a href="/services/">For Owners</a>
           </li>
+          {
+            hasGuides && (
+              <li>
+                <a href="/guides/">Guides</a>
+              </li>
+            )
+          }
           <li>
             <a href="/about/">About Us</a>
           </li>

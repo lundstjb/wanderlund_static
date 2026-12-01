@@ -1,0 +1,141 @@
+---
+import { render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import { publishedGuides, type Guide } from "../../lib/guides";
+import { guideSchema } from "../../lib/schema";
+
+export async function getStaticPaths() {
+  const guides = await publishedGuides();
+  return guides.map((guide) => ({ params: { slug: guide.id }, props: { guide } }));
+}
+
+const { guide } = Astro.props as { guide: Guide };
+const { title, description, audience, published, updated } = guide.data;
+const { Content } = await render(guide);
+
+const dateLabel = (d: Date) =>
+  d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+
+const cta =
+  audience === "guest"
+    ? {
+        heading: "Stay with us in Knoxville",
+        text: "Hand-picked homes in Old City, downtown and South Knoxville, with direct booking.",
+        href: "/properties/",
+        label: "Browse properties",
+      }
+    : {
+        heading: "Own a property in Knoxville?",
+        text: "We manage a deliberately small number of homes so each one gets real attention.",
+        href: "/contact/",
+        label: "Talk to us about management",
+      };
+---
+
+<Layout
+  title={title}
+  description={description}
+  jsonLd={guideSchema({ slug: guide.id, title, description, published, updated })}
+>
+  <Header />
+
+  <main>
+    <article class="section">
+      <div class="container guide">
+        <a href="/guides/" class="back">All guides</a>
+        <h1>{title}</h1>
+        <p class="meta">
+          {updated ? `Updated ${dateLabel(updated)}` : `Published ${dateLabel(published)}`}
+        </p>
+
+        <div class="prose">
+          <Content />
+        </div>
+
+        <aside class="cta">
+          <h2>{cta.heading}</h2>
+          <p>{cta.text}</p>
+          <a href={cta.href} class="btn btn-primary">{cta.label}</a>
+        </aside>
+      </div>
+    </article>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .guide {
+    max-width: 760px;
+  }
+
+  .back {
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+  }
+
+  h1 {
+    margin-top: 1.5rem;
+  }
+
+  .meta {
+    color: var(--text-secondary);
+    margin: 1rem 0 3rem;
+  }
+
+  .prose :global(h2) {
+    margin: 3rem 0 1rem;
+  }
+
+  .prose :global(h3) {
+    margin: 2rem 0 0.75rem;
+  }
+
+  .prose :global(p),
+  .prose :global(ul),
+  .prose :global(ol) {
+    margin-bottom: 1.25rem;
+  }
+
+  .prose :global(ul),
+  .prose :global(ol) {
+    padding-left: 1.5rem;
+  }
+
+  .prose :global(li) {
+    margin-bottom: 0.5rem;
+  }
+
+  .prose :global(a) {
+    color: var(--accent-text);
+    text-decoration: underline;
+  }
+
+  .prose :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.5rem;
+  }
+
+  .prose :global(th),
+  .prose :global(td) {
+    text-align: left;
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cta {
+    margin-top: 4rem;
+    padding: 2.5rem;
+    border-radius: var(--radius);
+    background: var(--bg-secondary);
+  }
+
+  .cta p {
+    margin: 1rem 0 1.5rem;
+  }
+</style>

@@ -1,0 +1,83 @@
+# PR guard, part 2: Claude reviews each PR against PRODUCT.md and the SEO rules.
+#
+# Posts one summary comment. It never approves, merges or pushes.
+
+name: Claude review
+
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review, reopened]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: PR number to review
+        required: true
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+  id-token: write
+
+concurrency:
+  group: claude-review-${{ github.event.pull_request.number || inputs.pr_number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    # Skip drafts and PRs from forks (secrets aren't available there anyway).
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.pull_request.draft == false &&
+       github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Check out the PR's code
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr checkout "$PR_NUMBER"
+
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          prompt: |
+            REPO: ${{ github.repository }}
+            PR NUMBER: ${{ env.PR_NUMBER }}
+
+            You are reviewing a pull request for wanderlund.com, the website of a small
+            short-term rental management firm in Knoxville, TN. Read PRODUCT.md and
+            DESIGN.md first; they are the rules. Then read the diff with
+            `gh pr diff ${{ env.PR_NUMBER }}` and open any changed files you need.
+
+            Check, in this order:
+            1. Accuracy. PRODUCT.md forbids made-up reviews, ratings, owner results,
+               occupancy or revenue figures, and portfolio counts. Flag any specific
+               Wanderlund claim that isn't already in the repo or marked as
+               {{FILL: ...}}. Flag public facts (event dates, venue names, distances)
+               that look wrong or have no source.
+            2. Placeholders. List every remaining {{FILL: ...}} so the owner knows
+               exactly what to supply. These block the build by design.
+            3. Search and AI discovery. Unique title and meta description of a
+               sensible length, one h1, descriptive headings, internal links to
+               property pages or /services/, alt text on images, valid JSON-LD that
+               matches the visible page, llms.txt kept in step with new pages.
+            4. Audience. Guest content should lead toward booking; owner content
+               toward the contact page. Voice should match the existing copy.
+            5. Anything broken: dead links, layout or widget regressions, private
+               data (guest names, exact addresses, private feedback) in public files.
+
+            Post ONE comment with `gh pr comment ${{ env.PR_NUMBER }} --body-file <file>`:
+            a one-line verdict, then "Must fix", "Owner to supply", and
+            "Suggestions" sections (omit empty ones). Be specific and brief. Do not
+            push commits, approve, or merge.
+          claude_args: |
+            --allowedTools "Read,Glob,Grep,Write,Bash(gh pr diff:*),Bash(gh pr view:*),Bash(gh pr comment:*)"

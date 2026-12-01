@@ -1,0 +1,132 @@
+# Monthly visibility report: link check, Lighthouse scores, AI crawler visits
+# (if a Google Cloud key is set up), a search check and content-gap ideas,
+# summarized by Claude in one GitHub issue.
+
+name: Visibility report
+
+on:
+  schedule:
+    - cron: "11 15 3 * *" # 3rd of the month, 10:11 AM Eastern
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  id-token: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      HAS_GCP: ${{ secrets.GCP_SA_KEY != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci && npm run build
+
+      - run: mkdir -p .agent
+
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --root-dir ${{ github.workspace }}/dist
+            --accept "200..=299,403,429"
+            --max-concurrency 8
+            --no-progress
+            "dist/**/*.html"
+          output: .agent/links.md
+          format: markdown
+          fail: false
+
+      - name: Lighthouse on the live site
+        id: lighthouse
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          urls: |
+            https://www.wanderlund.com/
+            https://www.wanderlund.com/properties/
+            https://www.wanderlund.com/properties/jackson-flat-old-city-knoxville/
+            https://www.wanderlund.com/services/
+          runs: 1
+          uploadArtifacts: false
+          temporaryPublicStorage: false
+
+      - name: Save Lighthouse scores
+        env:
+          MANIFEST: ${{ steps.lighthouse.outputs.manifest }}
+        run: |
+          echo "$MANIFEST" | jq -r '.[] | "\(.url): performance \(.summary.performance), accessibility \(.summary.accessibility), best practices \(.summary["best-practices"]), SEO \(.summary.seo)"' > .agent/lighthouse.txt \
+            || echo "Lighthouse did not return scores." > .agent/lighthouse.txt
+
+      - name: Google Cloud sign-in (optional)
+        if: env.HAS_GCP == 'true'
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - name: AI crawler report (optional)
+        if: env.HAS_GCP == 'true'
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Run crawler report
+        run: |
+          if [ "$HAS_GCP" = "true" ]; then
+            python3 scripts/crawler_report.py --days 30 > .agent/crawlers.txt 2>&1 || echo "Crawler report failed." >> .agent/crawlers.txt
+          else
+            echo "Not set up: add a GCP_SA_KEY secret (see docs/agents.md) to include AI crawler visits." > .agent/crawlers.txt
+          fi
+
+      - name: Write the report
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          prompt: |
+            Write this month's visibility report for wanderlund.com, a small short-term
+            rental management firm in Knoxville, TN with two audiences: guests booking
+            stays and owners looking for a manager (see PRODUCT.md).
+
+            Inputs already gathered in .agent/: links.md (broken links in the built
+            site), lighthouse.txt (scores for key live pages, 0 to 1), crawlers.txt
+            (AI crawler visits from hosting logs, last 30 days).
+
+            Also do this yourself:
+            1. Search check. Run WebSearch for each of these and note whether
+               wanderlund.com appears and which sites do:
+               - vacation rental near Neyland Stadium
+               - Old City Knoxville Airbnb
+               - short-term rental management Knoxville
+               - Airbnb property manager Knoxville TN
+            2. Content gaps. Compare what those results answer with the pages in
+               src/pages/ and src/content/guides/ and the topics in
+               docs/guides-backlog.md. Suggest up to 5 new guide topics that aren't
+               already covered or queued, each with the audience and the search it
+               targets.
+            3. Coming up. Find Knoxville events in the next 60 days likely to drive
+               stays (UT home games, big concerts, festivals, conventions) from pages
+               you fetch, with dates and source links. Never guess a date.
+
+            Write the report to .agent/report.md in this order: a three-line summary
+            of what needs attention; Broken links (or "None"); Lighthouse (flag any
+            score under 0.9); AI crawlers; Search check; Content ideas (as a
+            Markdown checklist the owner can copy into docs/guides-backlog.md);
+            Coming up. Be brief and specific. Don't change any other file.
+          claude_args: |
+            --allowedTools "Read,Write,Glob,Grep,WebSearch,WebFetch"
+
+      - name: File the issue
+        run: |
+          test -s .agent/report.md || { echo "No report written." >&2; exit 1; }
+          gh label create "agent: report" -R "$GITHUB_REPOSITORY" --color BB924E --force >/dev/null
+          gh issue create -R "$GITHUB_REPOSITORY" \
+            --title "Visibility report: $(date -u +'%B %Y')" \
+            --label "agent: report" \
+            --body-file .agent/report.md

@@ -11,6 +11,26 @@ const CONTACT = `## Contact
 - Phone: +1 (865) 712-1490
 - Email: wanderlundventures@gmail.com`;
 
+/** A published guide, as listed in llms.txt. */
+export interface LlmsGuide {
+  slug: string;
+  title: string;
+  description: string;
+  audience: "guest" | "owner";
+}
+
+/** "## Guides" section, or nothing when there are no published guides. */
+function guidesSection(guides: LlmsGuide[]): string {
+  if (guides.length === 0) return "";
+  const line = (g: LlmsGuide) => `- [${g.title}](${SITE}/guides/${g.slug}/): ${g.description}`;
+  const forGuests = guides.filter((g) => g.audience === "guest").map(line);
+  const forOwners = guides.filter((g) => g.audience === "owner").map(line);
+  const parts = ["## Guides"];
+  if (forGuests.length) parts.push(`For guests visiting Knoxville:\n\n${forGuests.join("\n")}`);
+  if (forOwners.length) parts.push(`For Knoxville property owners:\n\n${forOwners.join("\n")}`);
+  return parts.join("\n\n") + "\n\n";
+}
+
 function bathLabel(n: number): string {
   return `${n} bathroom${n === 1 ? "" : "s"}`;
 }
@@ -22,7 +42,7 @@ function bookingLine(p: Property): string {
 }
 
 /** Short llms.txt index: one line per active property plus service links. */
-export function llmsSummary(properties: Property[]): string {
+export function llmsSummary(properties: Property[], guides: LlmsGuide[] = []): string {
   const listings = properties
     .filter((p) => p.isActive)
     .map(
@@ -47,12 +67,12 @@ ${listings}
 - [Management Services](${SITE}/services/): Full-service short-term rental management for furnished residential properties in Knoxville. Covers Airbnb and VRBO listing management, dynamic pricing, guest services, turnover cleaning, routine inspections, and monthly financial reporting. Fees: a percentage management fee on the accommodation rate, a one-time onboarding fee, and a flat monthly supply fee.
 - [About](${SITE}/about/): A small, hands-on firm that limits how many properties it manages.
 
-${CONTACT}
+${guidesSection(guides)}${CONTACT}
 `;
 }
 
 /** Long-form llms-full.txt: full property details and service copy in one document. */
-export function llmsFull(properties: Property[]): string {
+export function llmsFull(properties: Property[], guides: LlmsGuide[] = []): string {
   const listings = properties
     .filter((p) => p.isActive)
     .map(
@@ -110,6 +130,6 @@ Source: ${SITE}/about/
 
 Wanderlund is a Knoxville-based firm that manages boutique vacation stays in the city's most desirable neighborhoods, concentrated in Old City and downtown. It is deliberately not a high-volume management company: it limits how many properties it represents so each one gets individual strategy and hands-on oversight, and it accepts properties that meet its standards for design, comfort, and local character. Its team is local, with people on the ground in Knoxville.
 
-${CONTACT}
+${guidesSection(guides)}${CONTACT}
 `;
 }
