@@ -1,0 +1,100 @@
+# Reviews refresher: on the 1st of each month, pull review counts and averages
+# from Hospitable into src/data/properties.ts and merge it automatically once
+# tests and the build pass. No AI involved; it's a plain script.
+#
+# Auto-merge is limited to PRs that touch only src/data/properties.ts, and is
+# skipped if a count falls or an average moves by more than 0.1. New
+# 5-star reviews are listed in the PR for you to feature by hand if you like.
+
+name: Reviews refresher
+
+on:
+  schedule:
+    - cron: "43 14 1 * *" # 1st of the month, 14:43 UTC (9:43 AM EST, 10:43 AM EDT)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: reviews-refresher
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Pull reviews from Hospitable
+        env:
+          HOSPITABLE_TOKEN: ${{ secrets.HOSPITABLE_TOKEN }}
+        run: |
+          node scripts/refresh-reviews.mjs --body-file "$RUNNER_TEMP/pr-body.md" --flag-file "$RUNNER_TEMP/flags.txt"
+          if [ -s "$RUNNER_TEMP/flags.txt" ]; then
+            echo "labels=agent: reviews" >> "$GITHUB_ENV"
+            echo "AUTO_MERGE=false" >> "$GITHUB_ENV"
+          else
+            echo "labels=agent: reviews, auto-merge-safe" >> "$GITHUB_ENV"
+            echo "AUTO_MERGE=true" >> "$GITHUB_ENV"
+          fi
+
+      - name: Check what changed
+        id: diff
+        run: |
+          changed=$(git diff --name-only)
+          echo "Changed: ${changed:-nothing}"
+          if [ -z "$changed" ]; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "$changed" != "src/data/properties.ts" ]; then
+            echo "Unexpected files changed, refusing to continue." >&2; exit 1
+          fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Test and build before opening the PR
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          npm test
+          node scripts/check-placeholders.mjs src
+          npm run build
+
+      - name: Open the PR
+        if: steps.diff.outputs.changed == 'true'
+        id: pr
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: agent/reviews-refresh
+          title: Refresh review counts from Hospitable
+          body-path: ${{ runner.temp }}/pr-body.md
+          commit-message: Refresh review counts from Hospitable
+          labels: ${{ env.labels }}
+          add-paths: src/data/properties.ts
+
+      - name: Start CI on the branch
+        if: steps.pr.outputs.pull-request-number
+        run: gh workflow run ci.yml -R "$GITHUB_REPOSITORY" --ref agent/reviews-refresh
+
+      # Tests and build already passed above. Merge now if main has no required
+      # checks; otherwise queue auto-merge to wait for the CI run started above.
+      # Skipped when the numbers look unusual (count fell or average swung).
+      - name: Merge
+        if: steps.pr.outputs.pull-request-number && env.AUTO_MERGE == 'true'
+        run: |
+          pr=${{ steps.pr.outputs.pull-request-number }}
+          files=$(gh pr diff "$pr" -R "$GITHUB_REPOSITORY" --name-only)
+          if [ "$files" != "src/data/properties.ts" ]; then
+            echo "PR touches more than properties.ts; leaving it for review." >&2; exit 1
+          fi
+          gh pr merge "$pr" -R "$GITHUB_REPOSITORY" --squash --delete-branch \
+            || gh pr merge "$pr" -R "$GITHUB_REPOSITORY" --squash --delete-branch --auto

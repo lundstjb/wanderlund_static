@@ -118,6 +118,34 @@ export function vacationRentalSchema(property: Property): JsonLd {
   };
 }
 
+export interface GuideSchemaInput {
+  slug: string;
+  title: string;
+  description: string;
+  published: Date;
+  updated?: Date;
+}
+
+/** Schema.org Article for a guide page, published by Wanderlund. */
+export function guideSchema(guide: GuideSchemaInput): JsonLd {
+  const url = absoluteUrl(`/guides/${guide.slug}/`);
+  const day = (d: Date) => d.toISOString().slice(0, 10);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline: guide.title,
+    description: guide.description,
+    url,
+    mainEntityOfPage: url,
+    datePublished: day(guide.published),
+    dateModified: day(guide.updated ?? guide.published),
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    about: { "@type": "City", name: "Knoxville, TN" },
+  };
+}
+
 /** Serialize JSON-LD for a <script> tag, escaping "<" so content cannot close the tag. */
 export function jsonLdString(data: JsonLd | JsonLd[]): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");

@@ -1,0 +1,45 @@
+# PR guard, part 1: tests, build and the placeholder check.
+#
+# Runs on every PR and push to main. Agent workflows also start it by hand
+# (workflow_dispatch) on their branches, because PRs opened with the built-in
+# GITHUB_TOKEN don't trigger other workflows on their own.
+#
+# Make the "checks" job a required status check on main (see docs/agents.md).
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Unit tests
+        run: npm test
+
+      - name: No unfilled placeholders
+        run: node scripts/check-placeholders.mjs src
+
+      - name: Build
+        run: npm run build

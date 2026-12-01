@@ -1,0 +1,153 @@
+# Guides writer: every other Monday, Claude drafts one guide from
+# docs/guides-backlog.md and opens a PR for you to review.
+#
+# Anything only you know is left as {{FILL: ...}}. CI stays red until those
+# are filled, so a draft can't go live by accident. Fill them by editing the
+# file on GitHub, or by commenting "@claude <the facts>" on the PR.
+#
+# Run it by hand from the Actions tab, optionally with a specific topic.
+
+name: Guides writer
+
+on:
+  schedule:
+    - cron: "17 13 * * 1" # Mondays 13:17 UTC (8:17 AM EST, 9:17 AM EDT); runs on even ISO weeks
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: Topic to write (leave blank for the next one in the backlog)
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+  id-token: write
+
+concurrency:
+  group: guides-writer
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Decide whether to run
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ $(( 10#$(date -u +%V) % 2 )) -ne 0 ]; then
+            echo "Odd week, skipping."; echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          open=$(gh pr list -R "$GITHUB_REPOSITORY" --label "agent: guide" --state open --json number --jq length)
+          if [ "$open" -ge 2 ]; then
+            echo "$open guide drafts already waiting for review, skipping."; echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          echo "run=true" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.run == 'true'
+        with:
+          node-version: 22
+          cache: npm
+
+      - if: steps.gate.outputs.run == 'true'
+        run: npm ci
+
+      - name: Draft the guide
+        if: steps.gate.outputs.run == 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          prompt: |
+            You are drafting one new guide for wanderlund.com, the site of a small
+            short-term rental management firm in Knoxville, TN. Today is the date
+            shown by the `date` in your environment; write for the months ahead.
+
+            Read first: PRODUCT.md (rules and audiences), DESIGN.md (voice),
+            docs/agentic-search-playbook.md (Phase 3 lists what the owner has
+            promised to supply), src/data/properties.ts (the homes and what is
+            already known about them), docs/guides-backlog.md, and every existing
+            guide in src/content/guides/.
+
+            Topic: ${{ inputs.topic || 'the first unchecked backlog item marked (next); otherwise the first unchecked item from whichever audience (guest or owner) has the fewest published guides' }}
+
+            Write ONE guide to src/content/guides/<short-kebab-slug>.md with this
+            frontmatter:
+              title: under 60 characters, the phrase someone would search for
+              description: 120 to 155 characters, plain and specific
+              audience: guest or owner
+              published: today's date (YYYY-MM-DD)
+            Then 700 to 1,200 words of Markdown, starting at h2 (the page adds the
+            h1). Answer the reader's question directly in the first paragraph; AI
+            assistants quote openings. Use short sections with question-style h2s
+            where natural, a small table where it genuinely helps, and links to
+            the relevant /properties/<slug>/ pages (guest) or /services/ and
+            /contact/ (owner).
+
+            Facts, the most important rule:
+            - Public facts (venues, distances between public places, event
+              schedules, city rules) must come from pages you fetched. Cite the
+              source as a normal Markdown link where a reader would want it.
+              If you can't confirm a fact, leave it out.
+            - Anything about Wanderlund or its homes that is NOT already stated in
+              src/data/properties.ts or PRODUCT.md must be a placeholder written
+              exactly as {{FILL: what the owner should supply}}, e.g.
+              {{FILL: walk time from Jackson Flat to Neyland Stadium}}.
+              This includes walk or drive times and distances from our homes
+              (unless stated in properties.ts), personal tips, parking
+              instructions, owner results, fees, how many properties Wanderlund
+              manages, and anything "we" did or recommend. Never
+              invent reviews, quotes, ratings, numbers or experiences.
+            - Never publish exact street addresses, guest names or private notes.
+
+            Then:
+            - Tick the topic in docs/guides-backlog.md as "- [x] ... (drafted YYYY-MM-DD)".
+            - Run `npm run build` and fix any error (the placeholder check is
+              expected to fail; that is fine and is not part of the build).
+            - Write .agent/pr-body.md: one paragraph on who the guide is for and
+              which searches it targets, then a checklist of every {{FILL: ...}}
+              with a line on what's needed, then the list of sources you used.
+            - Write .agent/pr-title.txt: "Guide draft: <title>".
+            Do not touch any other files.
+          claude_args: |
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Bash(npm run build),Bash(date:*),Bash(mkdir -p .agent)"
+
+      - name: Read PR text
+        if: steps.gate.outputs.run == 'true'
+        id: text
+        run: |
+          if [ ! -s .agent/pr-title.txt ] || [ ! -s .agent/pr-body.md ]; then
+            echo "The agent didn't finish a draft." >&2; exit 1
+          fi
+          echo "title=$(head -n1 .agent/pr-title.txt)" >> "$GITHUB_OUTPUT"
+          mv .agent/pr-body.md "$RUNNER_TEMP/pr-body.md"
+          rm -rf .agent
+
+      - name: Open the PR
+        if: steps.gate.outputs.run == 'true'
+        id: pr
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: agent/guide-${{ github.run_id }}
+          title: ${{ steps.text.outputs.title }}
+          body-path: ${{ runner.temp }}/pr-body.md
+          commit-message: ${{ steps.text.outputs.title }}
+          labels: "agent: guide"
+          add-paths: |
+            src/content/guides/*.md
+            docs/guides-backlog.md
+
+      # PRs opened with GITHUB_TOKEN don't trigger workflows, so start CI and the
+      # Claude review on the new branch explicitly.
+      - name: Start CI and review
+        if: steps.pr.outputs.pull-request-number
+        run: |
+          gh workflow run ci.yml -R "$GITHUB_REPOSITORY" --ref "agent/guide-${{ github.run_id }}"
+          gh workflow run claude-review.yml -R "$GITHUB_REPOSITORY" -f pr_number=${{ steps.pr.outputs.pull-request-number }}
