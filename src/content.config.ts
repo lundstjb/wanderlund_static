@@ -9,7 +9,8 @@ import { glob } from "astro/loaders";
 const guides = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/guides" }),
   schema: z.object({
-    title: z.string().max(70),
+    /** Under 60 so it fits in search results with " | Wanderlund" added. */
+    title: z.string().max(58),
     /** Meta description and card summary. */
     description: z.string().min(50).max(160),
     audience: z.enum(["guest", "owner"]),

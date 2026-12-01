@@ -2,14 +2,15 @@
 # from Hospitable into src/data/properties.ts and merge it automatically once
 # tests and the build pass. No AI involved; it's a plain script.
 #
-# Auto-merge is limited to PRs that touch only src/data/properties.ts. New
+# Auto-merge is limited to PRs that touch only src/data/properties.ts, and is
+# skipped if a count falls or an average moves by more than 0.1. New
 # 5-star reviews are listed in the PR for you to feature by hand if you like.
 
 name: Reviews refresher
 
 on:
   schedule:
-    - cron: "43 14 1 * *" # 1st of the month, 9:43 AM Eastern
+    - cron: "43 14 1 * *" # 1st of the month, 14:43 UTC (9:43 AM EST, 10:43 AM EDT)
   workflow_dispatch:
 
 permissions:
@@ -40,7 +41,15 @@ jobs:
       - name: Pull reviews from Hospitable
         env:
           HOSPITABLE_TOKEN: ${{ secrets.HOSPITABLE_TOKEN }}
-        run: node scripts/refresh-reviews.mjs --body-file "$RUNNER_TEMP/pr-body.md"
+        run: |
+          node scripts/refresh-reviews.mjs --body-file "$RUNNER_TEMP/pr-body.md" --flag-file "$RUNNER_TEMP/flags.txt"
+          if [ -s "$RUNNER_TEMP/flags.txt" ]; then
+            echo "labels=agent: reviews" >> "$GITHUB_ENV"
+            echo "AUTO_MERGE=false" >> "$GITHUB_ENV"
+          else
+            echo "labels=agent: reviews, auto-merge-safe" >> "$GITHUB_ENV"
+            echo "AUTO_MERGE=true" >> "$GITHUB_ENV"
+          fi
 
       - name: Check what changed
         id: diff
@@ -69,7 +78,7 @@ jobs:
           title: Refresh review counts from Hospitable
           body-path: ${{ runner.temp }}/pr-body.md
           commit-message: Refresh review counts from Hospitable
-          labels: "agent: reviews, auto-merge-safe"
+          labels: ${{ env.labels }}
           add-paths: src/data/properties.ts
 
       - name: Start CI on the branch
@@ -78,8 +87,9 @@ jobs:
 
       # Tests and build already passed above. Merge now if main has no required
       # checks; otherwise queue auto-merge to wait for the CI run started above.
+      # Skipped when the numbers look unusual (count fell or average swung).
       - name: Merge
-        if: steps.pr.outputs.pull-request-number
+        if: steps.pr.outputs.pull-request-number && env.AUTO_MERGE == 'true'
         run: |
           pr=${{ steps.pr.outputs.pull-request-number }}
           files=$(gh pr diff "$pr" -R "$GITHUB_REPOSITORY" --name-only)

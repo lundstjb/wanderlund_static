@@ -6,7 +6,7 @@ name: Visibility report
 
 on:
   schedule:
-    - cron: "11 15 3 * *" # 3rd of the month, 10:11 AM Eastern
+    - cron: "11 15 3 * *" # 3rd of the month, 15:11 UTC (10:11 AM EST, 11:11 AM EDT)
   workflow_dispatch:
 
 permissions:

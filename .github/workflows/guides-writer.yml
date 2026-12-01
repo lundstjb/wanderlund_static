@@ -11,7 +11,7 @@ name: Guides writer
 
 on:
   schedule:
-    - cron: "17 13 * * 1" # Mondays 8:17 AM Eastern (13:17 UTC); runs on even ISO weeks
+    - cron: "17 13 * * 1" # Mondays 13:17 UTC (8:17 AM EST, 9:17 AM EDT); runs on even ISO weeks
   workflow_dispatch:
     inputs:
       topic:
@@ -100,8 +100,10 @@ jobs:
               src/data/properties.ts or PRODUCT.md must be a placeholder written
               exactly as {{FILL: what the owner should supply}}, e.g.
               {{FILL: walk time from Jackson Flat to Neyland Stadium}}.
-              This includes personal tips, parking instructions, owner results,
-              fees, portfolio size, and anything "we" did or recommend. Never
+              This includes walk or drive times and distances from our homes
+              (unless stated in properties.ts), personal tips, parking
+              instructions, owner results, fees, how many properties Wanderlund
+              manages, and anything "we" did or recommend. Never
               invent reviews, quotes, ratings, numbers or experiences.
             - Never publish exact street addresses, guest names or private notes.
 

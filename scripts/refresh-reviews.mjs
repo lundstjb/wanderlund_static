@@ -63,6 +63,34 @@ export function updateReviewStats(source, slug, stats) {
   return source.slice(0, slugAt) + updated + source.slice(end);
 }
 
+/**
+ * Current count and average for a slug, or null if it has no reviews block.
+ * @param {string} source
+ * @param {string} slug
+ */
+export function readReviewStats(source, slug) {
+  const slugAt = source.indexOf(`slug: "${slug}"`);
+  if (slugAt === -1) return null;
+  const nextSlug = source.indexOf("slug: ", slugAt + 1);
+  const block = source.slice(slugAt, nextSlug === -1 ? undefined : nextSlug);
+  const m = block.match(/reviews:\s*\{\s*count:\s*(\d+),\s*average:\s*([\d.]+)/);
+  return m ? { count: Number(m[1]), average: Number(m[2]) } : null;
+}
+
+/**
+ * Reasons a refresh needs a human look before merging, or [] if it looks normal.
+ * Counts only grow, and averages move slowly; anything else suggests a data problem.
+ * @param {{ count: number, average: number }} before
+ * @param {{ count: number, average: number }} after
+ */
+export function sanityIssues(before, after) {
+  const issues = [];
+  if (after.count < before.count) issues.push(`count fell from ${before.count} to ${after.count}`);
+  if (Math.abs(after.average - before.average) > 0.1)
+    issues.push(`average moved from ${before.average} to ${after.average}`);
+  return issues;
+}
+
 /** Excerpt texts already shown for a slug, so they aren't suggested again. */
 function excerptTexts(source, slug) {
   const slugAt = source.indexOf(`slug: "${slug}"`);
@@ -89,6 +117,9 @@ async function main() {
   if (!token) throw new Error("Set HOSPITABLE_TOKEN");
   const bodyIdx = process.argv.indexOf("--body-file");
   const bodyFile = bodyIdx > -1 ? process.argv[bodyIdx + 1] : null;
+  const flagIdx = process.argv.indexOf("--flag-file");
+  const flagFile = flagIdx > -1 ? process.argv[flagIdx + 1] : null;
+  const problems = [];
 
   let source = readFileSync(DATA_FILE, "utf8");
   const asOf = monthLabel(new Date());
@@ -102,12 +133,17 @@ async function main() {
       lines.push(`- ${slug}: no rated reviews returned, left unchanged`);
       continue;
     }
-    const before = source;
+    const current = readReviewStats(source, slug);
+    if (!current) {
+      lines.push(`- ${slug}: not updated (no reviews block in ${DATA_FILE}); Hospitable has ${stats.average} from ${stats.count}`);
+      continue;
+    }
+    const issues = sanityIssues(current, stats);
+    problems.push(...issues.map((i) => `${slug}: ${i}`));
     source = updateReviewStats(source, slug, { ...stats, asOf });
     lines.push(
-      before === source && !source.includes(`slug: "${slug}"`)
-        ? `- ${slug}: not found in ${DATA_FILE}`
-        : `- ${slug}: ${stats.average} from ${stats.count} reviews`,
+      `- ${slug}: ${current.average} from ${current.count} -> ${stats.average} from ${stats.count}` +
+        (issues.length ? ` (check: ${issues.join("; ")})` : ""),
     );
 
     const shown = new Set(excerptTexts(source, slug));
@@ -123,6 +159,7 @@ async function main() {
 
   writeFileSync(DATA_FILE, source);
   console.log(lines.join("\n"));
+  if (flagFile && problems.length) writeFileSync(flagFile, problems.join("\n"));
 
   if (bodyFile) {
     const body = [
@@ -130,7 +167,9 @@ async function main() {
       "",
       ...lines,
       "",
-      "Only `count`, `average` and `asOf` changed. This PR merges itself once tests and the build pass.",
+      problems.length
+        ? `**Not merged automatically.** These changes are unusual, so please compare them with Airbnb and VRBO before merging:\n\n${problems.map((p) => `- ${p}`).join("\n")}`
+        : "Only `count`, `average` and `asOf` changed. This PR merges itself once tests and the build pass.",
       "",
       candidates.length
         ? "### New 5-star reviews you could feature\n\nNot added automatically. To feature one, copy it into the property's `excerpts` in `src/data/properties.ts`, or comment `@claude add the <property> review from <month> as an excerpt`.\n\n" +

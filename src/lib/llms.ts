@@ -25,7 +25,7 @@ function guidesSection(guides: LlmsGuide[]): string {
   const line = (g: LlmsGuide) => `- [${g.title}](${SITE}/guides/${g.slug}/): ${g.description}`;
   const forGuests = guides.filter((g) => g.audience === "guest").map(line);
   const forOwners = guides.filter((g) => g.audience === "owner").map(line);
-  const parts = ["## Guides"];
+  const parts = ["## Guides", `All guides: ${SITE}/guides/`];
   if (forGuests.length) parts.push(`For guests visiting Knoxville:\n\n${forGuests.join("\n")}`);
   if (forOwners.length) parts.push(`For Knoxville property owners:\n\n${forOwners.join("\n")}`);
   return parts.join("\n\n") + "\n\n";

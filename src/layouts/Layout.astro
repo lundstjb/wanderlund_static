@@ -12,6 +12,8 @@ interface Props {
   jsonLd?: Record<string, unknown>;
   /** Property shown on this page, for GA4 view_item and begin_checkout events. */
   analyticsItem?: AnalyticsItem;
+  /** Keep this page out of search results (e.g. an empty listing page). */
+  noindex?: boolean;
 }
 
 const {
@@ -20,6 +22,7 @@ const {
   image,
   jsonLd,
   analyticsItem,
+  noindex = false,
 } = Astro.props;
 
 const fullTitle = `${title} | Wanderlund`;
@@ -51,6 +54,7 @@ const schemas = jsonLd ? [organizationSchema(), jsonLd] : [organizationSchema()]
     <meta name="msvalidate.01" content="5CC3E23E99A765714BF540124305A559" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Wanderlund" />

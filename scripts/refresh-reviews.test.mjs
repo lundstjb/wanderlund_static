@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { monthLabel, summarize, updateReviewStats } from "./refresh-reviews.mjs";
+import { monthLabel, readReviewStats, sanityIssues, summarize, updateReviewStats } from "./refresh-reviews.mjs";
 
 const source = `export const properties = [
   {
@@ -55,5 +55,25 @@ describe("updateReviewStats", () => {
 describe("monthLabel", () => {
   it("formats month and year", () => {
     expect(monthLabel(new Date("2026-12-01T12:00:00Z"))).toBe("December 2026");
+  });
+});
+
+describe("readReviewStats", () => {
+  it("reads the current numbers", () => {
+    expect(readReviewStats(source, "a-flat")).toEqual({ count: 10, average: 4.9 });
+  });
+
+  it("returns null without a reviews block", () => {
+    expect(readReviewStats(source, "c-flat")).toBeNull();
+  });
+});
+
+describe("sanityIssues", () => {
+  it("accepts normal growth", () => {
+    expect(sanityIssues({ count: 150, average: 4.96 }, { count: 154, average: 4.95 })).toEqual([]);
+  });
+
+  it("flags a falling count or a big average swing", () => {
+    expect(sanityIssues({ count: 150, average: 4.96 }, { count: 40, average: 4.6 })).toHaveLength(2);
   });
 });
