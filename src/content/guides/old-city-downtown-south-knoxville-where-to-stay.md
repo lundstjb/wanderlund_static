@@ -46,7 +46,7 @@ South Knoxville sits across the Tennessee River from downtown and trades foot tr
 | Landmark | From our Old City homes | From SoKno 101 |
 |---|---|---|
 | Market Square | 10 min walk, 5 min drive | 5 min drive |
-| Covenant Health Park | 10 min walk, 5 min drive | 5 min drive |
+| Covenant Health Park | 5 min walk, 2 to 3 min drive | 5 min drive |
 | Neyland Stadium | 30 min walk, 5 min drive | 5 min drive |
 | Ijams Nature Center | 10 min drive | 5 min drive |
 
