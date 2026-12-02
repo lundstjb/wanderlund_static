@@ -39,7 +39,7 @@ We have no home inside the Market Square blocks. The nearest are in Old City, a 
 
 South Knoxville sits across the Tennessee River from downtown and trades foot traffic for open space. The Urban Wilderness, a network of trails and parks, runs through it, with [Ijams Nature Center](https://en.wikipedia.org/wiki/Ijams_Nature_Center) as its hub. [Visit Knoxville's South Knoxville guide](https://www.visitknoxville.com/blog/post/get-to-know-south-knoxville) covers the breweries, restaurants, mountain biking and riverfront parks.
 
-[SoKno 101](/properties/sokno-101/) is a two-story townhome with two bedrooms, two and a half baths and free parking for multiple cars. The listing promises "minutes away from all the action" without downtown parking or late-night noise. A guest review agrees: "It's not immediately walkable, but it's only a half a mile from a lot of great places to eat and hang out. It's quiet, comfortable." Plan on driving for most of what you do. On foot, Alliance Brewing, Earl's, South Coast Pizza and Redbud Kitchen are each about a 15 to 20 minute walk.
+[SoKno 101](/properties/sokno-101/) is a two-story townhome with two bedrooms, two and a half baths and free parking for multiple cars. The listing promises "minutes away from all the action" without downtown parking or late-night noise. A guest review agrees: "It's not immediately walkable, but it's only a half a mile from a lot of great places to eat and hang out. It's quiet, comfortable." Plan on driving for most of what you do. On foot, Alliance Brewing, Earl's, South Coast Pizza and Redbud Kitchen are each about a 10 to 15 minute walk.
 
 ## How far is each from the places you came for?
 
