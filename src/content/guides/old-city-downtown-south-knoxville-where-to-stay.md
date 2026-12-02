@@ -1,6 +1,6 @@
 ---
 title: "Where to Stay in Knoxville: Old City, Downtown or SoKno"
-description: "Old City, Market Square or South Knoxville? Walk and drive times from our homes, plus which neighborhood fits a bar crawl, a game day or a trail weekend."
+description: "Old City, Market Square or South Knoxville? Walk and drive times from our homes, plus which neighborhood fits a game day, a concert or a trail weekend."
 audience: guest
 published: 2026-12-02
 image:
@@ -10,7 +10,7 @@ image:
 
 ## Which Knoxville neighborhood should you stay in?
 
-Stay in Old City if you want to walk to dinner, a brewery or a show. Stay in South Knoxville (SoKno) if you want trails, a quieter street and free parking for several cars. Market Square, the heart of downtown, is about a 10-minute walk from our Old City homes: Jackson Flat, White Lily and Lily's Landing. In South Knoxville, we have SoKno 101.
+Stay in Old City if you want to walk to dinner, a brewery or a show. Stay in South Knoxville (SoKno) if you want trails and free parking for multiple cars. Guests describe the SoKno home as quiet. Market Square, the heart of downtown, is about a 10-minute walk from our Old City homes: Jackson Flat, White Lily and Lily's Landing. In South Knoxville, we have SoKno 101.
 
 ## Pick by the kind of trip
 
@@ -19,25 +19,25 @@ Stay in Old City if you want to walk to dinner, a brewery or a show. Stay in Sou
 | Dinner and drinks on foot, a Smokies or One Knox game | Old City | [Jackson Flat](/properties/jackson-flat-old-city-knoxville/), [White Lily](/properties/white-lily-old-city-knoxville/) |
 | A wedding or concert at the Mill & Mine, with no driving afterward | Old City | Any Old City home; [Lily's Landing](/properties/lilys-landing-old-city-knoxville/) if you want no stairs |
 | Mountain biking, hiking or paddling | South Knoxville | [SoKno 101](/properties/sokno-101/) |
-| A group of up to eight who want parking for several cars | South Knoxville | [SoKno 101](/properties/sokno-101/) |
+| A group of up to eight who want parking for multiple cars | South Knoxville | [SoKno 101](/properties/sokno-101/) |
 
 ## What is Old City like?
 
-Old City is the northeast corner of downtown, centered on Central Street and Jackson Avenue. It was a rail neighborhood in the 1850s, and its warehouses are now restaurants, bars, shops and loft condos. [Visit Knoxville's Old City itinerary](https://www.visitknoxville.com/blog/post/live-like-a-local-an-authentic-weekend-itinerary-in-knoxvilles-old-city/) lists breweries such as Balter Beerworks and Pretentious Craft Co., taprooms such as Pour and Barley's, brunch spots, coffee roasters, and the Mill & Mine concert venue.
+Old City is the northeast corner of downtown, centered on Central Street and Jackson Avenue. According to [Wikipedia](https://en.wikipedia.org/wiki/Old_City,_Knoxville), it grew up around the railroad in the 1800s, and its warehouses now hold restaurants, bars and shops. [Visit Knoxville's Old City itinerary](https://www.visitknoxville.com/blog/post/live-like-a-local-an-authentic-weekend-itinerary-in-knoxvilles-old-city/) covers the breweries, taprooms, brunch spots and coffee roasters, along with the Mill & Mine concert venue.
 
-All three of our Old City homes sit in converted historic buildings, and all three come with free parking. [Jackson Flat](/properties/jackson-flat-old-city-knoxville/) is in the JFG Flats building. [White Lily](/properties/white-lily-old-city-knoxville/) and [Lily's Landing](/properties/lilys-landing-old-city-knoxville/) are in the White Lily Building. Each sleeps six across two bedrooms.
+We have three homes in Old City, and each sleeps six across two bedrooms. [Jackson Flat](/properties/jackson-flat-old-city-knoxville/) is in the historic JFG Flats building and has free parking. [White Lily](/properties/white-lily-old-city-knoxville/) is a new, modern industrial condo with free parking. [Lily's Landing](/properties/lilys-landing-old-city-knoxville/) is a first-floor condo in the White Lily Building, with dedicated parking.
 
-Old City is also Knoxville's nightlife district, so the trade-off is noise on weekend nights. {{FILL: what you tell guests about weekend-night noise in Old City, and which of the three homes is quietest}}. One Lily's Landing guest wrote that "the brick walls really absorbed outside noise."
+Old City has the bars and breweries, so the trade-off is noise on weekend nights. {{FILL: what you tell guests about weekend-night noise in Old City, and which of the three homes is quietest}}. One Lily's Landing guest wrote that "the brick walls really absorbed outside noise."
 
 ## Is downtown within walking distance of Old City?
 
-Yes. Market Square is about a 10-minute walk, roughly half a mile, from our Old City homes. The square holds year-round outdoor events, including a farmers' market, an open-air Shakespeare production and a winter ice rink, according to [Wikipedia's Market Square entry](https://en.wikipedia.org/wiki/Market_Square,_Knoxville). Guests at Jackson Flat describe walking to Market Square and the restaurants around it, and getting to the University of Tennessee campus by bus or rideshare.
+Yes. Market Square is about a 10-minute walk, roughly half a mile, from our Old City homes. The square hosts outdoor events through the year; see [Wikipedia's Market Square entry](https://en.wikipedia.org/wiki/Market_Square,_Knoxville) for what it is known for. Guests at Jackson Flat describe walking to Market Square and the restaurants around it, and getting to the University of Tennessee campus by bus or rideshare.
 
-We have no home inside the Market Square blocks. For most guests that is a benefit: you get the downtown restaurants on foot and sleep a few blocks from the crowd.
+We have no home inside the Market Square blocks. The nearest are in Old City, a short walk away.
 
 ## What is South Knoxville like?
 
-South Knoxville sits across the Tennessee River from downtown and trades foot traffic for open space. The Urban Wilderness, a network of trails and parks, runs through it, with [Ijams Nature Center](https://en.wikipedia.org/wiki/Ijams_Nature_Center) as its hub (more than 14 miles of trails through former marble quarries, plus a quarry lake and river access). Sevier Avenue has the breweries and casual restaurants. [Visit Knoxville's South Knoxville guide](https://www.visitknoxville.com/blog/post/get-to-know-south-knoxville) names Printshop Beer Co., Alliance Brewing Company, Baker Creek Preserve for mountain biking, and Suttree Landing Park on the river.
+South Knoxville sits across the Tennessee River from downtown and trades foot traffic for open space. The Urban Wilderness, a network of trails and parks, runs through it, with [Ijams Nature Center](https://en.wikipedia.org/wiki/Ijams_Nature_Center) as its hub. [Visit Knoxville's South Knoxville guide](https://www.visitknoxville.com/blog/post/get-to-know-south-knoxville) covers the breweries, restaurants, mountain biking and riverfront parks.
 
 [SoKno 101](/properties/sokno-101/) is a two-story townhome with two bedrooms, two and a half baths and free parking for multiple cars. The listing promises "minutes away from all the action" without downtown parking or late-night noise. A guest review agrees: "It's not immediately walkable, but it's only a half a mile from a lot of great places to eat and hang out. It's quiet, comfortable." Plan on driving for most of what you do. {{FILL: the restaurants and coffee shops guests walk to from SoKno 101}}.
 
@@ -54,4 +54,4 @@ Old City is the closer base for Covenant Health Park, home of the Smokies and On
 
 ## Which should you book?
 
-Book [Jackson Flat](/properties/jackson-flat-old-city-knoxville/) or [White Lily](/properties/white-lily-old-city-knoxville/) for a weekend built around Old City dinners and Market Square. Pick White Lily if your group needs extra sleeping room: it has two king beds and a queen pull-out. Pick [Lily's Landing](/properties/lilys-landing-old-city-knoxville/) if stairs or remote work matter, since it is a first-floor unit with a remote work setup and dedicated parking. Book [SoKno 101](/properties/sokno-101/) if you are riding or hiking, if you are bringing up to eight people and several cars, or if you would rather leave the nightlife a short drive away.
+Book [Jackson Flat](/properties/jackson-flat-old-city-knoxville/) or [White Lily](/properties/white-lily-old-city-knoxville/) for a weekend built around Old City dinners and Market Square. Pick White Lily if you want two king beds, plus a queen pull-out. Pick [Lily's Landing](/properties/lilys-landing-old-city-knoxville/) if stairs or remote work matter, since it is a first-floor unit with a remote work setup and dedicated parking. Book [SoKno 101](/properties/sokno-101/) if you are riding or hiking, if you are bringing up to eight people and multiple cars, or if you would rather leave the nightlife a short drive away.
