@@ -27,7 +27,7 @@ Old City is the northeast corner of downtown, centered on Central Street and Jac
 
 We have three homes in Old City, and each sleeps six across two bedrooms. [Jackson Flat](/properties/jackson-flat-old-city-knoxville/) is in the historic JFG Flats building and has free parking. [White Lily](/properties/white-lily-old-city-knoxville/) is a new, modern industrial condo with free parking. [Lily's Landing](/properties/lilys-landing-old-city-knoxville/) is a first-floor condo in the White Lily Building, with dedicated parking.
 
-Old City has the bars and breweries, so the trade-off is noise on weekend nights. {{FILL: what you tell guests about weekend-night noise in Old City, and which of the three homes is quietest}}. One Lily's Landing guest wrote that "the brick walls really absorbed outside noise."
+Old City has the bars and breweries, so the trade-off is noise on weekend nights. Jackson Flat is probably the quietest of the three, because it sits away from the main strip of bars and restaurants. One Lily's Landing guest wrote that "the brick walls really absorbed outside noise."
 
 ## Is downtown within walking distance of Old City?
 
@@ -39,7 +39,7 @@ We have no home inside the Market Square blocks. The nearest are in Old City, a 
 
 South Knoxville sits across the Tennessee River from downtown and trades foot traffic for open space. The Urban Wilderness, a network of trails and parks, runs through it, with [Ijams Nature Center](https://en.wikipedia.org/wiki/Ijams_Nature_Center) as its hub. [Visit Knoxville's South Knoxville guide](https://www.visitknoxville.com/blog/post/get-to-know-south-knoxville) covers the breweries, restaurants, mountain biking and riverfront parks.
 
-[SoKno 101](/properties/sokno-101/) is a two-story townhome with two bedrooms, two and a half baths and free parking for multiple cars. The listing promises "minutes away from all the action" without downtown parking or late-night noise. A guest review agrees: "It's not immediately walkable, but it's only a half a mile from a lot of great places to eat and hang out. It's quiet, comfortable." Plan on driving for most of what you do. {{FILL: the restaurants and coffee shops guests walk to from SoKno 101}}.
+[SoKno 101](/properties/sokno-101/) is a two-story townhome with two bedrooms, two and a half baths and free parking for multiple cars. The listing promises "minutes away from all the action" without downtown parking or late-night noise. A guest review agrees: "It's not immediately walkable, but it's only a half a mile from a lot of great places to eat and hang out. It's quiet, comfortable." Plan on driving for most of what you do. On foot, Alliance Brewing, Earl's, South Coast Pizza and Redbud Kitchen are each about a 15 to 20 minute walk.
 
 ## How far is each from the places you came for?
 
@@ -50,7 +50,7 @@ South Knoxville sits across the Tennessee River from downtown and trades foot tr
 | Neyland Stadium | 30 min walk, 5 min drive | 5 min drive |
 | Ijams Nature Center | 10 min drive | 5 min drive |
 
-Old City is the closer base for Covenant Health Park, home of the Smokies and One Knox, and for the Mill & Mine. South Knoxville is the closer base for the trails. For Neyland Stadium the two are close to even. Guests at SoKno 101 wrote of being "5 minutes from Neyland Stadium and downtown," and a White Lily guest wrote that they "benefited so much from the proximity to the stadium." {{FILL: your game-day advice on parking and traffic for each home}}.
+Old City is the closer base for Covenant Health Park, home of the Smokies and One Knox, and for the Mill & Mine. South Knoxville is the closer base for the trails. For Neyland Stadium the two are close to even. Guests at SoKno 101 wrote of being "5 minutes from Neyland Stadium and downtown," and a White Lily guest wrote that they "benefited so much from the proximity to the stadium." On game day, we suggest guests take the shuttle buses or a rideshare instead of driving.
 
 ## Which should you book?
 
