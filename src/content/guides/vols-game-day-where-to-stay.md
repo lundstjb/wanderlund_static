@@ -1,6 +1,6 @@
 ---
 title: Where to Stay for Vols Game Day in Knoxville
-description: Old City is about 1.5 miles from Neyland Stadium, SoKno about 2. Rounded walk and drive times, shuttle details and parking for Vols home games.
+description: Old City is about 1.5 miles from Neyland Stadium, SoKno about 2. Rounded walk and drive times, shuttle options and parking for Vols home games.
 audience: guest
 published: 2026-12-02
 image:
@@ -20,7 +20,7 @@ Our three Old City homes (Jackson Flat, White Lily and Lily's Landing) are about
 | Old City homes | about 1.5 miles | about 30 minutes | about 5 minutes |
 | SoKno 101 | about 2 miles | about 35 minutes | about 5 minutes |
 
-Game-day traffic around the stadium is a different matter. {{FILL: what Wanderlund tells guests about game-day traffic and the best driving route from the Old City homes}}.
+Game-day traffic around the stadium is a different matter. {{FILL: what Wanderlund tells guests about game-day traffic, the best driving route from the Old City homes, and when to leave for a noon, afternoon and night kickoff}}.
 
 ## Which home fits which game-day plan?
 
@@ -37,19 +37,11 @@ All three Old City homes list free parking, and Lily's Landing lists dedicated p
 
 You can walk, ride a game-day shuttle, take a bus or call a rideshare. Walking is the 30-minute route above. A guest at Jackson Flat in October 2026 wrote of "short bus or rideshare rides over to campus."
 
-For the 2025 season, Knoxville Area Transit (KAT) ran game-day shuttles that began three hours before kickoff from the Old City, Market Square/Krutch Park and the Civic Coliseum. A round trip cost $10, bought in the KAT Transit app. KAT's three regular Saturday routes stop two blocks from the stadium, at James Agee Street and Cumberland Avenue, with a $2 day pass. Current fares and stops are on the [KAT site](https://www.katbus.com/).
-
-Rideshares drop off and pick up at the Hill. These details come from the [UT game-day notice for November 2025](https://www.utk.edu/news/2025/11/26/ut-to-celebrate-seniors-at-home-football-finale-against-vanderbilt/).
-
-## What time should you leave?
-
-Gates open two and a half hours before kickoff. For a 3:30 p.m. game in 2025, that meant 1 p.m. Vol Walk, the team's walk to the stadium from the Torchbearer statue in Circle Park, began at 1:05 p.m. {{FILL: the time Wanderlund suggests guests leave the Old City homes for a noon, afternoon and night kickoff}}.
-
-Tickets and parking passes are digital, and the university does not accept screenshots.
+Knoxville Area Transit (KAT) has run game-day shuttles from the Old City, Market Square and the Civic Coliseum, and its regular routes stop within two blocks of the stadium. Current fares, stops and start times are on the [KAT site](https://www.katbus.com/).
 
 ## Where do you park if you drive?
 
-Parking lots on campus opened at 7 a.m. for the 2025 finale. Limited paid public parking sat on Volunteer Boulevard West at $60 through ParkMobile. Downtown garages and lots charged $3 to $60, and metered spots cost $40. From 5 a.m., Peyton Manning Pass and Phillip Fulmer Way close to vehicles.
+Public parking, lot opening times and road closures near the stadium change each season. The City of Knoxville keeps the current details on its [UT game day traffic and parking page](https://www.knoxvilletn.gov/gameday).
 
 If you are staying with us, the simpler move is to leave the car where it is. All four homes list free parking, so you park once and take the shuttle, bus, rideshare or your feet to the stadium.
 
