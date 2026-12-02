@@ -44,8 +44,9 @@ Homes have rounded coordinates (about 1 km) in src/data/properties.ts under `geo
 3. Homes with identical coordinates (the Old City homes) share one figure. State it once for the group ("from our Old City homes") and list them together in the PR checklist. Do not repeat identical numbers home by home.
 4. Publish only the rounded figures, worded as estimates: "about a 30-minute walk" or "roughly 1.5 miles". Never "exactly" or to the minute.
 5. Because the home coordinates are rounded, the true figure can differ by up to 10 or so minutes on foot. Do not add advice about whether to walk or ride. State the walk and drive figures and let the reader choose.
-6. Game-day, event-night and rush-hour drive times cannot be computed. Do not state them. Write a placeholder for the owner's advice.
-7. Add every figure to the PR checklist under "Verify travel times" with the home, the landmark and the figure, so the owner can spot-check it in a map app.
+6. Leave out walk times over 45 minutes. Give the drive time only. Also leave out walk times for any route that crosses the Tennessee River or an interstate (for example from South Knoxville to downtown or campus), because a straight-line estimate does not follow the real route. In a table, show the drive figure alone.
+7. Game-day, event-night and rush-hour drive times cannot be computed. Do not state them. Write a placeholder for the owner's advice.
+8. Add every figure to the PR checklist under "Verify travel times" with the home, the landmark and the figure, so the owner can spot-check it in a map app.
 
 ## Never publish
 

@@ -43,6 +43,7 @@ Use plain Markdown: `![alt text](/images/...)`. For a Commons photo, add a line 
 
 ## Choosing
 
+- Neighborhood, city or "where to stay" guides lead with a place, not a room: `public/images/knoxville-skyline.jpg` (the Sunsphere at dusk) or a free-licensed Commons photo of the area. Reserve room and exterior photos of a home for guides about that one home, and use them inline near the recommendation.
 - Hero: wide, bright, one clear subject. The page crops it to 3:2 so keep the subject central.
 - For a guide about a home or neighborhood stay, lead with a room or exterior of the matching home.
 - For a landmark guide (stadium, venue, trail), lead with the landmark and put a home photo inline near the recommendation.
