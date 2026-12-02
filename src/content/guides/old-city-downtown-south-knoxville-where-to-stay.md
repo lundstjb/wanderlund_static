@@ -10,7 +10,7 @@ image:
 
 ## Which Knoxville neighborhood should you stay in?
 
-Stay in Old City if you want to walk to dinner, a brewery or a show. Stay in South Knoxville (SoKno) if you want trails and free parking for multiple cars. Guests describe the SoKno home as quiet. Market Square, the heart of downtown, is about a 10-minute walk from our Old City homes: Jackson Flat, White Lily and Lily's Landing. In South Knoxville, we have SoKno 101.
+Stay in Old City if you want to walk to dinner, a brewery or a show. Stay in South Knoxville (SoKno) if you want trails and free parking for multiple cars. One guest calls the SoKno home quiet. Market Square, the heart of downtown, is about a 10-minute walk from our Old City homes: Jackson Flat, White Lily and Lily's Landing. In South Knoxville, we have SoKno 101.
 
 ## Pick by the kind of trip
 
@@ -50,8 +50,8 @@ South Knoxville sits across the Tennessee River from downtown and trades foot tr
 | Neyland Stadium | 30 min walk, 5 min drive | 5 min drive |
 | Ijams Nature Center | 10 min drive | 5 min drive |
 
-Old City is the closer base for Covenant Health Park, home of the Smokies and One Knox, and for the Mill & Mine. South Knoxville is the closer base for the trails. For Neyland Stadium the two are close to even. Guests at SoKno 101 wrote of being "5 minutes from Neyland Stadium and downtown," and a White Lily guest wrote that they "benefited so much from the proximity to the stadium." On game day, we suggest guests take the shuttle buses or a rideshare instead of driving.
+Old City is the closer base for Covenant Health Park, home of the Smokies and One Knox, and for the Mill & Mine. South Knoxville is the closer base for the trails. For Neyland Stadium the two are close to even. A SoKno 101 guest wrote of being "5 minutes from Neyland Stadium and downtown," and a White Lily guest wrote that they "benefited so much from the proximity to the stadium." On game day, we suggest guests take the shuttle buses or a rideshare instead of driving.
 
 ## Which should you book?
 
-Book [Jackson Flat](/properties/jackson-flat-old-city-knoxville/) or [White Lily](/properties/white-lily-old-city-knoxville/) for a weekend built around Old City dinners and Market Square. Pick White Lily if you want two king beds, plus a queen pull-out. Pick [Lily's Landing](/properties/lilys-landing-old-city-knoxville/) if stairs or remote work matter, since it is a first-floor unit with a remote work setup and dedicated parking. Book [SoKno 101](/properties/sokno-101/) if you are riding or hiking, if you are bringing up to eight people and multiple cars, or if you would rather leave the nightlife a short drive away.
+Book [Jackson Flat](/properties/jackson-flat-old-city-knoxville/) or [White Lily](/properties/white-lily-old-city-knoxville/) for a weekend built around Old City dinners and Market Square. Pick White Lily if you want two king beds, plus a queen pull-out. Pick [Lily's Landing](/properties/lilys-landing-old-city-knoxville/) if stairs or remote work matter, since it is a first-floor unit with a remote work setup and dedicated parking. Book [SoKno 101](/properties/sokno-101/) if you are riding or hiking, if you are bringing up to eight people and multiple cars, or if you would rather leave the nightlife a short drive away. To compare all four, see our [Knoxville properties](/properties/).
