@@ -124,6 +124,8 @@ export interface GuideSchemaInput {
   description: string;
   published: Date;
   updated?: Date;
+  /** Site path of the hero image. */
+  image?: string;
 }
 
 /** Schema.org Article for a guide page, published by Wanderlund. */
@@ -143,6 +145,7 @@ export function guideSchema(guide: GuideSchemaInput): JsonLd {
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
     about: { "@type": "City", name: "Knoxville, TN" },
+    ...(guide.image ? { image: absoluteUrl(guide.image) } : {}),
   };
 }
 

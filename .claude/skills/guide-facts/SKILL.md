@@ -15,16 +15,28 @@ A wrong fact on a hospitality site costs a booking and trust. Be specific where 
 
 **3. Owner knowledge** (personal tips, parking instructions, check-in rules, fees, restaurant picks, game-day advice, how many homes Wanderlund manages, anything "we" did or recommend). Write `{{FILL: what the owner should supply}}` exactly in that form, inside a sentence that reads well once filled. Never invent a tip, quote, rating, number or experience. Never quote a guest review text that is not already in properties.ts.
 
+## Advice and opinion need a source
+
+Every tip, recommendation or claim about how things work must trace to one of: a page you fetched, src/data/properties.ts (listing text and review excerpts), PRODUCT.md, or the owner (placeholder). Otherwise cut it. Common offenders:
+
+- Generic logistics advice: "arrive the day before", "book early", "leave early", "use a rideshare to a drop point away from the gates".
+- Claims that something changes: "lanes and shuttle stops change each season", "rates vary by game".
+- Descriptions of a neighborhood's character, noise or walkability. Use only what the listings and reviews say, and make the sentence say whose view it is ("guests describe it as quiet").
+- Anything about a page you could not read. If a fetch fails (403, timeout), try another primary source. If none works, link the page without describing what is on it.
+
+In the PR body, list each recommendation in the guide next to the line in properties.ts or the URL it came from.
+
 ## Travel times from our homes
 
 Homes have rounded coordinates (about 1 km) in src/data/properties.ts under `geo`. Use them. Do not look up or publish exact addresses.
 
 1. Find the landmark's coordinates from a fetched public source (Wikipedia, the venue, OpenStreetMap). Note the source for the PR.
 2. Run `node scripts/travel-time.mjs <home lat> <home lng> <landmark lat> <landmark lng>`. It returns rounded miles, walk minutes and drive minutes.
-3. Publish only the rounded figures, worded as estimates: "about a 30-minute walk" or "roughly 1.5 miles". Never "exactly" or to the minute.
-4. Because the home coordinates are rounded, the true figure can differ by up to 10 or so minutes on foot. Prefer words that keep the reader safe: for a walk over 30 minutes, say it is better done by rideshare.
-5. Game-day, event-night and rush-hour drive times cannot be computed. Do not state them. Write a placeholder for the owner's advice, or tell the reader to allow extra time.
-6. Add every figure to the PR checklist under "Verify travel times" with the home, the landmark and the figure, so the owner can spot-check it in a map app.
+3. Homes with identical coordinates (the Old City homes) share one figure. State it once for the group ("from our Old City homes") and list them together in the PR checklist. Do not repeat identical numbers home by home.
+4. Publish only the rounded figures, worded as estimates: "about a 30-minute walk" or "roughly 1.5 miles". Never "exactly" or to the minute.
+5. Because the home coordinates are rounded, the true figure can differ by up to 10 or so minutes on foot. Do not add advice about whether to walk or ride. State the walk and drive figures and let the reader choose.
+6. Game-day, event-night and rush-hour drive times cannot be computed. Do not state them. Write a placeholder for the owner's advice.
+7. Add every figure to the PR checklist under "Verify travel times" with the home, the landmark and the figure, so the owner can spot-check it in a map app.
 
 ## Never publish
 

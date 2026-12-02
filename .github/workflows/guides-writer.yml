@@ -86,7 +86,9 @@ jobs:
             2. guide-structure: outline and draft.
             3. guide-facts: sourcing, placeholders, and rounded travel times
                computed with scripts/travel-time.mjs.
-            4. guide-voice: final edit. Run its hedge test and banned-word list
+            4. guide-images: hero photo and any inline photos, from our own
+               images or free-licensed Wikimedia Commons files only.
+            5. guide-voice: final edit. Run its hedge test and banned-word list
                on the whole draft and rewrite until it passes.
 
             Write ONE guide to src/content/guides/<short-kebab-slug>.md with this
@@ -95,6 +97,7 @@ jobs:
               description: 120 to 155 characters, plain and specific
               audience: guest or owner
               published: today's date (YYYY-MM-DD)
+              image: src, alt and (for non-Wanderlund photos) credit
             Then 700 to 1,200 words of Markdown, starting at h2 (the page adds
             the h1).
 
@@ -105,12 +108,13 @@ jobs:
             - Write .agent/pr-body.md: one paragraph on who the guide is for and
               which searches it targets; the information-gain sentence; a
               "Verify travel times" checklist (home, landmark, figure); a
-              checklist of every {{FILL: ...}} with a line on what's needed; the
+              checklist of every {{FILL: ...}} with a line on what's needed; an
+              "Images" section (file, source URL, author, license, alt text); the
               list of sources you used.
             - Write .agent/pr-title.txt: "Guide draft: <title>".
-            Do not touch any other files.
+            Do not touch any other files except the images you add under public/images/guides/.
           claude_args: |
-            --allowedTools "Read,Write,Edit,Glob,Grep,Skill,WebSearch,WebFetch,Bash(npm run build),Bash(date:*),Bash(mkdir -p .agent),Bash(node scripts/travel-time.mjs:*)"
+            --allowedTools "Read,Write,Edit,Glob,Grep,Skill,WebSearch,WebFetch,Bash(npm run build),Bash(date:*),Bash(mkdir -p .agent),Bash(mkdir -p public/images/guides),Bash(curl -fsSL -o public/images/guides/*),Bash(node scripts/travel-time.mjs:*)"
 
       - name: Read PR text
         if: steps.gate.outputs.run == 'true'
@@ -135,6 +139,7 @@ jobs:
           labels: "agent: guide"
           add-paths: |
             src/content/guides/*.md
+            public/images/guides/*
             docs/guides-backlog.md
 
       # PRs opened with GITHUB_TOKEN don't trigger workflows, so start CI and the

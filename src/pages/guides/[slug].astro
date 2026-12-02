@@ -12,7 +12,7 @@ export async function getStaticPaths() {
 }
 
 const { guide } = Astro.props as { guide: Guide };
-const { title, description, audience, published, updated } = guide.data;
+const { title, description, audience, published, updated, image } = guide.data;
 const { Content } = await render(guide);
 
 const dateLabel = (d: Date) =>
@@ -37,7 +37,8 @@ const cta =
 <Layout
   title={title}
   description={description}
-  jsonLd={guideSchema({ slug: guide.id, title, description, published, updated })}
+  image={image?.src}
+  jsonLd={guideSchema({ slug: guide.id, title, description, published, updated, image: image?.src })}
 >
   <Header />
 
@@ -49,6 +50,15 @@ const cta =
         <p class="meta">
           {updated ? `Updated ${dateLabel(updated)}` : `Published ${dateLabel(published)}`}
         </p>
+
+        {
+          image && (
+            <figure class="hero">
+              <img src={image.src} alt={image.alt} width="1140" height="760" fetchpriority="high" />
+              {image.credit && <figcaption>{image.credit}</figcaption>}
+            </figure>
+          )
+        }
 
         <div class="prose">
           <Content />
@@ -85,6 +95,29 @@ const cta =
   .meta {
     color: var(--text-secondary);
     margin: 1rem 0 3rem;
+  }
+
+  .hero {
+    margin: 0 0 3rem;
+  }
+
+  .hero img,
+  .prose :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+  }
+
+  .hero img {
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  .hero figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
   }
 
   .prose :global(h2) {

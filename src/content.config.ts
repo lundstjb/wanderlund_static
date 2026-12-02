@@ -1,5 +1,7 @@
 import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 
 /**
  * Local guides for guests and owners, one Markdown file each in
@@ -16,6 +18,19 @@ const guides = defineCollection({
     audience: z.enum(["guest", "owner"]),
     published: z.coerce.date(),
     updated: z.coerce.date().optional(),
+    /** Hero photo. Must be a file committed under public/images/. */
+    image: z
+      .object({
+        src: z
+          .string()
+          .startsWith("/images/")
+          .refine((src) => existsSync(join("public", src)), "image file not found under public/"),
+        /** Describes what the photo shows, for screen readers. */
+        alt: z.string().min(10),
+        /** Required for photos not owned by Wanderlund, for example "Photo: Name, CC BY-SA 4.0, via Wikimedia Commons". */
+        credit: z.string().optional(),
+      })
+      .optional(),
     /** Drafts build locally but are left out of the live site and llms.txt. */
     draft: z.boolean().default(false),
   }),

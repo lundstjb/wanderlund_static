@@ -26,6 +26,8 @@ Cut or rewrite:
 - "whether you're X or Y" openers
 - Any sentence whose only job is to explain why the page is incomplete
 
+Never describe how the page was made. No sentences about rounded coordinates, estimates being checked "in your map app", sources that could not be fetched, or what the owner will add later. "About" and "roughly" already carry the uncertainty. Caveats about the process belong in the PR body, not the guide.
+
 If a fact is missing, do not narrate the gap. Leave the sentence out, or write the sentence around a placeholder (see guide-facts). The reader should never see the drafting process.
 
 ## Banned words and patterns

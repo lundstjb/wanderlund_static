@@ -24,7 +24,8 @@ Draft ten title options first, as the content-strategy skill describes. Pick the
 
 ## Craft
 
-- Every section should earn its place by answering a real question. Cut sections that only exist to hit length.
+- Every section should earn its place by answering a real question with a fact a reader cannot get from any generic guide. Cut sections that only exist to hit length, and sections whose content is generic advice ("when to book and arrive"). A guide with five strong sections beats one with eight.
+- The word count range is a limit, not a target. If the facts you can source fill 700 words, stop.
 - Lead with the useful detail. Put timing, distance, price and rules in the first sentence, not the third.
 - Link text says where the link goes. No "click here".
 - Tables: three or four columns at most, short cells.
