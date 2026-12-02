@@ -67,16 +67,27 @@ jobs:
           github_token: ${{ github.token }}
           prompt: |
             You are drafting one new guide for wanderlund.com, the site of a small
-            short-term rental management firm in Knoxville, TN. Today is the date
-            shown by the `date` in your environment; write for the months ahead.
+            short-term rental management firm in Knoxville, TN. Write for the
+            months ahead of the date shown by `date`. Nobody can answer questions
+            during this run: decide, and note assumptions in the PR body.
 
             Read first: PRODUCT.md (rules and audiences), DESIGN.md (voice),
             docs/agentic-search-playbook.md (Phase 3 lists what the owner has
-            promised to supply), src/data/properties.ts (the homes and what is
-            already known about them), docs/guides-backlog.md, and every existing
-            guide in src/content/guides/.
+            promised to supply), src/data/properties.ts (the homes, their rounded
+            coordinates, and what is already known), docs/guides-backlog.md, and
+            every existing guide in src/content/guides/.
 
             Topic: ${{ inputs.topic || 'the first unchecked backlog item marked (next); otherwise the first unchecked item from whichever audience (guest or owner) has the fewest published guides' }}
+
+            Use these skills, in this order:
+            1. content-strategy: only for the information-gain gate, search intent
+               and the ten-title step. Skip its questions, calendar and
+               distribution sections; there is no one to ask.
+            2. guide-structure: outline and draft.
+            3. guide-facts: sourcing, placeholders, and rounded travel times
+               computed with scripts/travel-time.mjs.
+            4. guide-voice: final edit. Run its hedge test and banned-word list
+               on the whole draft and rewrite until it passes.
 
             Write ONE guide to src/content/guides/<short-kebab-slug>.md with this
             frontmatter:
@@ -84,40 +95,22 @@ jobs:
               description: 120 to 155 characters, plain and specific
               audience: guest or owner
               published: today's date (YYYY-MM-DD)
-            Then 700 to 1,200 words of Markdown, starting at h2 (the page adds the
-            h1). Answer the reader's question directly in the first paragraph; AI
-            assistants quote openings. Use short sections with question-style h2s
-            where natural, a small table where it genuinely helps, and links to
-            the relevant /properties/<slug>/ pages (guest) or /services/ and
-            /contact/ (owner).
-
-            Facts, the most important rule:
-            - Public facts (venues, distances between public places, event
-              schedules, city rules) must come from pages you fetched. Cite the
-              source as a normal Markdown link where a reader would want it.
-              If you can't confirm a fact, leave it out.
-            - Anything about Wanderlund or its homes that is NOT already stated in
-              src/data/properties.ts or PRODUCT.md must be a placeholder written
-              exactly as {{FILL: what the owner should supply}}, e.g.
-              {{FILL: walk time from Jackson Flat to Neyland Stadium}}.
-              This includes walk or drive times and distances from our homes
-              (unless stated in properties.ts), personal tips, parking
-              instructions, owner results, fees, how many properties Wanderlund
-              manages, and anything "we" did or recommend. Never
-              invent reviews, quotes, ratings, numbers or experiences.
-            - Never publish exact street addresses, guest names or private notes.
+            Then 700 to 1,200 words of Markdown, starting at h2 (the page adds
+            the h1).
 
             Then:
             - Tick the topic in docs/guides-backlog.md as "- [x] ... (drafted YYYY-MM-DD)".
             - Run `npm run build` and fix any error (the placeholder check is
               expected to fail; that is fine and is not part of the build).
             - Write .agent/pr-body.md: one paragraph on who the guide is for and
-              which searches it targets, then a checklist of every {{FILL: ...}}
-              with a line on what's needed, then the list of sources you used.
+              which searches it targets; the information-gain sentence; a
+              "Verify travel times" checklist (home, landmark, figure); a
+              checklist of every {{FILL: ...}} with a line on what's needed; the
+              list of sources you used.
             - Write .agent/pr-title.txt: "Guide draft: <title>".
             Do not touch any other files.
           claude_args: |
-            --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Bash(npm run build),Bash(date:*),Bash(mkdir -p .agent)"
+            --allowedTools "Read,Write,Edit,Glob,Grep,Skill,WebSearch,WebFetch,Bash(npm run build),Bash(date:*),Bash(mkdir -p .agent),Bash(node scripts/travel-time.mjs:*)"
 
       - name: Read PR text
         if: steps.gate.outputs.run == 'true'
