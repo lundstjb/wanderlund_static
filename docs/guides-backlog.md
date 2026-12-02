@@ -6,7 +6,6 @@ reorder topics freely. Put `(next)` after a topic to make it go first.
 
 ## Guest guides
 
-- [ ] Vols game day in Knoxville: where to stay, getting to Neyland Stadium, parking and timing
 - [ ] Old City, downtown and South Knoxville: which neighborhood suits your stay
 - [ ] Planning a wedding weekend in Knoxville: venues near our homes, group stays and logistics
 - [ ] A weekend in Knoxville without a car: what's walkable from Old City and downtown
@@ -14,6 +13,7 @@ reorder topics freely. Put `(next)` after a topic to make it go first.
 - [ ] Knoxville with kids: what to do and what to pack
 - [ ] Concerts and events at The Mill & Mine, Jackson Terminal and Covenant Health Park
 - [ ] South Knoxville outdoors: Ijams, the Urban Wilderness and the SoKno trails
+- [ ] Vols game day in Knoxville: where to stay, getting to Neyland Stadium, parking and timing
 
 ## Owner guides
 

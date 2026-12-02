@@ -129,6 +129,13 @@ describe("guideSchema", () => {
     expect(schema.publisher).toEqual({ "@id": "https://www.wanderlund.com/#organization" });
   });
 
+  it("includes an absolute image URL only when the guide has one", () => {
+    expect(guideSchema(guide).image).toBeUndefined();
+    expect(guideSchema({ ...guide, image: "/images/guides/neyland.jpg" }).image).toBe(
+      "https://www.wanderlund.com/images/guides/neyland.jpg",
+    );
+  });
+
   it("uses the publish date as modified date until the guide is updated", () => {
     expect(guideSchema(guide).dateModified).toBe("2026-12-01");
     const updated = guideSchema({ ...guide, updated: new Date("2027-01-15T00:00:00Z") });
