@@ -26,6 +26,15 @@ Every tip, recommendation or claim about how things work must trace to one of: a
 
 In the PR body, list each recommendation in the guide next to the line in properties.ts or the URL it came from.
 
+## Time-bound facts: link, do not quote
+
+Prices, fares, hours, gate and lot opening times, road closures, shuttle schedules, ticket rules and event line-ups expire. A guide stays live for years, and a stale number is worse than none.
+
+- Do not quote them, even with a year attached ("for the 2025 season, parking cost $60"). Name the provider and link its current page: "KAT runs game-day shuttles from Old City; current fares and stops are on the KAT site."
+- Describe that something exists (a shuttle, a parking page, a ticketing app) without its price, time or rule, unless the fact is stable (a venue's capacity, a building's location).
+- Never lead a section with last season's details. If the only source is dated, link the source and say nothing else.
+- Trivia that does not help the reader choose or plan (ceremony times, ticket-format rules) stays out.
+
 ## Travel times from our homes
 
 Homes have rounded coordinates (about 1 km) in src/data/properties.ts under `geo`. Use them. Do not look up or publish exact addresses.
