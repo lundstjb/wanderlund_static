@@ -26,9 +26,15 @@ const guides = defineCollection({
           .startsWith("/images/")
           .refine((src) => existsSync(join("public", src)), "image file not found under public/"),
         /** Describes what the photo shows, for screen readers. */
-        alt: z.string().min(10),
-        /** Required for photos not owned by Wanderlund, for example "Photo: Name, CC BY-SA 4.0, via Wikimedia Commons". */
+        alt: z.string().min(10).max(125),
+        /** Required for downloaded photos (under /images/guides/), for example "Photo: Name, CC BY-SA 4.0, via Wikimedia Commons". */
         credit: z.string().optional(),
+        /** Link for the credit, such as the Commons file page, so the license is one click away. */
+        creditUrl: z.string().url().optional(),
+      })
+      .refine((img) => !img.src.startsWith("/images/guides/") || Boolean(img.credit), {
+        message: "images under /images/guides/ need a credit",
+        path: ["credit"],
       })
       .optional(),
     /** Drafts build locally but are left out of the live site and llms.txt. */

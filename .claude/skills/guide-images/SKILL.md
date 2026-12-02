@@ -18,11 +18,8 @@ No other source. No stock sites, no search-engine images, no photos from venue o
 
 1. Search commons.wikimedia.org for the subject and open the file page. Read the license, author and the description.
 2. Confirm the photo shows what you will say it shows, and that it is recent enough not to mislead (a stadium before a renovation, a closed business).
-3. Download a web-sized copy into public/images/guides/ with a descriptive name:
-   `mkdir -p public/images/guides` then
-   `curl -fsSL -o public/images/guides/<slug>-<subject>.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/<File_name>?width=1600"`
-4. Check the file is a real image and under about 400 KB. If it is larger, request a smaller width.
-5. Record the credit exactly: `Photo: <author>, <license name>, via Wikimedia Commons`. Put it in `credit`. If the license requires attribution (CC BY, CC BY-SA), this is mandatory.
+3. Download with the script, never with curl: `node scripts/fetch-commons-image.mjs "<File name on Commons>" <slug>-<subject>.jpg`. The output name is lowercase letters, digits and hyphens, with a .jpg, .png or .webp extension matching the file. The script saves into public/images/guides/, accepts only Wikimedia hosts, and keeps the file under 400 KB. It prints the path and size. If it fails, pick another photo.
+4. Record the credit exactly: `Photo: <author>, <license name>, via Wikimedia Commons`, and the Commons file page URL as `creditUrl`. Both are mandatory for any downloaded photo; the build fails without a credit.
 
 ## Writing the frontmatter
 
@@ -31,11 +28,12 @@ image:
   src: /images/guides/vols-game-day-neyland.jpg
   alt: Neyland Stadium from the river on a fall afternoon, orange seats filling the lower bowl
   credit: "Photo: Author Name, CC BY-SA 4.0, via Wikimedia Commons"
+  creditUrl: https://commons.wikimedia.org/wiki/File:Example.jpg
 ```
 
 - `src` must be a file that exists under public/. The build fails otherwise.
-- `alt` describes what you can see, in one sentence, 10 to 125 characters. Open the image with the Read tool and describe it; do not guess from the filename. No "image of" or "photo of".
-- Leave `credit` out only for Wanderlund's own photos.
+- `alt` describes what you can see, in one sentence, 10 to 125 characters (the build enforces the range). Open the image with the Read tool and describe it; do not guess from the filename. No "image of" or "photo of".
+- Leave `credit` out only for Wanderlund's own photos already in the repo (property photos, the skyline).
 
 ## Inline photos
 

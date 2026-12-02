@@ -55,7 +55,13 @@ const cta =
           image && (
             <figure class="hero">
               <img src={image.src} alt={image.alt} width="1140" height="760" fetchpriority="high" />
-              {image.credit && <figcaption>{image.credit}</figcaption>}
+              {
+                image.credit && (
+                  <figcaption>
+                    {image.creditUrl ? <a href={image.creditUrl} rel="noopener">{image.credit}</a> : image.credit}
+                  </figcaption>
+                )
+              }
             </figure>
           )
         }
@@ -112,6 +118,11 @@ const cta =
   .hero img {
     aspect-ratio: 3 / 2;
     object-fit: cover;
+  }
+
+  .hero figcaption a {
+    color: inherit;
+    text-decoration: underline;
   }
 
   .hero figcaption {

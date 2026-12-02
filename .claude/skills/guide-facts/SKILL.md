@@ -15,6 +15,17 @@ A wrong fact on a hospitality site costs a booking and trust. Be specific where 
 
 **3. Owner knowledge** (personal tips, parking instructions, check-in rules, fees, restaurant picks, game-day advice, how many homes Wanderlund manages, anything "we" did or recommend). Write `{{FILL: what the owner should supply}}` exactly in that form, inside a sentence that reads well once filled. Never invent a tip, quote, rating, number or experience. Never quote a guest review text that is not already in properties.ts.
 
+## Match the listing wording
+
+State a home's features in the listing's own words and no stronger. Check each one against src/data/properties.ts per home, not per group:
+
+- "free parking" only where the listing says free (Jackson Flat, White Lily, SoKno 101). Lily's Landing says "dedicated parking"; say that.
+- Name a building only where that home's listing names it. Do not carry a building name or "historic" from one home to its neighbors.
+- Capacity, beds and "sleeps" come from the listing. Do not rank homes by room unless the numbers differ.
+- When a group of homes shares a trait, name the exceptions ("two of the three", "all but Lily's Landing") or split the sentence by home.
+- A neighborhood's character ("quiet", "lively") is a view. Attribute it ("guests describe it as quiet", "the listing promises...").
+- The description and title promise only what the body delivers. If the description says "bar crawl", a section must cover it.
+
 ## Advice and opinion need a source
 
 Every tip, recommendation or claim about how things work must trace to one of: a page you fetched, src/data/properties.ts (listing text and review excerpts), PRODUCT.md, or the owner (placeholder). Otherwise cut it. Common offenders:
