@@ -6,7 +6,7 @@ reorder topics freely. Put `(next)` after a topic to make it go first.
 
 ## Guest guides
 
-- [ ] Old City, downtown and South Knoxville: which neighborhood suits your stay
+- [x] Old City, downtown and South Knoxville: which neighborhood suits your stay (drafted 2026-12-02)
 - [ ] Planning a wedding weekend in Knoxville: venues near our homes, group stays and logistics
 - [ ] A weekend in Knoxville without a car: what's walkable from Old City and downtown
 - [ ] Day trips from Knoxville: the Smokies, Dollywood and Gatlinburg from a city base
