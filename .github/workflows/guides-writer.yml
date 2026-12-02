@@ -72,6 +72,7 @@ jobs:
             during this run: decide, and note assumptions in the PR body.
 
             Read first: PRODUCT.md (rules and audiences), DESIGN.md (voice),
+            docs/owner-facts.md (facts the owner has confirmed; use them as written),
             docs/agentic-search-playbook.md (Phase 3 lists what the owner has
             promised to supply), src/data/properties.ts (the homes, their rounded
             coordinates, and what is already known), docs/guides-backlog.md, and

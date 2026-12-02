@@ -13,7 +13,7 @@ A wrong fact on a hospitality site costs a booking and trust. Be specific where 
 
 **2. Facts already in the repo** (bedrooms, sleeps, amenities, rating, listing descriptions in src/data/properties.ts, and PRODUCT.md). Use freely and match the wording of the source. Do not stretch them: "free parking" is not "parking for four cars."
 
-**3. Owner knowledge** (personal tips, parking instructions, check-in rules, fees, restaurant picks, game-day advice, how many homes Wanderlund manages, anything "we" did or recommend). Write `{{FILL: what the owner should supply}}` exactly in that form, inside a sentence that reads well once filled. Never invent a tip, quote, rating, number or experience. Never quote a guest review text that is not already in properties.ts.
+**3. Owner knowledge** (check docs/owner-facts.md first; anything confirmed there can be stated as written. Otherwise: personal tips, parking instructions, check-in rules, fees, restaurant picks, game-day advice, how many homes Wanderlund manages, anything "we" did or recommend). Write `{{FILL: what the owner should supply}}` exactly in that form, inside a sentence that reads well once filled. Never invent a tip, quote, rating, number or experience. Never quote a guest review text that is not already in properties.ts.
 
 ## Match the listing wording
 
@@ -28,7 +28,7 @@ State a home's features in the listing's own words and no stronger. Check each o
 
 ## Advice and opinion need a source
 
-Every tip, recommendation or claim about how things work must trace to one of: a page you fetched, src/data/properties.ts (listing text and review excerpts), PRODUCT.md, or the owner (placeholder). Otherwise cut it. Common offenders:
+Every tip, recommendation or claim about how things work must trace to one of: a page you fetched, src/data/properties.ts (listing text and review excerpts), PRODUCT.md, docs/owner-facts.md, or the owner (placeholder). Otherwise cut it. Common offenders:
 
 - Generic logistics advice: "arrive the day before", "book early", "leave early", "use a rideshare to a drop point away from the gates".
 - Claims that something changes: "lanes and shuttle stops change each season", "rates vary by game".
@@ -47,6 +47,10 @@ Prices, fares, hours, gate and lot opening times, road closures, shuttle schedul
 - Trivia that does not help the reader choose or plan (ceremony times, ticket-format rules) stays out.
 
 ## Travel times from our homes
+
+First read docs/owner-facts.md. If it lists the home and landmark pair, use that figure word for word and do not recompute. Only compute pairs that are missing, and mark each one "unverified" in the PR checklist. List any new facts a reader would want under "Suggested additions to docs/owner-facts.md" in the PR body. Never edit that file yourself.
+
+For pairs that are not listed:
 
 Homes have rounded coordinates (about 1 km) in src/data/properties.ts under `geo`. Use them. Do not look up or publish exact addresses.
 
