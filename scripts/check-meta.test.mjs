@@ -36,4 +36,9 @@ describe("checkPage", () => {
     const title = "Lily&#39;s Landing &amp; ".padEnd(60 + 8, "x"); // 60 chars once decoded
     expect(checkPage(page(title, "D"), "/a/")).toEqual([]);
   });
+
+  it("decodes Astro's numeric entities in the description attribute", () => {
+    const desc = "Airbnb &#38; VRBO &#34;care&#34; ".padEnd(160 + 12, "d"); // 160 chars once decoded
+    expect(checkPage(page("T", desc), "/a/")).toEqual([]);
+  });
 });

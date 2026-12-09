@@ -13,11 +13,13 @@ import { pathToFileURL } from "node:url";
 const MAX_TITLE = 60;
 const MAX_DESCRIPTION = 160;
 
-const ENTITIES = { "&amp;": "&", "&#39;": "'", "&quot;": '"', "&lt;": "<", "&gt;": ">" };
+const ENTITIES = { "&amp;": "&", "&quot;": '"', "&lt;": "<", "&gt;": ">" };
 
 /** @param {string} text */
 function decode(text) {
-  return text.replace(/&(amp|#39|quot|lt|gt);/g, (m) => ENTITIES[m]);
+  return text
+    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
+    .replace(/&(amp|quot|lt|gt);/g, (m) => ENTITIES[m]);
 }
 
 /**
