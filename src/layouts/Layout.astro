@@ -1,4 +1,11 @@
 ---
+import "@fontsource/cormorant-garamond/400.css";
+import "@fontsource/cormorant-garamond/600.css";
+import "@fontsource/cormorant-garamond/700.css";
+import "@fontsource/montserrat/300.css";
+import "@fontsource/montserrat/400.css";
+import "@fontsource/montserrat/500.css";
+import "@fontsource/montserrat/600.css";
 import "../styles/global.css";
 import { absoluteUrl, jsonLdString, layoutSchemas } from "../lib/schema";
 import { pageTitle } from "../lib/meta";
@@ -69,12 +76,6 @@ const schemas = layoutSchemas(jsonLd);
     {image && <meta property="og:image" content={absoluteUrl(image)} />}
     <meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
     <script type="application/ld+json" set:html={jsonLdString(schemas)} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap"
-      rel="stylesheet"
-    />
   </head>
   <body data-analytics-item={analyticsItem && JSON.stringify(analyticsItem)}>
     <slot />

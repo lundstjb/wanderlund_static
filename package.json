@@ -11,6 +11,8 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/montserrat": "^5.3.1",
     "@lucide/astro": "^0.575.0",
     "astro": "^5.17.1",
     "lucide-astro": "^0.556.0"
