@@ -7,6 +7,8 @@ type JsonLd = Record<string, unknown>;
 
 export const PHONE = "+1-865-712-1490";
 export const EMAIL = "wanderlundventures@gmail.com";
+/** Google Business Profile, by its Knowledge Graph ID (stable, unlike the share link). */
+export const GOOGLE_PROFILE_URL = "https://www.google.com/search?kgmid=/g/11_08t_fpg";
 
 const KNOXVILLE_ADDRESS = {
   "@type": "PostalAddress",
@@ -34,6 +36,7 @@ export function organizationSchema(): JsonLd {
     email: EMAIL,
     address: KNOXVILLE_ADDRESS,
     areaServed: { "@type": "City", name: "Knoxville, TN" },
+    sameAs: [GOOGLE_PROFILE_URL],
   };
 }
 

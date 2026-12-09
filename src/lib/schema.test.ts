@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Property } from "../data/properties";
 import {
   EMAIL,
+  GOOGLE_PROFILE_URL,
   PHONE,
   breadcrumbSchema,
   guideSchema,
@@ -217,5 +218,12 @@ describe("contact constants", () => {
     expect(EMAIL).toBe("wanderlundventures@gmail.com");
     expect(organizationSchema().telephone).toBe(PHONE);
     expect(organizationSchema().email).toBe(EMAIL);
+  });
+});
+
+describe("organization profiles", () => {
+  it("links the Google Business Profile with sameAs", () => {
+    expect(GOOGLE_PROFILE_URL).toBe("https://www.google.com/search?kgmid=/g/11_08t_fpg");
+    expect(organizationSchema().sameAs).toEqual([GOOGLE_PROFILE_URL]);
   });
 });
