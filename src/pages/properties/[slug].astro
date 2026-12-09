@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import { metaDescriptionFor } from "../../lib/meta";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import PhotoCarousel from "../../components/PhotoCarousel.astro";
@@ -20,8 +21,8 @@ const { property } = Astro.props;
 ---
 
 <Layout
-  title={property.title}
-  description={property.description}
+  title={property.metaTitle ?? property.title}
+  description={metaDescriptionFor(property)}
   image={property.image}
   jsonLd={vacationRentalSchema(property)}
   analyticsItem={analyticsItem(property)}

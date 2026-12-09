@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import { absoluteUrl, jsonLdString, organizationSchema } from "../lib/schema";
+import { pageTitle } from "../lib/meta";
 import { GA_MEASUREMENT_ID, PRODUCTION_HOST, type AnalyticsItem } from "../lib/analytics";
 
 interface Props {
@@ -28,7 +29,7 @@ const {
   preloadImage,
 } = Astro.props;
 
-const fullTitle = `${title} | Wanderlund`;
+const fullTitle = pageTitle(title);
 const canonical = absoluteUrl(Astro.url.pathname.replace(/index\.html$/, ""));
 const schemas = jsonLd ? [organizationSchema(), jsonLd] : [organizationSchema()];
 ---
