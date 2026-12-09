@@ -7,7 +7,7 @@ import PhotoCarousel from "../../components/PhotoCarousel.astro";
 import BookingWidget from "../../components/BookingWidget.astro";
 import { properties } from "../../data/properties";
 import { Users, Bed, Bath, Check } from "lucide-astro";
-import { vacationRentalSchema } from "../../lib/schema";
+import { breadcrumbSchema, vacationRentalSchema } from "../../lib/schema";
 import { analyticsItem } from "../../lib/analytics";
 
 export async function getStaticPaths() {
@@ -24,7 +24,14 @@ const { property } = Astro.props;
   title={property.metaTitle ?? property.title}
   description={metaDescriptionFor(property)}
   image={property.image}
-  jsonLd={vacationRentalSchema(property)}
+  jsonLd={[
+    vacationRentalSchema(property),
+    breadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Properties", path: "/properties/" },
+      { name: property.title, path: `/properties/${property.slug}/` },
+    ]),
+  ]}
   analyticsItem={analyticsItem(property)}
 >
   <Header />

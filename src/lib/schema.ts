@@ -149,6 +149,56 @@ export function guideSchema(guide: GuideSchemaInput): JsonLd {
   };
 }
 
+const WEBSITE_ID = `${SITE}/#website`;
+
+/** Schema.org WebSite for the homepage. */
+export function websiteSchema(): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": WEBSITE_ID,
+    url: `${SITE}/`,
+    name: "Wanderlund",
+    publisher: { "@id": ORG_ID },
+    inLanguage: "en-US",
+  };
+}
+
+/** Schema.org WebPage, part of the website and about the organization. */
+export function webPageSchema(opts: { path: string; name: string }): JsonLd {
+  const url = absoluteUrl(opts.path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: opts.name,
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": ORG_ID },
+  };
+}
+
+/** Schema.org BreadcrumbList, one item per level from Home to the current page. */
+export function breadcrumbSchema(items: { name: string; path: string }[]): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "@id": `${absoluteUrl(items[items.length - 1].path)}#breadcrumb`,
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      item: absoluteUrl(item.path),
+    })),
+  };
+}
+
+/** Every JSON-LD block for a page: the organization first, then the page's own. */
+export function layoutSchemas(jsonLd?: JsonLd | JsonLd[]): JsonLd[] {
+  const own = jsonLd === undefined ? [] : Array.isArray(jsonLd) ? jsonLd : [jsonLd];
+  return [organizationSchema(), ...own];
+}
+
 /** Serialize JSON-LD for a <script> tag, escaping "<" so content cannot close the tag. */
 export function jsonLdString(data: JsonLd | JsonLd[]): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");

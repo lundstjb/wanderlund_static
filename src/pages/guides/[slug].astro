@@ -4,7 +4,7 @@ import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import { publishedGuides, type Guide } from "../../lib/guides";
-import { guideSchema } from "../../lib/schema";
+import { breadcrumbSchema, guideSchema } from "../../lib/schema";
 
 export async function getStaticPaths() {
   const guides = await publishedGuides();
@@ -38,7 +38,14 @@ const cta =
   title={title}
   description={description}
   image={image?.src}
-  jsonLd={guideSchema({ slug: guide.id, title, description, published, updated, image: image?.src })}
+  jsonLd={[
+    guideSchema({ slug: guide.id, title, description, published, updated, image: image?.src }),
+    breadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Guides", path: "/guides/" },
+      { name: title, path: `/guides/${guide.id}/` },
+    ]),
+  ]}
 >
   <Header />
 

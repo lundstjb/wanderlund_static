@@ -1,6 +1,6 @@
 ---
 import "../styles/global.css";
-import { absoluteUrl, jsonLdString, organizationSchema } from "../lib/schema";
+import { absoluteUrl, jsonLdString, layoutSchemas } from "../lib/schema";
 import { pageTitle } from "../lib/meta";
 import { GA_MEASUREMENT_ID, PRODUCTION_HOST, type AnalyticsItem } from "../lib/analytics";
 
@@ -10,7 +10,7 @@ interface Props {
   /** Site path of the social preview image. */
   image?: string;
   /** Page-specific JSON-LD, added after the organization block. */
-  jsonLd?: Record<string, unknown>;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   /** Property shown on this page, for GA4 view_item and begin_checkout events. */
   analyticsItem?: AnalyticsItem;
   /** Keep this page out of search results (e.g. an empty listing page). */
@@ -31,7 +31,7 @@ const {
 
 const fullTitle = pageTitle(title);
 const canonical = absoluteUrl(Astro.url.pathname.replace(/index\.html$/, ""));
-const schemas = jsonLd ? [organizationSchema(), jsonLd] : [organizationSchema()];
+const schemas = layoutSchemas(jsonLd);
 ---
 
 <!DOCTYPE html>
