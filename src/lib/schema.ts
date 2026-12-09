@@ -5,6 +5,9 @@ const ORG_ID = `${SITE}/#organization`;
 
 type JsonLd = Record<string, unknown>;
 
+export const PHONE = "+1-865-712-1490";
+export const EMAIL = "wanderlundventures@gmail.com";
+
 const KNOXVILLE_ADDRESS = {
   "@type": "PostalAddress",
   addressLocality: "Knoxville",
@@ -27,8 +30,8 @@ export function organizationSchema(): JsonLd {
     url: `${SITE}/`,
     description:
       "Boutique vacation rentals and full-service short-term rental property management in Knoxville, Tennessee.",
-    telephone: "+1-865-712-1490",
-    email: "wanderlundventures@gmail.com",
+    telephone: PHONE,
+    email: EMAIL,
     address: KNOXVILLE_ADDRESS,
     areaServed: { "@type": "City", name: "Knoxville, TN" },
   };

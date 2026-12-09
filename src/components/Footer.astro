@@ -102,7 +102,15 @@ const hasGuides = (await publishedGuides()).length > 0;
   }
 
   .footer ul li {
-    margin-bottom: 1rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .footer ul a,
+  .footer-contact a,
+  .footer-bottom a {
+    display: inline-block;
+    min-height: 44px;
+    line-height: 44px;
   }
 
   .footer ul a {

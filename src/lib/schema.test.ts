@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import type { Property } from "../data/properties";
 import {
+  EMAIL,
+  PHONE,
   breadcrumbSchema,
   guideSchema,
   jsonLdString,
@@ -206,5 +208,14 @@ describe("layoutSchemas", () => {
     const out = layoutSchemas([{ a: 1 }, { b: 2 }]);
     expect(out).toHaveLength(3);
     expect(out[0]).toEqual(organizationSchema());
+  });
+});
+
+describe("contact constants", () => {
+  it("are the values in the organization schema", () => {
+    expect(PHONE).toBe("+1-865-712-1490");
+    expect(EMAIL).toBe("wanderlundventures@gmail.com");
+    expect(organizationSchema().telephone).toBe(PHONE);
+    expect(organizationSchema().email).toBe(EMAIL);
   });
 });
