@@ -14,6 +14,8 @@ interface Props {
   analyticsItem?: AnalyticsItem;
   /** Keep this page out of search results (e.g. an empty listing page). */
   noindex?: boolean;
+  /** Site path of the largest above-the-fold image, fetched early (e.g. a CSS background hero). */
+  preloadImage?: string;
 }
 
 const {
@@ -23,6 +25,7 @@ const {
   jsonLd,
   analyticsItem,
   noindex = false,
+  preloadImage,
 } = Astro.props;
 
 const fullTitle = `${title} | Wanderlund`;
@@ -56,6 +59,7 @@ const schemas = jsonLd ? [organizationSchema(), jsonLd] : [organizationSchema()]
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
+    {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Wanderlund" />
     <meta property="og:title" content={fullTitle} />
