@@ -2,11 +2,12 @@
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import { EMAIL, PHONE } from "../lib/schema";
 ---
 
 <Layout
   title="Contact Us"
-  description="Contact Wanderlund about Knoxville vacation rental stays or short-term rental management for your Knoxville property."
+  description="Contact us about a Knoxville vacation rental stay or short-term rental management for your Knoxville property."
 >
   <Header />
 
@@ -14,8 +15,12 @@ import Footer from "../components/Footer.astro";
     <section class="section">
       <div class="container max-w-md">
         <h1 class="text-center">Contact Us</h1>
-        <p class="text-center mb-8">
+        <p class="text-center">
           Have a question? We'd love to hear from you.
+        </p>
+        <p class="text-center contact-direct mb-8">
+          Call <a href={`tel:${PHONE}`}>(865) 712-1490</a> or email
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
         </p>
 
         <form
@@ -53,6 +58,13 @@ import Footer from "../components/Footer.astro";
   }
   .text-center {
     text-align: center;
+  }
+  .contact-direct {
+    margin-top: 1rem;
+  }
+  .contact-direct a {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
   }
   .mb-8 {
     margin-bottom: 3rem;

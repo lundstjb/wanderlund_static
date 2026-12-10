@@ -1,5 +1,6 @@
 ---
 import { publishedGuides } from "../lib/guides";
+import { GOOGLE_PROFILE_URL } from "../lib/schema";
 
 const hasGuides = (await publishedGuides()).length > 0;
 ---
@@ -13,6 +14,9 @@ const hasGuides = (await publishedGuides()).length > 0;
           Boutique vacation rentals and full-service short-term rental
           management in Knoxville, Tennessee.
         </p>
+        <a class="google-profile" href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener"
+          >Find us on Google</a
+        >
       </div>
       <div class="footer-links">
         <h4>Navigation</h4>
@@ -102,7 +106,16 @@ const hasGuides = (await publishedGuides()).length > 0;
   }
 
   .footer ul li {
-    margin-bottom: 1rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .footer ul a,
+  .footer-contact a,
+  .google-profile,
+  .footer-bottom a {
+    display: inline-block;
+    min-height: 44px;
+    line-height: 44px;
   }
 
   .footer ul a {
@@ -111,7 +124,8 @@ const hasGuides = (await publishedGuides()).length > 0;
     transition: all 0.3s ease;
   }
 
-  .footer-contact a {
+  .footer-contact a,
+  .google-profile {
     text-decoration: underline;
     text-decoration-color: var(--border);
     text-underline-offset: 0.3em;
