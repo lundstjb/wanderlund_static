@@ -13,9 +13,9 @@ const LUCIDE: Record<string, string> = {
   check: '<path d="M20 6 9 17l-5-5"/>',
   play: '<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>',
   copy: '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
-  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
-  sunMoon: '<path d="M12 2v2"/><path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715"/><path d="M16 12a4 4 0 0 0-4-4"/><path d="m19 5-1.256 1.256"/><path d="M20 12h2"/>',
   x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  lightbulb: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
+  snowflake: '<path d="m10 20-1.25-2.5L6 18"/><path d="M10 4 8.75 6.5 6 6"/><path d="m14 20 1.25-2.5L18 18"/><path d="m14 4 1.25 2.5L18 6"/><path d="m17 21-3-6h-4"/><path d="m17 3-3 6 1.5 3"/><path d="M2 12h6.5L10 9"/><path d="m20 10-1.5 2 1.5 2"/><path d="M22 12h-6.5L14 15"/><path d="m4 10 1.5 2L4 14"/><path d="m7 21 3-6-1.5-3"/><path d="m7 3 3 6h4"/>',
   up: '<path d="m6 15 6-6 6 6"/>',
   down: '<path d="m6 9 6 6 6-6"/>',
   // Not Lucide: a paint can hanging from a rope, for the Clear setlist button.
@@ -29,17 +29,33 @@ export function icon(name: IconName, cls = "i"): string {
   return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LUCIDE[name]}</svg>`;
 }
 
-/** Holly sprig beside the page title. */
-export const HOLLY = `<svg class="art holly" viewBox="0 0 40 32" aria-hidden="true">
-  <path fill="var(--holly)" d="M19 19C15 18 12 15 9 13c-1 2-3 2-4 1 1-2 0-4-2-5 2-1 4-2 4-4 2 1 4 1 5-1 1 2 3 3 5 3-1 2 0 4 2 5-2 1-2 4 0 7Z"/>
-  <path fill="var(--holly)" d="M21 19c4-1 7-4 10-6 1 2 3 2 4 1-1-2 0-4 2-5-2-1-4-2-4-4-2 1-4 1-5-1-1 2-3 3-5 3 1 2 0 4-2 5 2 1 2 4 0 7Z"/>
-  <path d="M19.5 18.5 9 9M20.5 18.5 31 9" stroke="var(--bg)" stroke-width=".8" fill="none" opacity=".5"/>
-  <circle cx="16.5" cy="22" r="3.4" fill="var(--berry)"/>
-  <circle cx="23.5" cy="22" r="3.4" fill="var(--berry)"/>
-  <circle cx="20" cy="27" r="3.4" fill="var(--berry)"/>
-  <circle cx="15.4" cy="21" r="1" fill="#fff" opacity=".55"/>
-  <circle cx="22.4" cy="21" r="1" fill="#fff" opacity=".55"/>
+/** A round wreath of leaves with berries and a red bow at the bottom. */
+function wreath(): string {
+  const leaves: string[] = [];
+  for (let n = 0; n < 20; n++) {
+    const a = (n / 20) * 360;
+    const r = n % 2 ? 9.5 : 14;
+    const tilt = n % 2 ? -40 : 40;
+    const leaf = `transform="rotate(${a} 20 18) rotate(${tilt} 20 ${18 - r})"`;
+    leaves.push(`<ellipse cx="20" cy="${18 - r}" rx="2.4" ry="4.6" ${leaf} fill="var(--holly)"/>`);
+    // Every other leaf a shade darker so the ring has some depth.
+    if (n % 2) leaves.push(`<ellipse cx="20" cy="${18 - r}" rx="2.4" ry="4.6" ${leaf} fill="#000" opacity=".22"/>`);
+  }
+  const berries = [40, 130, 205, 300].map((a) => {
+    const t = (a * Math.PI) / 180;
+    return `<circle cx="${(20 + 12 * Math.sin(t)).toFixed(1)}" cy="${(18 - 12 * Math.cos(t)).toFixed(1)}" r="1.7" fill="var(--berry)"/>`;
+  });
+  return `<svg class="art wreath" viewBox="0 0 40 40" aria-hidden="true">
+  <circle cx="20" cy="18" r="11.8" fill="none" stroke="var(--holly)" stroke-width="6"/>
+  <circle cx="20" cy="18" r="11.8" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="6"/>
+  ${leaves.join("")}${berries.join("")}
+  <path fill="var(--berry)" d="M20 30c-3-3-8-5-9-2s5 4 9 2Zm0 0c3-3 8-5 9-2s-5 4-9 2Z"/>
+  <path fill="var(--berry)" d="M19 31l-4 7 3-1 1 2 2-8Zm2 0l4 7-3-1-1 2-2-8Z"/>
+  <circle cx="20" cy="30.5" r="2" fill="var(--berry)" stroke="var(--bg)" stroke-width=".6"/>
 </svg>`;
+}
+
+export const WREATH = wreath();
 
 /** A big brick colonial with every window dark: the house is empty. */
 export const EMPTY_HOUSE = `<svg class="art house" viewBox="0 0 200 128" aria-hidden="true">
@@ -91,3 +107,77 @@ export const MOOSE_MUG = `<svg class="art moose" viewBox="0 0 120 112" aria-hidd
   <ellipse cx="58" cy="70" rx="2.6" ry="3.6" fill="var(--mug-ink)"/>
   <path d="M46 92q6 4 12 0" stroke="var(--mug-ink)" stroke-width="2" fill="none" stroke-linecap="round"/>
 </svg>`;
+
+/* ---------- Theme patterns (CSS background images) ---------- */
+
+/** Turn rows of "X" and "." into knit-pixel rects. */
+function stitches(rows: string[], x0: number, y0: number): string {
+  let out = "";
+  rows.forEach((row, y) => {
+    [...row].forEach((c, x) => { if (c === "X") out += `<rect x="${x0 + x}" y="${y0 + y}" width="1" height="1"/>`; });
+  });
+  return out;
+}
+
+const REINDEER = [
+  "X.X......",
+  ".X.......",
+  "XXX......",
+  ".XX......",
+  ".XXXXXXX.",
+  "..XXXXXX.",
+  "..X.X.X.X",
+  "..X.X.X.X",
+];
+const SNOWFLAKE = [
+  "X..X..X",
+  ".X.X.X.",
+  "..XXX..",
+  "XXXXXXX",
+  "..XXX..",
+  ".X.X.X.",
+  "X..X..X",
+];
+const zigzag = (y: number) => {
+  let out = "";
+  for (let x = 0; x < 24; x++) {
+    if (x % 4 === 0) out += `<rect x="${x}" y="${y}" width="1" height="1"/>`;
+    if (x % 2 === 1) out += `<rect x="${x}" y="${y + 1}" width="1" height="1"/>`;
+  }
+  return out;
+};
+const dots = (y: number) => [2, 8, 14, 20].map((x) => `<rect x="${x}" y="${y}" width="1" height="1"/>`).join("");
+
+/** One repeat of a Fair Isle sweater band: zigzags, a reindeer and a snowflake. */
+const SWEATER_BAND = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 20" shape-rendering="crispEdges">
+<rect width="24" height="20" fill="#B3192E"/>
+<g fill="#FFF6E5">${zigzag(0)}${dots(3)}${stitches(REINDEER, 1, 5)}${stitches(SNOWFLAKE, 14, 5)}${dots(14)}${zigzag(17)}</g>
+<rect y="19.4" width="24" height=".6" fill="#1E4D33"/>
+</svg>`;
+
+/** A faint grid of knit "V" stitches for the sweater background. */
+const KNIT = `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12">
+<path d="M1 2l5 8 5-8" fill="none" stroke="#FFFFFF" stroke-opacity=".05" stroke-width="2.5" stroke-linecap="round"/>
+</svg>`;
+
+const uri = (svg: string) => `url("data:image/svg+xml,${encodeURIComponent(svg.replace(/\n/g, ""))}")`;
+
+/** Custom properties that hold the theme pattern images. */
+export const PATTERN_CSS = `:root{--img-sweater-band:${uri(SWEATER_BAND)};--img-knit:${uri(KNIT)};}`;
+
+/* ---------- Theme list for the picker ---------- */
+
+export interface ThemeOption {
+  id: string;
+  name: string;
+  /** Label shown in the theme switch. */
+  short: string;
+  /** Swatch colors: background, accent, text. */
+  swatch: [string, string, string];
+}
+
+export const THEMES: ThemeOption[] = [
+  { id: "candy", name: "Candy Cane", short: "Candy", swatch: ["#FFF8F5", "#C8102E", "#2A1416"] },
+  { id: "silver", name: "Silver Bells", short: "Silver", swatch: ["#0E1A2B", "#B9D3EE", "#E8EEF5"] },
+  { id: "sweater", name: "Ugly Sweater", short: "Sweater", swatch: ["#1E4D33", "#B3192E", "#FFF6E5"] },
+];
