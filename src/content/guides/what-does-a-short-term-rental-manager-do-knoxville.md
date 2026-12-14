@@ -18,11 +18,11 @@ Before the first booking, we build the listing on Airbnb and VRBO, with photogra
 
 ## How are prices set and changed?
 
-We use demand-based pricing, so nightly rates move with demand instead of staying fixed. Location drives demand in Knoxville. Our Old City homes are a 5-minute walk from Covenant Health Park and a 5-minute drive from Neyland Stadium, and our [neighborhood guide](/guides/old-city-downtown-south-knoxville-where-to-stay/) lists the other distances. We review rates {{FILL: how often prices are reviewed and by whom, for example daily or weekly}}. The rate on our property pages is a "from" price before taxes and fees. Pricing is the work of charging more than that when demand supports it.
+We use demand-based pricing, so nightly rates move with demand instead of staying fixed. Location drives demand in Knoxville. Our Old City homes are a 5-minute walk from Covenant Health Park and a 5-minute drive from Neyland Stadium, and our [neighborhood guide](/guides/old-city-downtown-south-knoxville-where-to-stay/) lists the other distances. Jace on our team reviews rates almost daily. The rate on our property pages is a "from" price before taxes and fees. Pricing is the work of charging more than that when demand supports it.
 
 ## Who answers the guest at 11 p.m.?
 
-We do. Guest services means round-the-clock support, automated check-in and a digital guidebook written for each home. The guidebook answers common questions before guests ask them. After hours, {{FILL: who answers guest messages overnight and the typical response time}}.
+We do. Guest services means round-the-clock support, automated check-in and a digital guidebook written for each home. The guidebook answers common questions before guests ask them. After hours, we answer messages ourselves when we are awake, and we always answer emergencies. Otherwise, an AI assistant that knows each home answers basic questions until we are back.
 
 ## What happens between guests?
 
@@ -30,15 +30,15 @@ Turnover is the weekly rhythm of the business. We coordinate cleaning, laundry a
 
 ## Who fixes the small problems?
 
-We do, right away. Under our maintenance authority we handle minor repairs immediately, so a small problem is fixed before the next guest arrives. Larger repairs are different. {{FILL: the dollar amount above which Wanderlund asks the owner to approve a repair}}.
+We do, right away. Under our maintenance authority we handle minor repairs immediately, so a small problem is fixed before the next guest arrives. Larger repairs are different. Above about $200, we ask you to approve the work before it starts.
 
 ## What do inspections cover?
 
-We walk each property on a schedule to check appliances and features. Inspections happen {{FILL: how often each home is inspected, for example monthly or after every set number of stays}}.
+Our cleaning team inspects each home after every turnover and checks the appliances and features. That usually means several inspections a week.
 
 ## What do you receive each month?
 
-A detailed statement, plus booking information you can look at in real time. {{FILL: what the monthly statement includes and the day of the month owners receive it}}.
+A detailed statement, plus booking information you can look at in real time. We tailor each statement to the property it covers.
 
 You also keep full use of your own home. Owners get unlimited personal stays with no black-out dates.
 
