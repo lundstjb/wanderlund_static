@@ -224,11 +224,12 @@ const carouselId = `carousel-${Math.random().toString(36).substr(2, 9)}`;
     left: 50%;
     transform: translateX(-50%);
     display: flex;
-    gap: 0.5rem;
+    gap: 14px;
     z-index: 10;
   }
 
   .indicator {
+    position: relative;
     width: 10px;
     height: 10px;
     border-radius: 50%;
@@ -237,6 +238,13 @@ const carouselId = `carousel-${Math.random().toString(36).substr(2, 9)}`;
     cursor: pointer;
     transition: all 0.3s ease;
     padding: 0;
+  }
+
+  /* 24px touch target around the 10px dot (WCAG 2.5.8). */
+  .indicator::after {
+    content: "";
+    position: absolute;
+    inset: -7px;
   }
 
   .indicator:hover {

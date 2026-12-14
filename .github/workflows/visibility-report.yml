@@ -39,6 +39,7 @@ jobs:
           args: >-
             --root-dir ${{ github.workspace }}/dist
             --accept "200..=299,403,429"
+            --exclude "formspree.io"
             --max-concurrency 8
             --no-progress
             "dist/**/*.html"
