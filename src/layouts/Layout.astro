@@ -1,6 +1,14 @@
 ---
+import "@fontsource/cormorant-garamond/400.css";
+import "@fontsource/cormorant-garamond/600.css";
+import "@fontsource/cormorant-garamond/700.css";
+import "@fontsource/montserrat/300.css";
+import "@fontsource/montserrat/400.css";
+import "@fontsource/montserrat/500.css";
+import "@fontsource/montserrat/600.css";
 import "../styles/global.css";
-import { absoluteUrl, jsonLdString, organizationSchema } from "../lib/schema";
+import { absoluteUrl, jsonLdString, layoutSchemas } from "../lib/schema";
+import { pageTitle } from "../lib/meta";
 import { GA_MEASUREMENT_ID, PRODUCTION_HOST, type AnalyticsItem } from "../lib/analytics";
 
 interface Props {
@@ -9,25 +17,28 @@ interface Props {
   /** Site path of the social preview image. */
   image?: string;
   /** Page-specific JSON-LD, added after the organization block. */
-  jsonLd?: Record<string, unknown>;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   /** Property shown on this page, for GA4 view_item and begin_checkout events. */
   analyticsItem?: AnalyticsItem;
   /** Keep this page out of search results (e.g. an empty listing page). */
   noindex?: boolean;
+  /** Site path of the largest above-the-fold image, fetched early (e.g. a CSS background hero). */
+  preloadImage?: string;
 }
 
 const {
   title,
   description = "Boutique vacation rentals and short-term rental property management in Knoxville, TN.",
-  image,
+  image = "/images/knoxville-skyline.jpg",
   jsonLd,
   analyticsItem,
   noindex = false,
+  preloadImage,
 } = Astro.props;
 
-const fullTitle = `${title} | Wanderlund`;
+const fullTitle = pageTitle(title);
 const canonical = absoluteUrl(Astro.url.pathname.replace(/index\.html$/, ""));
-const schemas = jsonLd ? [organizationSchema(), jsonLd] : [organizationSchema()];
+const schemas = layoutSchemas(jsonLd);
 ---
 
 <!DOCTYPE html>
@@ -56,6 +67,7 @@ const schemas = jsonLd ? [organizationSchema(), jsonLd] : [organizationSchema()]
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
+    {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Wanderlund" />
     <meta property="og:title" content={fullTitle} />
@@ -64,12 +76,6 @@ const schemas = jsonLd ? [organizationSchema(), jsonLd] : [organizationSchema()]
     {image && <meta property="og:image" content={absoluteUrl(image)} />}
     <meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
     <script type="application/ld+json" set:html={jsonLdString(schemas)} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap"
-      rel="stylesheet"
-    />
   </head>
   <body data-analytics-item={analyticsItem && JSON.stringify(analyticsItem)}>
     <slot />

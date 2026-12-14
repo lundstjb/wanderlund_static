@@ -1,11 +1,18 @@
 import { describe, expect, it } from "vitest";
 import type { Property } from "../data/properties";
 import {
+  EMAIL,
+  GOOGLE_PROFILE_URL,
+  PHONE,
+  breadcrumbSchema,
   guideSchema,
   jsonLdString,
+  layoutSchemas,
   managementServiceSchema,
   organizationSchema,
   vacationRentalSchema,
+  webPageSchema,
+  websiteSchema,
 } from "./schema";
 
 const base: Property = {
@@ -148,5 +155,75 @@ describe("jsonLdString", () => {
     const out = jsonLdString({ description: "</script><b>" });
     expect(out).not.toContain("<");
     expect(JSON.parse(out).description).toBe("</script><b>");
+  });
+});
+
+describe("breadcrumbSchema", () => {
+  it("numbers items from 1 with absolute URLs", () => {
+    const s = breadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Properties", path: "/properties/" },
+      { name: "Jackson Flat Old City Knoxville", path: "/properties/jackson-flat-old-city-knoxville/" },
+    ]) as any;
+    expect(s["@type"]).toBe("BreadcrumbList");
+    expect(s["@id"]).toBe(
+      "https://www.wanderlund.com/properties/jackson-flat-old-city-knoxville/#breadcrumb",
+    );
+    expect(s.itemListElement).toHaveLength(3);
+    expect(s.itemListElement[2]).toEqual({
+      "@type": "ListItem",
+      position: 3,
+      name: "Jackson Flat Old City Knoxville",
+      item: "https://www.wanderlund.com/properties/jackson-flat-old-city-knoxville/",
+    });
+  });
+});
+
+describe("websiteSchema and webPageSchema", () => {
+  it("links the website to the organization", () => {
+    const s = websiteSchema() as any;
+    expect(s["@id"]).toBe("https://www.wanderlund.com/#website");
+    expect(s.publisher["@id"]).toBe(organizationSchema()["@id"]);
+    expect(s.inLanguage).toBe("en-US");
+  });
+
+  it("makes the page part of the website and about the organization", () => {
+    const s = webPageSchema({ path: "/", name: "X" }) as any;
+    expect(s["@id"]).toBe("https://www.wanderlund.com/#webpage");
+    expect(s.isPartOf["@id"]).toBe(websiteSchema()["@id"]);
+    expect(s.about["@id"]).toBe(organizationSchema()["@id"]);
+    expect(s.name).toBe("X");
+  });
+});
+
+describe("layoutSchemas", () => {
+  it("returns only the organization when a page has no JSON-LD", () => {
+    expect(layoutSchemas()).toEqual([organizationSchema()]);
+  });
+
+  it("puts the organization first, then a single page block", () => {
+    expect(layoutSchemas({ a: 1 })).toEqual([organizationSchema(), { a: 1 }]);
+  });
+
+  it("puts the organization first, then each block of an array", () => {
+    const out = layoutSchemas([{ a: 1 }, { b: 2 }]);
+    expect(out).toHaveLength(3);
+    expect(out[0]).toEqual(organizationSchema());
+  });
+});
+
+describe("contact constants", () => {
+  it("are the values in the organization schema", () => {
+    expect(PHONE).toBe("+1-865-712-1490");
+    expect(EMAIL).toBe("wanderlundventures@gmail.com");
+    expect(organizationSchema().telephone).toBe(PHONE);
+    expect(organizationSchema().email).toBe(EMAIL);
+  });
+});
+
+describe("organization profiles", () => {
+  it("links the Google Business Profile with sameAs", () => {
+    expect(GOOGLE_PROFILE_URL).toBe("https://www.google.com/search?kgmid=/g/11_08t_fpg");
+    expect(organizationSchema().sameAs).toEqual([GOOGLE_PROFILE_URL]);
   });
 });

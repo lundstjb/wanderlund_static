@@ -4,9 +4,11 @@ import { Users, Bed, Bath, ArrowRight, House } from "lucide-astro";
 
 interface Props {
   property: Property;
+  /** First card on the page: load it early, since it is the largest image above the fold. */
+  priority?: boolean;
 }
 
-const { property } = Astro.props;
+const { property, priority = false } = Astro.props;
 ---
 
 <a
@@ -15,7 +17,14 @@ const { property } = Astro.props;
 >
   <div class="card">
     <div class="image-wrapper">
-      <img src={property.image} alt={property.title} loading="lazy" />
+      <img
+        src={property.image}
+        alt={property.title}
+        width="800"
+        height="600"
+        loading={priority ? "eager" : "lazy"}
+        fetchpriority={priority ? "high" : "auto"}
+      />
       <div class="badge">{property.location}</div>
     </div>
     <div class="content">

@@ -14,6 +14,10 @@ export interface Property {
   image: string;
   images: string[];
   description: string;
+  /** Search result title, before " | Wanderlund". Falls back to title. */
+  metaTitle?: string;
+  /** Search result description, at most 160 chars. Falls back to a cut of description. */
+  metaDescription?: string;
   amenities: string[];
   airbnbUrl: string;
   /** Hospitable property ID for the direct booking widget. Omit to fall back to Airbnb. */
@@ -51,6 +55,9 @@ export const properties: Property[] = [
     isActive: true,
     slug: "jackson-flat-old-city-knoxville",
     title: "Jackson Flat Old City Knoxville",
+    metaTitle: "Jackson Flat: 2BR Old City Condo, Knoxville",
+    metaDescription:
+      "2BR/2BA condo in the historic JFG Flats building in Old City, Knoxville. Sleeps 6 with free parking, a full kitchen and a short walk to Covenant Health Park.",
     location: "Knoxville, TN",
     propertyType: "Apartment",
     nightlyFrom: 250,
@@ -134,6 +141,9 @@ export const properties: Property[] = [
     isActive: true,
     slug: "white-lily-old-city-knoxville",
     title: "White Lily Old City Knoxville",
+    metaTitle: "White Lily: 2BR Industrial Old City Condo",
+    metaDescription:
+      "Industrial 2BR condo in Old City Knoxville with two king beds, a queen pull-out, free parking and a full kitchen. Sleeps 6.",
     location: "Knoxville, TN",
     propertyType: "Apartment",
     nightlyFrom: 180,
@@ -249,6 +259,9 @@ export const properties: Property[] = [
     isActive: true,
     slug: "sokno-101",
     title: "SoKno 101 Getaway",
+    metaTitle: "SoKno 101: 2BR Townhome in South Knoxville",
+    metaDescription:
+      "Two-story 2BR/2.5BA townhome in South Knoxville. Sleeps 8, free parking for multiple cars, near Urban Wilderness trails and downtown.",
     location: "Knoxville, TN",
     propertyType: "House",
     nightlyFrom: 180,
@@ -369,6 +382,9 @@ export const properties: Property[] = [
     isActive: true,
     slug: "lilys-landing-old-city-knoxville",
     title: "Lily's Landing",
+    metaTitle: "Lily's Landing: 2BR Old City Condo, No Stairs",
+    metaDescription:
+      "First-floor 2BR/2BA condo with no stairs in the White Lily Building, Old City Knoxville. Sleeps 6, dedicated parking and a remote work set-up.",
     location: "Knoxville, TN",
     propertyType: "Apartment",
     nightlyFrom: 200,

@@ -1,13 +1,19 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { pageTitle } from "../lib/meta";
+import { webPageSchema, websiteSchema } from "../lib/schema";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import PropertyCard from "../components/PropertyCard.astro";
 import { properties } from "../data/properties";
+
+const TITLE = "Knoxville Vacation Rentals & STR Management";
 ---
 
 <Layout
-  title="Knoxville Vacation Rentals & Short-Term Rental Management"
+  title={TITLE}
+  preloadImage="/images/properties/jackson/EL8A9744.jpg"
+  jsonLd={[websiteSchema(), webPageSchema({ path: "/", name: pageTitle(TITLE) })]}
   description="Boutique vacation rentals in Knoxville, TN, and full-service short-term rental property management for Knoxville owners."
 >
   <Header />

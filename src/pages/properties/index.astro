@@ -24,7 +24,7 @@ import { properties } from "../../data/properties";
           <SearchWidget resultsUrl="/search/" />
         </div>
         <div class="property-grid">
-          {properties.map((property) => <PropertyCard property={property} />)}
+          {properties.map((property, i) => <PropertyCard property={property} priority={i === 0} />)}
         </div>
       </div>
     </section>

@@ -19,6 +19,7 @@ const carouselId = `carousel-${Math.random().toString(36).substr(2, 9)}`;
             src={img}
             alt={`Property photo ${index + 1}`}
             loading={index === 0 ? "eager" : "lazy"}
+            fetchpriority={index === 0 ? "high" : "auto"}
           />
         </div>
       ))

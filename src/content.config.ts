@@ -11,7 +11,7 @@ import { join } from "node:path";
 const guides = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/guides" }),
   schema: z.object({
-    /** Under 60 so it fits in search results with " | Wanderlund" added. */
+    /** At most 58 so it fits in search results; titles over 47 chars drop the " | Wanderlund" suffix. */
     title: z.string().max(58),
     /** Meta description and card summary. */
     description: z.string().min(50).max(160),
