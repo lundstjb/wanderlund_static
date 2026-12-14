@@ -111,12 +111,15 @@ describe("managementServiceSchema", () => {
       (o: any) => o.itemOffered.name,
     );
     expect(names).toEqual([
-      "Listing Management",
+      "Airbnb, Vrbo and Direct Booking Listings",
       "Dynamic Pricing",
-      "Guest Services",
-      "Professional Turnover",
+      "Guest Screening and Damage Protection",
+      "24/7 Guest Support",
+      "Automated Check-In and Guidebooks",
+      "Cleaning With In-House Linens",
+      "Restocking",
       "Routine Inspections",
-      "Financial Reporting",
+      "Monthly Owner Statements",
     ]);
   });
 });

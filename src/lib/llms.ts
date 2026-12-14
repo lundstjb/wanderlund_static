@@ -103,26 +103,41 @@ ${listings}
 
 Source: ${SITE}/services/
 
-Wanderlund provides full-service short-term rental management for furnished residential properties in Knoxville.
+Wanderlund is a full-service vacation rental property management company for Knoxville homeowners, managing Airbnb, Vrbo and direct-booking stays. It is owner-run and deliberately keeps a small, capped portfolio, so each property gets direct attention from ownership.
 
-- Listing Management: Professional listings on Airbnb and VRBO, including photography and direct booking options.
-- Dynamic Pricing: Demand-based pricing to capture peak market rates and maximize occupancy.
-- Guest Services: Round-the-clock support, automated check-in, and customized digital guidebooks for every stay.
-- Professional Turnover: Coordination of cleaning, laundry, and property staging.
-- Routine Inspections: Regular walkthroughs so appliances and features stay in good condition.
-- Financial Reporting: Detailed monthly statements and real-time booking information.
+### Included for every property
+
+- Airbnb, Vrbo and direct booking: listings on all three, on one synced calendar.
+- Dynamic Pricing: nightly rates that follow Knoxville demand to capture peak rates and fill the calendar.
+- Guest Screening and Damage Protection: guests are screened before arrival, and stays are backed by damage protection.
+- 24/7 Guest Support: round-the-clock support, including after-hours emergencies.
+- Automated Check-In and Guidebooks: self check-in and a custom digital guidebook for every home.
+- Cleaning With In-House Linens: turnovers after every stay, with linens laundered in-house.
+- Restocking: coffee, toiletries, paper goods and other essentials kept stocked.
+- Routine Inspections: regular walkthroughs to catch small issues early.
+- Monthly Owner Statements: monthly reporting on bookings, revenue and expenses, plus real-time booking information.
+
+### Add-on services (additional fee)
+
+- Preventive maintenance through local vendors
+- Seasonal prep: winterizing, freeze protection and HVAC checks
+- Deep or off-season cleaning
+- New-rental setup and furnishing
+- Interior design and staging
+- Professional video and photo refreshes
+- Social media promotion
 
 ### Pricing
 
 - Management Fee: A percentage of the accommodation rate, net of taxes and platform fees.
-- Onboarding Fee: A one-time setup fee covering photography, portal integration, and guidebook publishing.
-- Supply Fee: A flat monthly rate to keep the property stocked with essential amenities.
+- Onboarding Fee: A one-time setup fee covering professional photography, listing and booking setup, and the guidebook.
+- Supply Fee: A flat monthly rate to keep the property stocked with essentials.
+- Exact rates are shared after Wanderlund has seen the property.
 
 ### Owner perks
 
 - Unlimited Personal Use: Owners keep full access for personal stays with no blackout dates.
-- Maintenance Authority: Minor repairs are handled immediately to protect the property and the guest experience.
-- Inventory Support: The property stays stocked with essentials like paper products, coffee, and soaps.
+- Maintenance Authority: Minor repairs are handled right away to protect the property and the guest experience.
 
 ## About Wanderlund
 

@@ -6,23 +6,124 @@ import { managementServiceSchema } from "../lib/schema";
 import {
   TrendingUp,
   LineChart,
-  Star,
+  ShieldCheck,
+  Headphones,
+  KeyRound,
   Sparkles,
+  Package,
   ClipboardCheck,
   PieChart,
   DollarSign,
   Rocket,
-  Package,
   Home,
   Wrench,
-  ClipboardList,
   CheckCircle2,
 } from "lucide-astro";
+
+const included = [
+  {
+    icon: TrendingUp,
+    title: "Airbnb, Vrbo and Direct Booking",
+    text: "Your home listed on Airbnb, Vrbo and our direct-booking site, on one synced calendar, so guests can book wherever they search.",
+  },
+  {
+    icon: LineChart,
+    title: "Dynamic Pricing",
+    text: "Nightly rates that follow Knoxville demand, from UT game weekends and concerts to holidays and slow weeks, to capture peak rates and fill the calendar.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Guest Screening and Damage Protection",
+    text: "Guests are screened before they arrive, and stays are backed by damage protection.",
+  },
+  {
+    icon: Headphones,
+    title: "24/7 Guest Support",
+    text: "Round-the-clock answers for guests, including after-hours emergencies.",
+  },
+  {
+    icon: KeyRound,
+    title: "Automated Check-In and Guidebooks",
+    text: "Smooth self check-in and a custom digital guidebook for every home.",
+  },
+  {
+    icon: Sparkles,
+    title: "Cleaning With In-House Linens",
+    text: "Turnovers after every stay, with linens laundered by our own team instead of sent out, so every bed meets our standard.",
+  },
+  {
+    icon: Package,
+    title: "Restocking",
+    text: "Coffee, toiletries, paper goods and the other essentials guests expect, kept stocked.",
+  },
+  {
+    icon: ClipboardCheck,
+    title: "Routine Inspections",
+    text: "Regular walkthroughs to catch small issues before guests do.",
+  },
+  {
+    icon: PieChart,
+    title: "Monthly Owner Statements",
+    text: "Clear monthly reporting on bookings, revenue and expenses, plus real-time booking information.",
+  },
+];
+
+const addOns = [
+  "Preventive maintenance through our trusted local vendors",
+  "Seasonal prep: winterizing, freeze protection and HVAC checks",
+  "Deep or off-season cleaning",
+  "New-rental setup: furnishing and getting a property guest-ready",
+  "Interior design and staging",
+  "Professional video and photo refreshes",
+  "Social media promotion for your property",
+];
+
+const steps = [
+  {
+    title: "Talk with us",
+    text: "Tell us about your property, and we'll tell you honestly whether it's a fit.",
+  },
+  {
+    title: "Onboarding",
+    text: "We set up your listings, professional photography, pricing, guidebook and booking channels.",
+  },
+  {
+    title: "Launch",
+    text: "Your home goes live on Airbnb, Vrbo and our direct-booking site.",
+  },
+  {
+    title: "Ongoing management",
+    text: "We run the day-to-day work, and you get a statement every month.",
+  },
+];
+
+const faqs = [
+  {
+    q: "How much does vacation rental property management cost in Knoxville?",
+    a: "Full-service short-term rental managers in Knoxville typically charge a percentage of booking revenue, plus setup and supply fees. Ours is a percentage of the accommodation rate after taxes and platform fees, plus a one-time onboarding fee and a flat monthly supply fee. We share exact numbers after we've seen your home.",
+  },
+  {
+    q: "Can I still use my property?",
+    a: "Yes. Owners have unlimited personal use with no blackout dates. Just block the dates you want.",
+  },
+  {
+    q: "Do you manage Vrbo listings as well as Airbnb?",
+    a: "Yes. We list on Airbnb, Vrbo and our own direct-booking site, and keep all of them on one synced calendar.",
+  },
+  {
+    q: "Do you take every property?",
+    a: "No. We keep our portfolio small and take on homes that fit our standards for design, comfort and location, so each one gets real attention.",
+  },
+  {
+    q: "Who handles a guest problem at 2 a.m.?",
+    a: "We do. Guest support runs 24/7, including after-hours emergencies.",
+  },
+];
 ---
 
 <Layout
-  title="Knoxville Short-Term Rental Property Management"
-  description="Full-service Airbnb and VRBO management for Knoxville owners: pricing, guest services, turnovers, inspections and monthly reporting."
+  title="Vacation Rental Property Management in Knoxville"
+  description="Full-service vacation rental and Airbnb property management in Knoxville from a small, owner-run team, with in-house linens and 24/7 guest support."
   jsonLd={managementServiceSchema()}
 >
   <Header />
@@ -31,72 +132,105 @@ import {
     <section class="section">
       <div class="container">
         <div class="section-header text-center">
-          <h1>Full-Service Short-Term Rental Management in Knoxville</h1>
-          <p class="max-w-2xl mx-auto">
-            Wanderlund provides full-service short-term rental management for
-            furnished residential properties in Knoxville.
+          <h1>Vacation Rental &amp; Airbnb Property Management in Knoxville</h1>
+          <p class="lead max-w-2xl mx-auto">
+            Wanderlund is a full-service vacation rental management company for
+            Knoxville homeowners, managing Airbnb, Vrbo and direct-booking stays.
+            We're run by our owners and kept small on purpose. We handle pricing,
+            guests, cleaning, linens and reporting, so your home earns like a
+            top-rated rental without becoming your second job.
           </p>
-        </div>
-
-        <div class="services-grid mt-12">
-          <div class="service-card">
-            <div class="icon-wrapper"><TrendingUp size={32} /></div>
-            <h3>Listing Management</h3>
-            <p>
-              Professional listings on Airbnb and VRBO, including photography
-              and direct booking options.
-            </p>
-          </div>
-          <div class="service-card">
-            <div class="icon-wrapper"><LineChart size={32} /></div>
-            <h3>Dynamic Pricing</h3>
-            <p>
-              Demand-based pricing models to capture peak market rates and
-              maximize your occupancy.
-            </p>
-          </div>
-          <div class="service-card">
-            <div class="icon-wrapper"><Star size={32} /></div>
-            <h3>Guest Services</h3>
-            <p>
-              Round-the-clock support, automated check-in, and customized
-              digital guidebooks for every stay.
-            </p>
-          </div>
-          <div class="service-card">
-            <div class="icon-wrapper"><Sparkles size={32} /></div>
-            <h3>Professional Turnover</h3>
-            <p>
-              Complete coordination of cleaning, laundry, and property staging
-              to elite standards.
-            </p>
-          </div>
-          <div class="service-card">
-            <div class="icon-wrapper"><ClipboardCheck size={32} /></div>
-            <h3>Routine Inspections</h3>
-            <p>
-              Regular walkthroughs to ensure all appliances and features remain
-              in top-tier condition.
-            </p>
-          </div>
-          <div class="service-card">
-            <div class="icon-wrapper"><PieChart size={32} /></div>
-            <h3>Financial Reporting</h3>
-            <p>
-              Detailed monthly statements and real-time booking information.
-            </p>
+          <div class="hero-actions">
+            <a href="/contact/" class="btn btn-primary"
+              >Talk to us about your property</a
+            >
           </div>
         </div>
       </div>
     </section>
 
     <section class="section bg-secondary">
+      <div class="container narrow">
+        <h2>Small on purpose</h2>
+        <p>
+          Most property management companies grow by adding as many homes as
+          they can. We don't. We cap our portfolio so every property gets direct
+          attention from ownership: its own pricing strategy, its own guest
+          experience, and someone who knows the home personally.
+        </p>
+        <p>
+          That's a promise a high-volume company can't make. When you call, you
+          reach the people running your property.
+        </p>
+        <p>
+          We also choose the homes we take on. We look for properties with good
+          design, real comfort and local character, because that's what earns
+          great reviews and steady bookings.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
       <div class="container">
         <div class="section-header text-center">
-          <h2>Simple Pricing</h2>
+          <h2>What's included</h2>
           <p class="max-w-2xl mx-auto">
-            Our fees are designed to align our success with yours. We only make
-            money when you do.
+            Every property we manage gets the full short-term rental management
+            package.
+          </p>
+        </div>
+
+        <div class="services-grid mt-12">
+          {
+            included.map(({ icon: Icon, title, text }) => (
+              <div class="service-card">
+                <div class="icon-wrapper">
+                  <Icon size={32} />
+                </div>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section bg-secondary">
+      <div class="container narrow">
+        <h2>Add-on services</h2>
+        <p>Available when your property needs them, for an additional fee:</p>
+        <ul class="plain-list">
+          {addOns.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header text-center">
+          <h2>How it works</h2>
+        </div>
+        <ol class="steps mt-12">
+          {
+            steps.map(({ title, text }) => (
+              <li class="service-card">
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section class="section bg-secondary">
+      <div class="container">
+        <div class="section-header text-center">
+          <h2>How our pricing works</h2>
+          <p class="max-w-2xl mx-auto">
+            Our fees are designed so we only do well when you do. We share exact
+            rates once we've seen your property.
           </p>
         </div>
 
@@ -105,25 +239,22 @@ import {
             <div class="icon-wrapper"><DollarSign size={32} /></div>
             <h3>Management Fee</h3>
             <p>
-              We charge a percentage based on the accommodation rate, net of
-              taxes and platform fees.
+              A percentage of the accommodation rate, net of taxes and platform
+              fees.
             </p>
           </div>
           <div class="service-card">
             <div class="icon-wrapper"><Rocket size={32} /></div>
             <h3>Onboarding Fee</h3>
             <p>
-              A one-time setup covers photography, portal integration, and
-              guidebook publishing.
+              A one-time setup that covers professional photography, listing and
+              booking setup, and your guidebook.
             </p>
           </div>
           <div class="service-card">
             <div class="icon-wrapper"><Package size={32} /></div>
             <h3>Supply Fee</h3>
-            <p>
-              A flat monthly rate to keep your property stocked with essential
-              amenities.
-            </p>
+            <p>A flat monthly rate to keep your home stocked with essentials.</p>
           </div>
         </div>
       </div>
@@ -132,39 +263,54 @@ import {
     <section class="section">
       <div class="container">
         <div class="section-header text-center">
-          <h2>Owner Perks</h2>
-          <p class="max-w-2xl mx-auto">
-            Enjoy the benefits of ownership without the hassle of day-to-day
-            operations.
-          </p>
+          <h2>Owner perks</h2>
         </div>
 
-        <div class="services-grid mt-12">
+        <div class="services-grid two-up mt-12">
           <div class="service-card">
             <div class="icon-wrapper"><Home size={32} /></div>
             <h3>Unlimited Personal Use</h3>
             <p>
-              Owners maintain full access for personal stays with no black-out
-              dates.
+              Stay in your own home whenever you like, with no blackout dates.
             </p>
           </div>
           <div class="service-card">
             <div class="icon-wrapper"><Wrench size={32} /></div>
             <h3>Maintenance Authority</h3>
             <p>
-              We handle minor repairs immediately to protect your asset and the
-              guest experience.
+              We handle minor repairs right away to protect your home and your
+              reviews.
             </p>
           </div>
-          <div class="service-card">
-            <div class="icon-wrapper"><ClipboardList size={32} /></div>
-            <h3>Inventory Support</h3>
-            <p>
-              We ensure your property is fully stocked with essentials like
-              paper products, coffee, and soaps to ensure your guests feel at
-              home when they stay at your property.
-            </p>
-          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section bg-secondary">
+      <div class="container narrow">
+        <h2>Where we manage</h2>
+        <p>
+          We manage vacation rentals across Knoxville, with a focus on the Old
+          City, downtown and South Knoxville: walkable neighborhoods where guests
+          want to stay. See the homes we manage on our <a href="/properties/"
+            >properties page</a
+          >.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container narrow">
+        <h2>Owner questions</h2>
+        <div class="faq">
+          {
+            faqs.map(({ q, a }) => (
+              <div class="faq-item">
+                <h3>{q}</h3>
+                <p>{a}</p>
+              </div>
+            ))
+          }
         </div>
       </div>
     </section>
@@ -173,10 +319,10 @@ import {
       <div class="container">
         <div class="cta-banner">
           <div class="cta-content">
-            <h2>Ready to elevate your investment?</h2>
+            <h2>Ready to talk about your property?</h2>
             <p class="cta-intro">
-              We are intentionally building a highly curated Knoxville
-              portfolio. As a founding client, your property receives:
+              We are intentionally building a small, carefully chosen Knoxville
+              portfolio. If your home is a fit, you get:
             </p>
             <ul class="cta-list">
               <li>
@@ -185,27 +331,15 @@ import {
               </li>
               <li>
                 <CheckCircle2 size={24} />
-                <span>Customized revenue strategy — not templated systems</span>
+                <span>A pricing strategy built for your home, not a template</span>
               </li>
               <li>
                 <CheckCircle2 size={24} />
-                <span>Immediate responsiveness and priority attention</span>
-              </li>
-              <li>
-                <CheckCircle2 size={24} />
-                <span>A performance-driven partnership from day one</span>
+                <span>Fast answers from the people running your property</span>
               </li>
             </ul>
-            <p class="cta-outro">
-              We are not scaling for volume. We are building a reputation for
-              exceptional execution — property by property. If you’re seeking a
-              strategic, hands-off management partner — not a volume based
-              service provider — we invite you to schedule a call with us.
-            </p>
             <div class="cta-actions">
-              <a href="/contact/" class="btn btn-outline"
-                >Get a Free Consultation</a
-              >
+              <a href="/contact/" class="btn btn-outline">Start the conversation</a>
             </div>
           </div>
         </div>
@@ -241,11 +375,62 @@ import {
     font-size: 3rem;
     margin-bottom: 1.5rem;
   }
+  .section-header h1 {
+    font-size: clamp(2.25rem, 5vw, 3rem);
+  }
+  .lead {
+    font-size: 1.15rem;
+    line-height: 1.7;
+  }
+  .hero-actions {
+    margin-top: 2rem;
+  }
+
+  .narrow {
+    max-width: 46rem;
+  }
+  .narrow h2 {
+    font-size: 2.25rem;
+    margin-bottom: 1.25rem;
+  }
+  .narrow p {
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  .plain-list {
+    margin: 1rem 0 0;
+    padding-left: 1.25rem;
+    display: grid;
+    gap: 0.6rem;
+    line-height: 1.6;
+  }
 
   .services-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 2rem;
+  }
+  .services-grid.two-up {
+    max-width: 52rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .steps {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    counter-reset: step;
+  }
+  .steps li {
+    counter-increment: step;
+  }
+  .steps li h3::before {
+    content: counter(step) ". ";
+    color: var(--accent);
   }
 
   .service-card {
@@ -281,7 +466,6 @@ import {
     background: var(--bg-secondary);
   }
 
-  /* When not in a bg-secondary block, standard background is fine, but lets ensure distinctiveness */
   section:not(.bg-secondary) .service-card {
     background: var(--bg-secondary);
   }
@@ -293,6 +477,19 @@ import {
   .service-card h3 {
     margin-bottom: 1rem;
     font-size: 1.25rem;
+  }
+
+  .faq {
+    display: grid;
+    gap: 1.75rem;
+    margin-top: 1.5rem;
+  }
+  .faq-item h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+  }
+  .faq-item p {
+    margin: 0;
   }
 
   .cta-banner {
@@ -337,18 +534,14 @@ import {
     opacity: 0.9;
   }
 
-  .cta-outro {
-    font-size: 1.1rem;
-    color: rgba(255, 255, 255, 0.8);
-    margin-bottom: 2.5rem;
-    line-height: 1.6;
-  }
-
   .cta-actions {
     margin-top: 2rem;
   }
 
   @media (max-width: 768px) {
+    .section-header h2 {
+      font-size: 2.25rem;
+    }
     .cta-banner {
       padding: 2.5rem 1.5rem;
     }
