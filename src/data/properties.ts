@@ -166,7 +166,7 @@ export const properties: Property[] = [
       "/images/properties/white_lily/18ae3d00-5db2-40f9-befb-26480615cc35.jpeg",
       "/images/properties/white_lily/190dc809-c85c-4e48-aa3b-27609feafa5b.jpeg",
       "/images/properties/white_lily/22264deb-d29a-4bdf-8b72-1d3ea96ee01e.jpeg",
-      "/images/properties/white_lily/22fcc0c6-ff4f-13bc-9e8c-0859e9864b.jpeg",
+      "/images/properties/white_lily/22fcc0c6-ff4f-4f13-bc9e-8c0859e9864b.jpeg",
       "/images/properties/white_lily/26e75654-6deb-4724-bb7b-6991674e4487.jpeg",
       "/images/properties/white_lily/2c16adf3-7eb5-41fe-b974-ad6c86cd8913.jpeg",
       "/images/properties/white_lily/34239b0c-d6bd-4c2e-a456-6d3087649dd6.jpeg",
