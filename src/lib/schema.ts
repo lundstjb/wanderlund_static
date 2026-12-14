@@ -45,12 +45,15 @@ const CHECKIN_TIME = "16:00:00";
 const CHECKOUT_TIME = "10:00:00";
 
 const MANAGEMENT_SERVICES = [
-  "Listing Management",
+  "Airbnb, Vrbo and Direct Booking Listings",
   "Dynamic Pricing",
-  "Guest Services",
-  "Professional Turnover",
+  "Guest Screening and Damage Protection",
+  "24/7 Guest Support",
+  "Automated Check-In and Guidebooks",
+  "Cleaning With In-House Linens",
+  "Restocking",
   "Routine Inspections",
-  "Financial Reporting",
+  "Monthly Owner Statements",
 ];
 
 /** Schema.org Service for the property management offering on /services/. */
@@ -60,10 +63,10 @@ export function managementServiceSchema(): JsonLd {
     "@context": "https://schema.org",
     "@type": "Service",
     "@id": `${url}#service`,
-    name: "Short-term rental property management in Knoxville, TN",
-    serviceType: "Short-term rental property management",
+    name: "Vacation rental property management in Knoxville, TN",
+    serviceType: "Vacation rental property management",
     description:
-      "Full-service Airbnb and VRBO management for furnished residential properties in Knoxville, Tennessee.",
+      "Full-service vacation rental and Airbnb property management for furnished residential properties in Knoxville, Tennessee, including Vrbo and direct booking.",
     url,
     provider: { "@id": ORG_ID },
     areaServed: { "@type": "City", name: "Knoxville, TN" },
