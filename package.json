@@ -11,6 +11,8 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/literata": "^5.3.1",
     "@fontsource/cormorant-garamond": "^5.3.1",
     "@fontsource/montserrat": "^5.3.1",
     "@lucide/astro": "^0.575.0",

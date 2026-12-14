@@ -6,6 +6,10 @@ describe("includeInSitemap", () => {
     expect(includeInSitemap("https://www.wanderlund.com/search/")).toBe(false);
   });
 
+  it("drops the unlisted carol songbook", () => {
+    expect(includeInSitemap("https://www.wanderlund.com/carols/")).toBe(false);
+  });
+
   it("keeps property pages", () => {
     expect(includeInSitemap("https://www.wanderlund.com/properties/sokno-101/")).toBe(true);
   });

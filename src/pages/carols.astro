@@ -1,0 +1,655 @@
+---
+// Standalone family caroling songbook. Unlisted: noindex, kept out of the
+// sitemap (src/lib/sitemap.ts) and not linked from the rest of the site.
+import "@fontsource-variable/literata/wght.css";
+import "@fontsource-variable/literata/wght-italic.css";
+import "@fontsource-variable/bricolage-grotesque/wght.css";
+import { CAROLS } from "../data/carols";
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0F1F18" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#FBF6EC" media="(prefers-color-scheme: light)" />
+  <title>Front Porch Carols</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="top-row">
+      <h1 class="brand">Front Porch <span>Carols</span></h1>
+      <nav class="tabs" aria-label="Sections">
+        <button class="tab" id="tab-songs" type="button">Songs</button>
+        <button class="tab" id="tab-setlist" type="button">Setlist <b id="tab-count">0</b></button>
+      </nav>
+    </div>
+    <div class="lights" data-lights></div>
+  </header>
+
+  <main id="view-library">
+    <p class="lede">{CAROLS.length} traditional carols with full lyrics. Add your favorites to the setlist, then start caroling for big print, one verse at a time. Every song you finish lights a bulb.</p>
+    <label for="q" class="count field-label">Search by title or any line you remember</label>
+    <input id="q" class="search" type="search" placeholder="e.g. figgy pudding" autocomplete="off" />
+    <div class="chips" id="chips" role="group" aria-label="Filter carols">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-filter="kid" aria-pressed="false">Kid-friendly</button>
+      <button class="chip" type="button" data-filter="lively" aria-pressed="false">Lively</button>
+      <button class="chip" type="button" data-filter="gentle" aria-pressed="false">Gentle</button>
+      <button class="chip" type="button" data-filter="finale" aria-pressed="false">Big finish</button>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <ul class="songs" id="songs"></ul>
+    <div class="fine">
+      <p>Every carol here is traditional and in the public domain. Once this page has loaded with signal, it keeps working with none.</p>
+      <button class="btn sm theme-btn" type="button"></button>
+    </div>
+  </main>
+
+  <main id="view-setlist" hidden>
+    <div class="set-head">
+      <h2>Tonight's setlist</h2>
+      <span class="set-sum" id="set-sum"></span>
+    </div>
+    <p class="note" id="set-note"></p>
+    <div class="set-actions-top" id="set-top"></div>
+    <textarea id="copybox" class="copybox" readonly hidden aria-label="Setlist as plain text"></textarea>
+    <ol class="setlist" id="setlist"></ol>
+    <div id="set-empty" class="empty" hidden>
+      <p>Emptier than the McCallister house. Open Songs and tap Add on the carols you want to sing.</p>
+      <button class="btn primary" type="button" id="browse">Browse songs</button>
+    </div>
+  </main>
+</div>
+
+<div class="sing" id="sing" role="dialog" aria-modal="true" aria-label="Caroling mode" hidden>
+  <div class="sing-top">
+    <button class="btn sm" type="button" id="sing-close">Done</button>
+    <span class="sing-pos" id="sing-pos"></span>
+    <div class="sing-tools">
+      <button class="btn sm" type="button" id="fs-down" aria-label="Smaller text">A&minus;</button>
+      <button class="btn sm" type="button" id="fs-up" aria-label="Larger text">A+</button>
+      <button class="btn sm" type="button" id="mode-btn"></button>
+      <button class="btn sm theme-btn" type="button"></button>
+    </div>
+  </div>
+  <div class="lights sing-lights" data-lights></div>
+  <div class="sing-body" id="sing-body"></div>
+  <div class="sing-nav" id="sing-nav">
+    <button class="btn" type="button" id="prev">Back</button>
+    <button class="btn primary" type="button" id="next">Next</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<style is:global>
+/* A pocket songbook: one narrow column, list rows, and a full-screen sing view
+   that holds one verse at a time in large type. Night is the default mood. */
+:root {
+  --bg: #FBF6EC; --surface: #FFFFFF; --surface-2: #EFE7D6; --fg: #13261E; --muted: #4F6158;
+  --line: #DDD3C0; --accent: #A3202B; --accent-fg: #FFFFFF; --accent-soft: #F6DFE0; --focus: #1F4D3F;
+  --wire: #3B4A42; --socket: #6E7A72; --bulb-off: #C9C2B3;
+  --font-display: "Bricolage Grotesque Variable", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-lyric: "Literata Variable", Georgia, "Times New Roman", serif;
+  --lyric-size: 1.9rem;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1F18; --surface: #17291F; --surface-2: #203629; --fg: #F6EEDB; --muted: #A9B8AD;
+    --line: #2D4538; --accent: #F2B84B; --accent-fg: #1B1303; --accent-soft: #3A3014; --focus: #F2B84B;
+    --wire: #4A5D52; --socket: #7D8A81; --bulb-off: #33473C;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F1F18; --surface: #17291F; --surface-2: #203629; --fg: #F6EEDB; --muted: #A9B8AD;
+  --line: #2D4538; --accent: #F2B84B; --accent-fg: #1B1303; --accent-soft: #3A3014; --focus: #F2B84B;
+  --wire: #4A5D52; --socket: #7D8A81; --bulb-off: #33473C;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 400 1rem/1.45 var(--font-display);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
+  -webkit-text-size-adjust: 100%;
+}
+body.locked { overflow: hidden; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.wrap { max-width: 44rem; margin-inline: auto; }
+
+/* header */
+.top { position: sticky; top: 0; z-index: 9; background: var(--bg);
+  padding-top: calc(env(safe-area-inset-top, 0px) + 12px); border-bottom: 1px solid var(--line); }
+.top-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.brand { margin: 0; font-size: 1.35rem; font-weight: 800; letter-spacing: -.01em; line-height: 1.1; }
+.brand span { font-weight: 500; color: var(--accent); }
+.tabs { display: flex; gap: 4px; }
+.tab { background: none; border: 0; border-bottom: 3px solid transparent; padding: 8px 10px; font-weight: 600; color: var(--muted); min-height: 44px; }
+.tab[aria-current="page"] { color: var(--fg); border-bottom-color: var(--accent); }
+.tab b { font-variant-numeric: tabular-nums; }
+
+/* the light string */
+.lights { position: relative; height: 46px; margin-top: 4px; }
+.lights .wire { position: absolute; inset: 0 0 auto; width: 100%; height: 14px; overflow: visible; }
+.lights .wire path { fill: none; stroke: var(--wire); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.lights ol { position: absolute; inset: 0; margin: 0; padding: 0 4px; list-style: none; display: flex; justify-content: space-around; align-items: flex-start; }
+.lights li { display: flex; }
+.lights li:nth-child(odd) { margin-top: 5px; }
+.lights li:nth-child(even) { margin-top: 9px; }
+.bulb { width: 14px; height: 26px; display: block; transform-origin: 50% 0; }
+.bulb .socket { fill: var(--socket); }
+.bulb .glass { fill: var(--bulb-off); transition: fill .3s ease-out; }
+.bulb.on .glass, .bulb.now .glass { fill: var(--c); }
+.bulb.on { filter: drop-shadow(0 0 4px var(--c)); }
+.bulb.now { filter: drop-shadow(0 0 7px var(--c)); animation: glow 2.4s ease-in-out infinite; }
+.dud { background: none; border: 0; padding: 0; min-width: 44px; min-height: 44px; margin-top: -4px; display: flex; justify-content: center; }
+.dud .bulb { transform: rotate(14deg); }
+.dud.flicker .glass { animation: flicker 1s steps(1, end); }
+@keyframes glow { 50% { opacity: .72; } }
+@keyframes flicker {
+  0% { fill: #F2B84B; } 12% { fill: var(--bulb-off); } 24% { fill: #F2B84B; }
+  40% { fill: var(--bulb-off); } 52% { fill: #F2B84B; } 70% { fill: var(--bulb-off); }
+}
+.sing-lights { width: 100%; max-width: 40rem; margin-inline: auto; flex: none; }
+
+/* library */
+.lede { margin: 20px 0 16px; color: var(--muted); max-width: 34rem; }
+.field-label { display: block; margin: 0 0 6px; }
+.search { width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-size: 1rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.chip { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 6px 14px; min-height: 44px; font-weight: 550; font-size: .9rem; }
+.chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.count { margin: 10px 0 0; color: var(--muted); font-size: .875rem; }
+.songs { list-style: none; margin: 6px 0 0; padding: 0; }
+.song { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; border-bottom: 1px solid var(--line); }
+.song .open { display: block; text-align: left; background: none; border: 0; padding: 14px 0; min-width: 0; }
+.song .t { display: block; font-size: 1.15rem; font-weight: 650; line-height: 1.2; }
+.song .sub { display: block; margin-top: 3px; font: italic 400 .9rem/1.3 var(--font-lyric); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.song .meta { display: block; margin-top: 4px; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.empty { padding: 28px 0; color: var(--muted); }
+.fine { margin: 28px 0 0; color: var(--muted); font-size: .85rem; max-width: 34rem; }
+.fine .btn { margin-top: 12px; }
+
+/* buttons */
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 10px 16px; min-height: 44px; font-weight: 600; transition: background-color .15s ease-out; }
+.btn.primary { background: var(--accent); color: var(--accent-fg); border-color: transparent; }
+.btn.add { min-width: 6.2rem; }
+.btn.add.on { background: var(--accent-soft); border-color: var(--accent); color: var(--fg); }
+.btn:disabled { opacity: .4; cursor: default; }
+.btn.sm { padding: 6px 12px; font-size: .9rem; }
+
+/* setlist */
+.set-head { margin: 22px 0 4px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; justify-content: space-between; }
+.set-head h2 { margin: 0; font-size: 1.5rem; letter-spacing: -.01em; }
+.set-sum { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+.note { margin: 6px 0 0; color: var(--muted); font-size: .9rem; }
+.set-actions-top { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 4px; }
+.setlist { list-style: none; margin: 8px 0 0; padding: 0; }
+.set-item { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 4px 10px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.pos { font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; font-size: 1.15rem; line-height: 1.3; }
+.set-title { background: none; border: 0; padding: 0; text-align: left; font-size: 1.15rem; font-weight: 650; line-height: 1.3; min-height: 44px; }
+.set-main { min-width: 0; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.leader { width: 100%; max-width: 18rem; min-height: 44px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-size: 1rem; }
+.set-actions { grid-column: 2; display: flex; gap: 8px; margin-top: 4px; }
+.icon { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line); background: var(--surface); border-radius: 6px; }
+.icon:disabled { opacity: .35; cursor: default; }
+.icon svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.copybox { display: block; width: 100%; min-height: 10rem; margin-top: 12px; padding: 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font: 400 .9rem/1.4 var(--font-lyric); }
+
+/* caroling mode */
+.sing { position: fixed; inset: 0; z-index: 50; background: var(--bg); color: var(--fg); display: flex; flex-direction: column;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.sing-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding-block: 10px; width: 100%; max-width: 40rem; margin-inline: auto; }
+.sing-pos { font-size: .9rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.sing-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+.sing-body { flex: 1; min-height: 0; overflow-y: auto; width: 100%; max-width: 40rem; margin-inline: auto; padding-block: 12px 24px; overscroll-behavior: contain; border-top: 1px solid var(--line); }
+.sing-song { margin: 0; font-size: 1.05rem; font-weight: 700; letter-spacing: -.005em; }
+.sing-leader, .job { margin: 4px 0 0; color: var(--muted); font-size: .95rem; }
+.job b { color: var(--fg); font-weight: 650; }
+.progress { display: flex; gap: 4px; margin: 14px 0 18px; }
+.progress i { flex: 1; height: 5px; border-radius: 3px; background: var(--surface-2); }
+.progress i.done { background: var(--muted); }
+.progress i.now { background: var(--accent); }
+.sec-label { margin: 0 0 8px; font-size: .8rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--accent); }
+.lyric { margin: 0; font-family: var(--font-lyric); font-size: var(--lyric-size); line-height: 1.32; white-space: pre-line; overflow-wrap: anywhere; }
+.lyric.c { font-style: italic; padding-left: 1.1rem; }
+.blk { margin-top: 28px; }
+.blk:first-of-type { margin-top: 20px; }
+.job { margin-top: 22px; }
+.endcard h2 { margin: 20px 0 8px; font-size: 2rem; line-height: 1.1; letter-spacing: -.015em; text-wrap: balance; }
+.endcard p { color: var(--muted); margin: 0 0 20px; }
+.endcard .row { display: flex; flex-wrap: wrap; gap: 10px; }
+.sing-nav { display: grid; grid-template-columns: 1fr 2.2fr; gap: 12px; padding-block: 12px; width: 100%; max-width: 40rem; margin-inline: auto; border-top: 1px solid var(--line); }
+.sing-nav .btn { min-height: 58px; font-size: 1.05rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sing-nav.solo { grid-template-columns: 1fr; }
+
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 70;
+  background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 6px; font-weight: 600; font-size: .9rem; max-width: calc(100vw - 32px); text-align: center; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+@media (min-width: 600px) { .brand { font-size: 1.6rem; } }
+</style>
+
+<script>
+import { CAROLS, MOODS, STARTER, buildSections, type Carol, type Section } from "../data/carols";
+
+type Song = Carol & { sections: Section[]; first: string; lines: number; hay: string };
+interface SetItem { id: string; leader: string }
+
+const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector(s) as T;
+const store = {
+  get<T>(k: string, d: T): T {
+    try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; }
+  },
+  set(k: string, v: unknown) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage full or blocked */ } },
+};
+
+/** Tiny element builder. Children may be strings, nodes, arrays or falsy. */
+function h(tag: string, attrs: Record<string, any> | null, ...kids: any[]): HTMLElement {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs ?? {})) {
+    if (v == null || v === false) continue;
+    if (k === "class") e.className = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (k === "html") e.innerHTML = v;
+    else e.setAttribute(k, v === true ? "" : String(v));
+  }
+  const add = (c: any) => {
+    if (c == null || c === false) return;
+    if (Array.isArray(c)) return c.forEach(add);
+    e.append(c.nodeType ? c : document.createTextNode(String(c)));
+  };
+  kids.forEach(add);
+  return e;
+}
+const norm = (s: string) => s.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+
+const SONGS: Song[] = CAROLS.map((c) => {
+  const sections = buildSections(c);
+  return {
+    ...c,
+    sections,
+    first: sections[0].text.split("\n")[0],
+    lines: sections.reduce((a, x) => a + x.text.split("\n").length, 0),
+    hay: norm(c.title + " " + sections.map((x) => x.text).join(" ")),
+  };
+});
+const BY: Record<string, Song> = Object.fromEntries(SONGS.map((s) => [s.id, s]));
+
+/* ---------- State ---------- */
+const FS = [1.3, 1.6, 1.9, 2.3, 2.8, 3.4];
+const K = (k: string) => "fpc2." + k;
+const state = {
+  setlist: store.get<SetItem[] | null>(K("setlist"), null),
+  touched: store.get(K("touched"), false),
+  fs: store.get(K("fs"), 2),
+  mode: store.get(K("mode"), "verse"),
+  theme: store.get(K("theme"), "auto"),
+  /** Setlist songs finished in caroling mode: how many bulbs are lit. */
+  lit: store.get(K("lit"), 0),
+  filter: "all", q: "", queue: [] as string[], si: 0, ci: 0,
+  /** True while caroling mode is playing the setlist, not a single song. */
+  runSet: false, from: "songs", view: "library", armed: false,
+};
+if (!Array.isArray(state.setlist)) { state.setlist = STARTER.map((id) => ({ id, leader: "" })); state.touched = false; }
+state.setlist = state.setlist.filter((x) => x && BY[x.id]);
+const setlist = () => state.setlist as SetItem[];
+if (typeof state.fs !== "number" || state.fs < 0 || state.fs >= FS.length) state.fs = 2;
+if (state.mode !== "verse" && state.mode !== "scroll") state.mode = "verse";
+if (!["auto", "dark", "light"].includes(state.theme)) state.theme = "auto";
+
+function save() { store.set(K("setlist"), state.setlist); store.set(K("touched"), state.touched); }
+function setLit(n: number) { state.lit = Math.max(0, Math.min(n, setlist().length)); store.set(K("lit"), state.lit); renderLights(); }
+const inSet = (id: string) => setlist().some((x) => x.id === id);
+const leaderOf = (id: string) => setlist().find((x) => x.id === id)?.leader ?? "";
+
+let toastTimer: number | undefined;
+function toast(msg: string) {
+  const t = $("#toast"); t.textContent = msg; t.hidden = false;
+  clearTimeout(toastTimer); toastTimer = window.setTimeout(() => { t.hidden = true; }, 2800);
+}
+
+/* ---------- Theme ---------- */
+function applyTheme() {
+  const r = document.documentElement;
+  if (state.theme === "auto") r.removeAttribute("data-theme"); else r.setAttribute("data-theme", state.theme);
+  const label = ({ auto: "Theme: auto", dark: "Theme: night", light: "Theme: day" } as Record<string, string>)[state.theme];
+  document.querySelectorAll(".theme-btn").forEach((b) => { b.textContent = label; });
+}
+function cycleTheme() {
+  state.theme = ({ auto: "dark", dark: "light", light: "auto" } as Record<string, string>)[state.theme];
+  store.set(K("theme"), state.theme); applyTheme();
+}
+
+/* ---------- Light string ---------- */
+const BULB_COLORS = ["#E0393E", "#2FA84F", "#3B7BEA", "#F2B84B", "#F07C2A"];
+const bulbSvg = (cls: string, color: string) =>
+  `<svg class="bulb ${cls}" style="--c:${color}" viewBox="0 0 14 26" aria-hidden="true">` +
+  `<rect class="socket" x="4" y="0" width="6" height="6" rx="1"/>` +
+  `<path class="glass" d="M7 5C1.5 9 1.5 17 7 25C12.5 17 12.5 9 7 5Z"/></svg>`;
+const DUD_LINES = [
+  "The little lights aren't twinkling.",
+  "Every one of them is wired in sequence. Hang on.",
+  "It's just the one bulb. Keep singing.",
+];
+let dudTaps = 0;
+
+/** Draw one bulb per setlist song: finished songs lit, the current one glowing. */
+function renderLights() {
+  const n = setlist().length;
+  const singing = !$("#sing").hidden && state.runSet;
+  let lit = state.lit, now = -1;
+  if (singing) { lit = Math.min(state.si, n); now = state.si < n ? state.si : -1; }
+  const label = n ? `${lit} of ${n} songs lit` : "Light string, no songs in the setlist";
+  document.querySelectorAll<HTMLElement>("[data-lights]").forEach((box) => {
+    box.replaceChildren();
+    box.insertAdjacentHTML("beforeend",
+      '<svg class="wire" viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q 12.5 14 25 6 T 50 6 T 75 6 T 100 4"/></svg>');
+    const ol = h("ol", { role: "img", "aria-label": label });
+    for (let i = 0; i < n; i++) {
+      const cls = i < lit ? "on" : i === now ? "now" : "";
+      ol.append(h("li", null, h("span", { html: bulbSvg(cls, BULB_COLORS[i % BULB_COLORS.length]) })));
+    }
+    const dud = h("button", { class: "dud", type: "button", "aria-label": "Jiggle the dud bulb", html: bulbSvg("", "#F2B84B"),
+      onclick: () => {
+        dud.classList.remove("flicker"); void dud.offsetWidth; dud.classList.add("flicker");
+        toast(DUD_LINES[dudTaps++ % DUD_LINES.length]);
+      } });
+    ol.append(h("li", null, dud));
+    box.append(ol);
+  });
+}
+
+/* ---------- Library ---------- */
+function matches(s: Song) {
+  if (state.filter === "kid" && !s.kid) return false;
+  if (state.filter in MOODS && s.mood !== state.filter) return false;
+  return !state.q || s.hay.includes(norm(state.q));
+}
+function snippet(s: Song) {
+  const nq = norm(state.q);
+  if (nq && !norm(s.title).includes(nq)) {
+    for (const sec of s.sections) for (const line of sec.text.split("\n")) if (norm(line).includes(nq)) return line;
+  }
+  return s.first;
+}
+function renderLibrary() {
+  const list = $("#songs"); list.replaceChildren();
+  const shown = SONGS.filter(matches);
+  $("#count").textContent = shown.length === SONGS.length ? `${SONGS.length} carols` : `${shown.length} of ${SONGS.length} carols`;
+  if (!shown.length) {
+    list.append(h("li", { class: "empty" }, "No carol matches that. Try a different word from the line you remember."));
+    return;
+  }
+  for (const s of shown) {
+    const on = inSet(s.id);
+    const n = s.verses.length;
+    const parts = [MOODS[s.mood], s.kid && "Kid-friendly", `${n} ${s.unit === "Day" ? "days" : n === 1 ? "verse" : "verses"}`].filter(Boolean);
+    list.append(h("li", { class: "song" },
+      h("button", { class: "open", type: "button", onclick: () => startSing([s.id], false), "aria-label": "Sing " + s.title },
+        h("span", { class: "t" }, s.title),
+        h("span", { class: "sub" }, snippet(s)),
+        h("span", { class: "meta" }, parts.join(" · "))),
+      h("button", { class: "btn add" + (on ? " on" : ""), type: "button", "aria-pressed": String(on),
+        "aria-label": `${on ? "Remove" : "Add"} ${s.title} ${on ? "from" : "to"} setlist`,
+        onclick: () => toggleSet(s.id) }, on ? "✓ Added" : "+ Add")));
+  }
+}
+function toggleSet(id: string) {
+  if (inSet(id)) { state.setlist = setlist().filter((x) => x.id !== id); toast("Removed from setlist"); }
+  else { setlist().push({ id, leader: "" }); toast("Added to setlist"); }
+  state.touched = true; state.armed = false; save(); setLit(state.lit); renderAll();
+}
+
+/* ---------- Setlist ---------- */
+const icons = {
+  up: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>',
+  down: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
+  x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+};
+const estMinutes = () => Math.max(1, Math.round(setlist().reduce((a, x) => a + BY[x.id].lines * 3 + 10, 0) / 60));
+function move(i: number, d: number) {
+  const list = setlist(), j = i + d;
+  if (j < 0 || j >= list.length) return;
+  [list[i], list[j]] = [list[j], list[i]];
+  state.touched = true; save(); renderSetlist();
+  const b = document.querySelector<HTMLButtonElement>(`[data-k="${d < 0 ? "up" : "down"}-${j}"]`);
+  if (b && !b.disabled) b.focus();
+  else document.querySelector<HTMLButtonElement>(`[data-k="${d < 0 ? "down" : "up"}-${j}"]`)?.focus();
+}
+function renderSetlist() {
+  const ol = $("#setlist"); ol.replaceChildren();
+  const list = setlist(), n = list.length;
+  $("#set-empty").hidden = n > 0;
+  $("#set-sum").textContent = n ? `${n} ${n === 1 ? "song" : "songs"} · about ${estMinutes()} min` : "";
+  $("#set-note").textContent = n && !state.touched
+    ? "This is a starter set. Reorder it, swap songs, or clear it and start fresh."
+    : n ? "Give each song a leader who starts it and sets the pace." : "";
+  const top = $("#set-top"); top.replaceChildren();
+  if (n) {
+    const resume = state.lit > 0 && state.lit < n;
+    top.append(h("div", { style: "display:contents" },
+      h("button", { class: "btn primary", type: "button", onclick: () => startSing(list.map((x) => x.id), true, resume ? state.lit : 0) },
+        resume ? `Resume at song ${state.lit + 1}` : "Start caroling"),
+      state.lit > 0 && h("button", { class: "btn", type: "button", onclick: () => { setLit(0); renderSetlist(); toast("Lights unplugged. Ready for another round."); } }, "Unplug the lights"),
+      h("button", { class: "btn", type: "button", onclick: copySet }, "Copy lyrics as text"),
+      h("button", { class: "btn", type: "button", onclick: () => {
+        if (!state.armed) { state.armed = true; renderSetlist(); return; }
+        state.setlist = []; state.touched = true; state.armed = false; save(); setLit(0); renderAll();
+      } }, state.armed ? "Tap again to clear" : "Clear setlist")));
+  }
+  list.forEach((x, i) => {
+    const s = BY[x.id];
+    ol.append(h("li", { class: "set-item" },
+      h("span", { class: "pos", "aria-hidden": "true" }, String(i + 1)),
+      h("div", { class: "set-main" },
+        h("button", { class: "set-title", type: "button", onclick: () => startSing([s.id], false) }, s.title),
+        h("input", { class: "leader", type: "text", value: x.leader, placeholder: "Song leader", maxlength: "24",
+          "aria-label": "Song leader for " + s.title, oninput: (e: Event) => { x.leader = (e.target as HTMLInputElement).value; save(); } })),
+      h("div", { class: "set-actions" },
+        h("button", { class: "icon", type: "button", "data-k": "up-" + i, "aria-label": `Move ${s.title} up`, disabled: i === 0, html: icons.up, onclick: () => move(i, -1) }),
+        h("button", { class: "icon", type: "button", "data-k": "down-" + i, "aria-label": `Move ${s.title} down`, disabled: i === n - 1, html: icons.down, onclick: () => move(i, 1) }),
+        h("button", { class: "icon", type: "button", "aria-label": "Remove " + s.title, html: icons.x, onclick: () => toggleSet(s.id) }))));
+  });
+}
+function setlistText() {
+  return setlist().map((x, i) => {
+    const s = BY[x.id];
+    return `${i + 1}. ${s.title.toUpperCase()}${x.leader ? ` (leader: ${x.leader})` : ""}\n\n` +
+      s.sections.map((sec) => `[${sec.label}]\n${sec.text}`).join("\n\n");
+  }).join("\n\n----------\n\n");
+}
+function copySet() {
+  const txt = setlistText(), box = $<HTMLTextAreaElement>("#copybox");
+  const fail = () => { box.hidden = false; box.value = txt; box.focus(); box.select(); toast("Copy was blocked. The text is selected below."); };
+  try { navigator.clipboard.writeText(txt).then(() => { box.hidden = true; toast("Copied. Paste it into a text or note."); }, fail); } catch { fail(); }
+}
+
+/* ---------- Caroling mode ---------- */
+const sing = $("#sing");
+let wake: { release(): Promise<void> } | null = null;
+function lock() {
+  const nav = navigator as Navigator & { wakeLock?: { request(t: "screen"): Promise<{ release(): Promise<void> }> } };
+  nav.wakeLock?.request("screen").then((w) => { wake = w; }, () => {});
+}
+function unlock() { wake?.release().catch(() => {}); wake = null; }
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && !sing.hidden) lock(); });
+
+function startSing(queue: string[], runSet: boolean, idx = 0) {
+  state.queue = queue.slice(); state.si = idx; state.ci = 0; state.runSet = runSet;
+  state.from = state.view === "setlist" ? "setlist" : "songs";
+  if (location.hash === "#sing") route(); else location.hash = "sing";
+}
+const shortLabel = (l: string) => l.replace(/ of \d+/, "").replace(/ · everyone/, "").replace("Everyone, all together", "Everyone");
+function renderSing() {
+  const body = $("#sing-body"); body.replaceChildren();
+  const q = state.queue;
+  sing.style.setProperty("--lyric-size", FS[state.fs] + "rem");
+  $<HTMLButtonElement>("#fs-down").disabled = state.fs <= 0;
+  $<HTMLButtonElement>("#fs-up").disabled = state.fs >= FS.length - 1;
+  $("#mode-btn").textContent = state.mode === "verse" ? "Whole song" : "Verse by verse";
+  const prev = $<HTMLButtonElement>("#prev"), next = $<HTMLButtonElement>("#next"), nav = $("#sing-nav");
+  if (state.runSet) setLit(Math.max(state.lit, Math.min(state.si, q.length)));
+  renderLights();
+  if (state.si >= q.length) {
+    $("#sing-pos").textContent = "Set complete";
+    body.append(h("div", { class: "endcard" },
+      h("h2", null, "Merry Christmas, ya filthy animals."),
+      h("p", null, `${q.length} ${q.length === 1 ? "song" : "songs"} sung${state.runSet ? ", every bulb lit" : ""}.`),
+      h("div", { class: "row" },
+        h("button", { class: "btn primary", type: "button", onclick: () => { if (state.runSet) setLit(0); state.si = 0; state.ci = 0; renderSing(); } }, "Sing it again"),
+        h("button", { class: "btn", type: "button", onclick: closeSing }, "Back to the list"))));
+    nav.classList.add("solo"); next.hidden = true; prev.hidden = false; prev.textContent = "Back"; prev.disabled = false;
+    return;
+  }
+  next.hidden = false; nav.classList.remove("solo");
+  const s = BY[q[state.si]], secs = s.sections, ld = leaderOf(s.id), verse = state.mode === "verse";
+  $("#sing-pos").textContent = `Song ${state.si + 1} of ${q.length}`;
+  body.append(h("p", { class: "sing-song" }, s.title));
+  if (ld) body.append(h("p", { class: "sing-leader" }, "Song leader: " + ld));
+  const nextSong = q[state.si + 1] ? BY[q[state.si + 1]] : null;
+  const job = h("p", { class: "job" }, h("b", null, "Kevin's job: "), s.job);
+  if (verse) {
+    const sec = secs[state.ci];
+    body.append(
+      h("div", { class: "progress", "aria-hidden": "true" }, secs.map((_, i) => h("i", { class: i < state.ci ? "done" : i === state.ci ? "now" : "" }))),
+      h("p", { class: "sec-label" }, sec.label),
+      h("p", { class: "lyric " + sec.kind }, sec.text));
+    if (state.ci === 0) body.append(job);
+    prev.disabled = state.si === 0 && state.ci === 0;
+    next.textContent = state.ci < secs.length - 1 ? "Next · " + shortLabel(secs[state.ci + 1].label) : nextSong ? "Next song: " + nextSong.title : "Finish";
+  } else {
+    body.append(job);
+    for (const sec of secs) body.append(h("section", { class: "blk" }, h("p", { class: "sec-label" }, sec.label), h("p", { class: "lyric " + sec.kind }, sec.text)));
+    prev.disabled = state.si === 0;
+    next.textContent = nextSong ? "Next song: " + nextSong.title : "Finish";
+  }
+  prev.textContent = "Back";
+  body.scrollTop = 0;
+}
+function go(dir: number) {
+  const q = state.queue; if (!q.length) return;
+  const lastCi = (i: number) => (state.mode === "verse" ? BY[q[i]].sections.length - 1 : 0);
+  if (state.si >= q.length) { if (dir < 0) { state.si = q.length - 1; state.ci = lastCi(state.si); renderSing(); } return; }
+  const secs = BY[q[state.si]].sections;
+  if (dir > 0) {
+    if (state.mode === "verse" && state.ci < secs.length - 1) state.ci++;
+    else { state.si++; state.ci = 0; }
+  } else if (state.mode === "verse" && state.ci > 0) state.ci--;
+  else if (state.si > 0) { state.si--; state.ci = lastCi(state.si); if (state.runSet) setLit(state.si); }
+  renderSing();
+}
+function openSing() {
+  const was = sing.hidden;
+  sing.hidden = false; document.body.classList.add("locked"); renderSing();
+  if (was) { lock(); ($("#next").hidden ? $("#prev") : $("#next")).focus(); }
+}
+function closeSing() { location.hash = state.from; }
+function hideSing() {
+  if (sing.hidden) return;
+  sing.hidden = true; document.body.classList.remove("locked"); unlock(); renderSetlist(); renderLights();
+}
+
+/* ---------- Routing ---------- */
+function showView(name: string) {
+  state.view = name;
+  $("#view-library").hidden = name !== "library";
+  $("#view-setlist").hidden = name !== "setlist";
+  $("#tab-songs").setAttribute("aria-current", name === "library" ? "page" : "false");
+  $("#tab-setlist").setAttribute("aria-current", name === "setlist" ? "page" : "false");
+}
+function route() {
+  const hsh = location.hash.replace("#", "");
+  if (hsh === "sing") {
+    if (!state.queue.length) {
+      if (!setlist().length) { location.hash = "songs"; return; }
+      state.queue = setlist().map((x) => x.id); state.si = 0; state.ci = 0; state.runSet = true;
+    }
+    openSing();
+  } else {
+    hideSing();
+    const was = state.view;
+    showView(hsh === "setlist" ? "setlist" : "library");
+    if (was !== state.view) window.scrollTo(0, 0);
+  }
+}
+function renderAll() {
+  $("#tab-count").textContent = String(setlist().length);
+  renderLibrary(); renderSetlist(); renderLights();
+}
+
+/* ---------- Offline ---------- */
+function setupOffline() {
+  if (!("serviceWorker" in navigator) || !("caches" in window)) return;
+  navigator.serviceWorker.register("/carols/sw.js", { scope: "/carols/" }).then(async () => {
+    await navigator.serviceWorker.ready;
+    // Fonts load lazily, so fetch every face the page uses before taking stock.
+    await Promise.all([
+      '400 1rem "Bricolage Grotesque Variable"',
+      '400 1rem "Literata Variable"',
+      'italic 400 1rem "Literata Variable"',
+    ].map((f) => document.fonts.load(f)));
+    // Cache this page and everything it loaded from this site (script, styles, fonts).
+    const urls = new Set([location.pathname, "/favicon.svg"]);
+    for (const e of performance.getEntriesByType("resource")) {
+      const u = new URL(e.name);
+      if (u.origin === location.origin) urls.add(u.pathname);
+    }
+    const cache = await caches.open("carols-v1");
+    await cache.addAll([...urls]);
+    // Drop hashed files left over from earlier deploys.
+    for (const req of await cache.keys()) {
+      if (!urls.has(new URL(req.url).pathname)) await cache.delete(req);
+    }
+    if (!store.get(K("offline"), false)) { store.set(K("offline"), true); toast("Saved for offline. No signal can stop this caroling."); }
+  }).catch(() => { /* offline support is a bonus; the page works without it */ });
+}
+
+/* ---------- Wire up ---------- */
+$("#tab-songs").addEventListener("click", () => { location.hash = "songs"; });
+$("#tab-setlist").addEventListener("click", () => { location.hash = "setlist"; });
+$("#browse").addEventListener("click", () => { location.hash = "songs"; });
+$("#q").addEventListener("input", (e) => { state.q = (e.target as HTMLInputElement).value; renderLibrary(); });
+$("#chips").addEventListener("click", (e) => {
+  const b = (e.target as HTMLElement).closest(".chip"); if (!b) return;
+  state.filter = b.getAttribute("data-filter") ?? "all";
+  document.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", String(c === b)));
+  renderLibrary();
+});
+document.querySelectorAll(".theme-btn").forEach((b) => b.addEventListener("click", cycleTheme));
+$("#sing-close").addEventListener("click", closeSing);
+$("#prev").addEventListener("click", () => go(-1));
+$("#next").addEventListener("click", () => go(1));
+$("#fs-down").addEventListener("click", () => { if (state.fs > 0) { state.fs--; store.set(K("fs"), state.fs); renderSing(); } });
+$("#fs-up").addEventListener("click", () => { if (state.fs < FS.length - 1) { state.fs++; store.set(K("fs"), state.fs); renderSing(); } });
+$("#mode-btn").addEventListener("click", () => { state.mode = state.mode === "verse" ? "scroll" : "verse"; state.ci = 0; store.set(K("mode"), state.mode); renderSing(); });
+document.addEventListener("keydown", (e) => {
+  if (sing.hidden) return;
+  if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { e.preventDefault(); go(1); }
+  else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(-1); }
+  else if (e.key === "Escape") closeSing();
+});
+let tx = 0, ty = 0;
+$("#sing-body").addEventListener("touchstart", (e) => { tx = e.changedTouches[0].clientX; ty = e.changedTouches[0].clientY; }, { passive: true });
+$("#sing-body").addEventListener("touchend", (e) => {
+  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+  if (Math.abs(dx) > 70 && Math.abs(dy) < 50 && state.mode === "verse") go(dx < 0 ? 1 : -1);
+}, { passive: true });
+window.addEventListener("hashchange", route);
+
+applyTheme(); renderAll(); route(); setupOffline();
+</script>
+</body>
+</html>
