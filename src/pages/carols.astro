@@ -5,6 +5,7 @@ import "@fontsource-variable/literata/wght.css";
 import "@fontsource-variable/literata/wght-italic.css";
 import "@fontsource-variable/bricolage-grotesque/wght.css";
 import { CAROLS } from "../data/carols";
+import { HOLLY, EMPTY_HOUSE, icon } from "../data/carol-art";
 ---
 <!doctype html>
 <html lang="en">
@@ -21,7 +22,7 @@ import { CAROLS } from "../data/carols";
 <div class="wrap">
   <header class="top">
     <div class="top-row">
-      <h1 class="brand">Front Porch <span>Carols</span></h1>
+      <h1 class="brand"><Fragment set:html={HOLLY} /><span class="brand-text">Front Porch <span>Carols</span></span></h1>
       <nav class="tabs" aria-label="Sections">
         <button class="tab" id="tab-songs" type="button">Songs</button>
         <button class="tab" id="tab-setlist" type="button">Setlist <b id="tab-count">0</b></button>
@@ -31,15 +32,15 @@ import { CAROLS } from "../data/carols";
   </header>
 
   <main id="view-library">
-    <p class="lede">{CAROLS.length} traditional carols with full lyrics. Add your favorites to the setlist, then start caroling for big print, one verse at a time. Every song you finish lights a bulb.</p>
+    <p class="lede">{CAROLS.length} traditional carols with full lyrics. Add your favorites to the setlist, then start caroling. The lights come on as you sing.</p>
     <label for="q" class="count field-label">Search by title or any line you remember</label>
-    <input id="q" class="search" type="search" placeholder="e.g. figgy pudding" autocomplete="off" />
+    <div class="search-wrap"><Fragment set:html={icon("search")} /><input id="q" class="search" type="search" placeholder="e.g. figgy pudding" autocomplete="off" /></div>
     <div class="chips" id="chips" role="group" aria-label="Filter carols">
       <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
-      <button class="chip" type="button" data-filter="kid" aria-pressed="false">Kid-friendly</button>
-      <button class="chip" type="button" data-filter="lively" aria-pressed="false">Lively</button>
-      <button class="chip" type="button" data-filter="gentle" aria-pressed="false">Gentle</button>
-      <button class="chip" type="button" data-filter="finale" aria-pressed="false">Big finish</button>
+      <button class="chip" type="button" data-filter="kid" aria-pressed="false"><Fragment set:html={icon("star")} />Kid-friendly</button>
+      <button class="chip" type="button" data-filter="lively" aria-pressed="false"><Fragment set:html={icon("music")} />Lively</button>
+      <button class="chip" type="button" data-filter="gentle" aria-pressed="false"><Fragment set:html={icon("moon")} />Gentle</button>
+      <button class="chip" type="button" data-filter="finale" aria-pressed="false"><Fragment set:html={icon("sparkles")} />Big finish</button>
     </div>
     <p class="count" id="count" aria-live="polite"></p>
     <ul class="songs" id="songs"></ul>
@@ -59,6 +60,7 @@ import { CAROLS } from "../data/carols";
     <textarea id="copybox" class="copybox" readonly hidden aria-label="Setlist as plain text"></textarea>
     <ol class="setlist" id="setlist"></ol>
     <div id="set-empty" class="empty" hidden>
+      <Fragment set:html={EMPTY_HOUSE} />
       <p>Emptier than the McCallister house. Open Songs and tap Add on the carols you want to sing.</p>
       <button class="btn primary" type="button" id="browse">Browse songs</button>
     </div>
@@ -92,6 +94,8 @@ import { CAROLS } from "../data/carols";
   --bg: #FBF6EC; --surface: #FFFFFF; --surface-2: #EFE7D6; --fg: #13261E; --muted: #4F6158;
   --line: #DDD3C0; --accent: #A3202B; --accent-fg: #FFFFFF; --accent-soft: #F6DFE0; --focus: #1F4D3F;
   --wire: #3B4A42; --socket: #6E7A72; --bulb-off: #C9C2B3;
+  --holly: #2E7D4B; --berry: #C42B33; --brick: #A84A36; --brick-dark: #7A3427; --roof: #3A3F3C; --snow: #E2DACB;
+  --window: #2B3A33; --door: #2F5D45; --squirrel: #8A5D38; --antler: #8A6440; --mug: #E3D2B3; --mug-ink: #3A2A1E; --snout: #B88C62; --nog: #FBF6EC;
   --font-display: "Bricolage Grotesque Variable", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --font-lyric: "Literata Variable", Georgia, "Times New Roman", serif;
   --lyric-size: 1.9rem;
@@ -102,6 +106,8 @@ import { CAROLS } from "../data/carols";
     --bg: #0F1F18; --surface: #17291F; --surface-2: #203629; --fg: #F6EEDB; --muted: #A9B8AD;
     --line: #2D4538; --accent: #F2B84B; --accent-fg: #1B1303; --accent-soft: #3A3014; --focus: #F2B84B;
     --wire: #4A5D52; --socket: #7D8A81; --bulb-off: #33473C;
+    --holly: #3E9B5F; --berry: #E0393E; --brick: #9A4433; --brick-dark: #6E2E23; --roof: #2B2F2D; --snow: #F6EEDB;
+    --window: #17221C; --door: #2F5D45; --squirrel: #B98A5E; --antler: #C9A27A; --mug: #E9DCC3; --mug-ink: #3A2A1E; --snout: #C9A27A; --nog: #F6EEDB;
     color-scheme: dark;
   }
 }
@@ -109,6 +115,8 @@ import { CAROLS } from "../data/carols";
   --bg: #0F1F18; --surface: #17291F; --surface-2: #203629; --fg: #F6EEDB; --muted: #A9B8AD;
   --line: #2D4538; --accent: #F2B84B; --accent-fg: #1B1303; --accent-soft: #3A3014; --focus: #F2B84B;
   --wire: #4A5D52; --socket: #7D8A81; --bulb-off: #33473C;
+  --holly: #3E9B5F; --berry: #E0393E; --brick: #9A4433; --brick-dark: #6E2E23; --roof: #2B2F2D; --snow: #F6EEDB;
+  --window: #17221C; --door: #2F5D45; --squirrel: #B98A5E; --antler: #C9A27A; --mug: #E9DCC3; --mug-ink: #3A2A1E; --snout: #C9A27A; --nog: #F6EEDB;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -131,8 +139,9 @@ button { cursor: pointer; }
 .top { position: sticky; top: 0; z-index: 9; background: var(--bg);
   padding-top: calc(env(safe-area-inset-top, 0px) + 12px); border-bottom: 1px solid var(--line); }
 .top-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.brand { margin: 0; font-size: 1.35rem; font-weight: 800; letter-spacing: -.01em; line-height: 1.1; }
-.brand span { font-weight: 500; color: var(--accent); }
+.brand { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 1.35rem; font-weight: 800; letter-spacing: -.01em; line-height: 1.1; }
+.brand .holly { width: 34px; height: 27px; flex: none; }
+.brand-text span { font-weight: 500; color: var(--accent); }
 .tabs { display: flex; gap: 4px; }
 .tab { background: none; border: 0; border-bottom: 3px solid transparent; padding: 8px 10px; font-weight: 600; color: var(--muted); min-height: 44px; }
 .tab[aria-current="page"] { color: var(--fg); border-bottom-color: var(--accent); }
@@ -155,19 +164,30 @@ button { cursor: pointer; }
 .dud { background: none; border: 0; padding: 0; min-width: 44px; min-height: 44px; margin-top: -4px; display: flex; justify-content: center; }
 .dud .bulb { transform: rotate(14deg); }
 .dud.flicker .glass { animation: flicker 1s steps(1, end); }
+/* Easter eggs: the first-try lighting ceremony and the dud bulb blackout. */
+.lights.ceremony .bulb { filter: none; }
+.lights.ceremony .bulb .glass { animation: ceremony 2.4s linear both; }
+@keyframes ceremony {
+  0%, 10% { fill: var(--bulb-off); } 12%, 16% { fill: var(--c); } 18%, 26% { fill: var(--bulb-off); }
+  28%, 31% { fill: var(--c); } 33%, 62% { fill: var(--bulb-off); } 64%, 100% { fill: var(--c); }
+}
+.lights.blackout .bulb { filter: none !important; animation: none !important; }
+.lights.blackout .bulb .glass { fill: var(--bulb-off) !important; animation: none !important; }
 @keyframes glow { 50% { opacity: .72; } }
 @keyframes flicker {
   0% { fill: #F2B84B; } 12% { fill: var(--bulb-off); } 24% { fill: #F2B84B; }
   40% { fill: var(--bulb-off); } 52% { fill: #F2B84B; } 70% { fill: var(--bulb-off); }
 }
-.sing-lights { width: 100%; max-width: 40rem; margin-inline: auto; flex: none; }
+.sing-lights { width: 100%; max-width: 40rem; margin-inline: auto; flex: none; margin-bottom: 4px; }
 
 /* library */
 .lede { margin: 20px 0 16px; color: var(--muted); max-width: 34rem; }
 .field-label { display: block; margin: 0 0 6px; }
-.search { width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-size: 1rem; }
+.search-wrap { position: relative; }
+.search-wrap .i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.search { width: 100%; min-height: 48px; padding: 10px 14px 10px 42px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-size: 1rem; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
-.chip { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 6px 14px; min-height: 44px; font-weight: 550; font-size: .9rem; }
+.chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 6px 14px; min-height: 44px; font-weight: 550; font-size: .9rem; }
 .chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 .count { margin: 10px 0 0; color: var(--muted); font-size: .875rem; }
 .songs { list-style: none; margin: 6px 0 0; padding: 0; }
@@ -183,6 +203,13 @@ button { cursor: pointer; }
 /* buttons */
 .btn { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 10px 16px; min-height: 44px; font-weight: 600; transition: background-color .15s ease-out; }
 .btn.primary { background: var(--accent); color: var(--accent-fg); border-color: transparent; }
+.btn.has-i { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.i { width: 18px; height: 18px; flex: none; }
+.chip .i { width: 16px; height: 16px; }
+.art { display: block; height: auto; }
+.art.house { width: min(240px, 72%); margin: 4px 0 14px; }
+.art.squirrel { width: 92px; margin: 0 0 10px; }
+.art.moose { width: 104px; margin: 16px 0 0; }
 .btn.add { min-width: 6.2rem; }
 .btn.add.on { background: var(--accent-soft); border-color: var(--accent); color: var(--fg); }
 .btn:disabled { opacity: .4; cursor: default; }
@@ -217,10 +244,6 @@ button { cursor: pointer; }
 .sing-song { margin: 0; font-size: 1.05rem; font-weight: 700; letter-spacing: -.005em; }
 .sing-leader, .job { margin: 4px 0 0; color: var(--muted); font-size: .95rem; }
 .job b { color: var(--fg); font-weight: 650; }
-.progress { display: flex; gap: 4px; margin: 14px 0 18px; }
-.progress i { flex: 1; height: 5px; border-radius: 3px; background: var(--surface-2); }
-.progress i.done { background: var(--muted); }
-.progress i.now { background: var(--accent); }
 .sec-label { margin: 0 0 8px; font-size: .8rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--accent); }
 .lyric { margin: 0; font-family: var(--font-lyric); font-size: var(--lyric-size); line-height: 1.32; white-space: pre-line; overflow-wrap: anywhere; }
 .lyric.c { font-style: italic; padding-left: 1.1rem; }
@@ -244,6 +267,7 @@ button { cursor: pointer; }
 
 <script>
 import { CAROLS, MOODS, STARTER, buildSections, type Carol, type Section } from "../data/carols";
+import { MOOSE_MUG, SQUIRREL, icon } from "../data/carol-art";
 
 type Song = Carol & { sections: Section[]; first: string; lines: number; hay: string };
 interface SetItem { id: string; leader: string }
@@ -295,7 +319,7 @@ const state = {
   setlist: store.get<SetItem[] | null>(K("setlist"), null),
   touched: store.get(K("touched"), false),
   fs: store.get(K("fs"), 2),
-  mode: store.get(K("mode"), "verse"),
+  mode: store.get(K("mode"), "scroll"),
   theme: store.get(K("theme"), "auto"),
   /** Setlist songs finished in caroling mode: how many bulbs are lit. */
   lit: store.get(K("lit"), 0),
@@ -307,7 +331,7 @@ if (!Array.isArray(state.setlist)) { state.setlist = STARTER.map((id) => ({ id, 
 state.setlist = state.setlist.filter((x) => x && BY[x.id]);
 const setlist = () => state.setlist as SetItem[];
 if (typeof state.fs !== "number" || state.fs < 0 || state.fs >= FS.length) state.fs = 2;
-if (state.mode !== "verse" && state.mode !== "scroll") state.mode = "verse";
+if (state.mode !== "verse" && state.mode !== "scroll") state.mode = "scroll";
 if (!["auto", "dark", "light"].includes(state.theme)) state.theme = "auto";
 
 function save() { store.set(K("setlist"), state.setlist); store.set(K("touched"), state.touched); }
@@ -326,50 +350,95 @@ function applyTheme() {
   const r = document.documentElement;
   if (state.theme === "auto") r.removeAttribute("data-theme"); else r.setAttribute("data-theme", state.theme);
   const label = ({ auto: "Theme: auto", dark: "Theme: night", light: "Theme: day" } as Record<string, string>)[state.theme];
-  document.querySelectorAll(".theme-btn").forEach((b) => { b.textContent = label; });
+  const glyph = icon(({ auto: "sunMoon", dark: "moon", light: "sun" } as const)[state.theme as "auto" | "dark" | "light"]);
+  document.querySelectorAll(".theme-btn").forEach((b) => { b.classList.add("has-i"); b.innerHTML = glyph; b.append(label); });
 }
 function cycleTheme() {
   state.theme = ({ auto: "dark", dark: "light", light: "auto" } as Record<string, string>)[state.theme];
   store.set(K("theme"), state.theme); applyTheme();
 }
 
-/* ---------- Light string ---------- */
+/* ---------- Light strings ---------- */
 const BULB_COLORS = ["#E0393E", "#2FA84F", "#3B7BEA", "#F2B84B", "#F07C2A"];
 const bulbSvg = (cls: string, color: string) =>
   `<svg class="bulb ${cls}" style="--c:${color}" viewBox="0 0 14 26" aria-hidden="true">` +
   `<rect class="socket" x="4" y="0" width="6" height="6" rx="1"/>` +
   `<path class="glass" d="M7 5C1.5 9 1.5 17 7 25C12.5 17 12.5 9 7 5Z"/></svg>`;
+const WIRE = '<svg class="wire" viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q 12.5 14 25 6 T 50 6 T 75 6 T 100 4"/></svg>';
 const DUD_LINES = [
   "The little lights aren't twinkling.",
-  "Every one of them is wired in sequence. Hang on.",
-  "It's just the one bulb. Keep singing.",
+  "Hang on. Checking every bulb.",
+  "Every one of them is wired in sequence.",
 ];
 let dudTaps = 0;
 
-/** Draw one bulb per setlist song: finished songs lit, the current one glowing. */
+/** Every third tap on the dud takes the whole string down for a moment. */
+function tapDud(dud: HTMLElement) {
+  toast(DUD_LINES[dudTaps % DUD_LINES.length]);
+  dudTaps++;
+  dud.classList.remove("flicker"); void dud.offsetWidth; dud.classList.add("flicker");
+  if (dudTaps % 3 === 0) {
+    const boxes = document.querySelectorAll("[data-lights]");
+    boxes.forEach((b) => b.classList.add("blackout"));
+    setTimeout(() => boxes.forEach((b) => b.classList.remove("blackout")), 1400);
+  }
+}
+
+/** Draw `count` bulbs plus the dud: bulbs before `lit` are on, bulb `now` glows. */
+function drawString(box: HTMLElement, count: number, lit: number, now: number, label: string) {
+  box.replaceChildren();
+  box.insertAdjacentHTML("beforeend", WIRE);
+  const ol = h("ol", { role: "img", "aria-label": label });
+  for (let i = 0; i < count; i++) {
+    const cls = i < lit ? "on" : i === now ? "now" : "";
+    ol.append(h("li", null, h("span", { html: bulbSvg(cls, BULB_COLORS[i % BULB_COLORS.length]) })));
+  }
+  const dud: HTMLElement = h("button", { class: "dud", type: "button", "aria-label": "Jiggle the dud bulb",
+    html: bulbSvg("", "#F2B84B"), onclick: () => tapDud(dud) });
+  ol.append(h("li", null, dud));
+  box.append(ol);
+}
+
+/** Header string: one bulb per setlist song, lit as songs are finished. */
 function renderLights() {
   const n = setlist().length;
-  const singing = !$("#sing").hidden && state.runSet;
-  let lit = state.lit, now = -1;
-  if (singing) { lit = Math.min(state.si, n); now = state.si < n ? state.si : -1; }
-  const label = n ? `${lit} of ${n} songs lit` : "Light string, no songs in the setlist";
-  document.querySelectorAll<HTMLElement>("[data-lights]").forEach((box) => {
-    box.replaceChildren();
-    box.insertAdjacentHTML("beforeend",
-      '<svg class="wire" viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q 12.5 14 25 6 T 50 6 T 75 6 T 100 4"/></svg>');
-    const ol = h("ol", { role: "img", "aria-label": label });
-    for (let i = 0; i < n; i++) {
-      const cls = i < lit ? "on" : i === now ? "now" : "";
-      ol.append(h("li", null, h("span", { html: bulbSvg(cls, BULB_COLORS[i % BULB_COLORS.length]) })));
-    }
-    const dud = h("button", { class: "dud", type: "button", "aria-label": "Jiggle the dud bulb", html: bulbSvg("", "#F2B84B"),
-      onclick: () => {
-        dud.classList.remove("flicker"); void dud.offsetWidth; dud.classList.add("flicker");
-        toast(DUD_LINES[dudTaps++ % DUD_LINES.length]);
-      } });
-    ol.append(h("li", null, dud));
-    box.append(ol);
+  drawString($(".top [data-lights]"), n, state.lit, -1,
+    n ? `${state.lit} of ${n} setlist songs lit` : "Light string, no songs in the setlist");
+}
+
+/** Caroling string: one bulb per verse or chorus of the song on screen. */
+function drawSongLights(count: number, at: number) {
+  drawString($(".sing-lights"), count, at, at, `Section ${Math.min(at + 1, count)} of ${count}`);
+}
+/** Move the glowing bulb to section `at` without redrawing the string. */
+function setSongLights(at: number) {
+  const bulbs = document.querySelectorAll(".sing-lights li:not(:last-child) .bulb");
+  bulbs.forEach((b, i) => { b.classList.toggle("on", i < at); b.classList.toggle("now", i === at); });
+  document.querySelector(".sing-lights ol")?.setAttribute("aria-label", `Section ${at + 1} of ${bulbs.length}`);
+}
+/** In whole-song mode, light bulbs for each section scrolled into the upper part of the screen. */
+let scrollFrame = 0;
+function trackScroll() {
+  if (state.mode !== "scroll" || sing.hidden) return;
+  cancelAnimationFrame(scrollFrame);
+  scrollFrame = requestAnimationFrame(() => {
+    const body = $("#sing-body");
+    const blocks = body.querySelectorAll<HTMLElement>(".blk");
+    if (!blocks.length) return;
+    const readLine = body.getBoundingClientRect().top + body.clientHeight * 0.4;
+    let at = 0;
+    blocks.forEach((b, i) => { if (b.getBoundingClientRect().top <= readLine) at = i; });
+    const scrollable = body.scrollHeight > body.clientHeight + 4;
+    if (scrollable && body.scrollTop + body.clientHeight >= body.scrollHeight - 4) at = blocks.length - 1;
+    setSongLights(at);
   });
+}
+/** Clark's first try: the string sputters, dies, then blazes on. */
+function lightingCeremony() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const box = $(".sing-lights");
+  box.classList.remove("ceremony"); void box.offsetWidth; box.classList.add("ceremony");
+  setTimeout(() => box.classList.remove("ceremony"), 2500);
 }
 
 /* ---------- Library ---------- */
@@ -390,7 +459,7 @@ function renderLibrary() {
   const shown = SONGS.filter(matches);
   $("#count").textContent = shown.length === SONGS.length ? `${SONGS.length} carols` : `${shown.length} of ${SONGS.length} carols`;
   if (!shown.length) {
-    list.append(h("li", { class: "empty" }, "No carol matches that. Try a different word from the line you remember."));
+    list.append(h("li", { class: "empty", html: SQUIRREL }, h("p", null, "Not even the squirrel found that one. Try a different word from the line you remember.")));
     return;
   }
   for (const s of shown) {
@@ -402,9 +471,9 @@ function renderLibrary() {
         h("span", { class: "t" }, s.title),
         h("span", { class: "sub" }, snippet(s)),
         h("span", { class: "meta" }, parts.join(" · "))),
-      h("button", { class: "btn add" + (on ? " on" : ""), type: "button", "aria-pressed": String(on),
+      h("button", { class: "btn has-i add" + (on ? " on" : ""), type: "button", "aria-pressed": String(on), html: icon(on ? "check" : "plus"),
         "aria-label": `${on ? "Remove" : "Add"} ${s.title} ${on ? "from" : "to"} setlist`,
-        onclick: () => toggleSet(s.id) }, on ? "✓ Added" : "+ Add")));
+        onclick: () => toggleSet(s.id) }, on ? "Added" : "Add")));
   }
 }
 function toggleSet(id: string) {
@@ -414,11 +483,7 @@ function toggleSet(id: string) {
 }
 
 /* ---------- Setlist ---------- */
-const icons = {
-  up: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>',
-  down: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
-  x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
-};
+const icons = { up: icon("up"), down: icon("down"), x: icon("x") };
 const estMinutes = () => Math.max(1, Math.round(setlist().reduce((a, x) => a + BY[x.id].lines * 3 + 10, 0) / 60));
 function move(i: number, d: number) {
   const list = setlist(), j = i + d;
@@ -441,11 +506,11 @@ function renderSetlist() {
   if (n) {
     const resume = state.lit > 0 && state.lit < n;
     top.append(h("div", { style: "display:contents" },
-      h("button", { class: "btn primary", type: "button", onclick: () => startSing(list.map((x) => x.id), true, resume ? state.lit : 0) },
+      h("button", { class: "btn has-i primary", type: "button", html: icon("play"), onclick: () => startSing(list.map((x) => x.id), true, resume ? state.lit : 0) },
         resume ? `Resume at song ${state.lit + 1}` : "Start caroling"),
       state.lit > 0 && h("button", { class: "btn", type: "button", onclick: () => { setLit(0); renderSetlist(); toast("Lights unplugged. Ready for another round."); } }, "Unplug the lights"),
-      h("button", { class: "btn", type: "button", onclick: copySet }, "Copy lyrics as text"),
-      h("button", { class: "btn", type: "button", onclick: () => {
+      h("button", { class: "btn has-i", type: "button", html: icon("copy"), onclick: copySet }, "Copy lyrics as text"),
+      h("button", { class: "btn has-i", type: "button", html: icon("paintCan"), onclick: () => {
         if (!state.armed) { state.armed = true; renderSetlist(); return; }
         state.setlist = []; state.touched = true; state.armed = false; save(); setLit(0); renderAll();
       } }, state.armed ? "Tap again to clear" : "Clear setlist")));
@@ -502,10 +567,10 @@ function renderSing() {
   $("#mode-btn").textContent = state.mode === "verse" ? "Whole song" : "Verse by verse";
   const prev = $<HTMLButtonElement>("#prev"), next = $<HTMLButtonElement>("#next"), nav = $("#sing-nav");
   if (state.runSet) setLit(Math.max(state.lit, Math.min(state.si, q.length)));
-  renderLights();
   if (state.si >= q.length) {
     $("#sing-pos").textContent = "Set complete";
-    body.append(h("div", { class: "endcard" },
+    drawString($(".sing-lights"), q.length, q.length, -1, "Every bulb lit");
+    body.append(h("div", { class: "endcard", html: MOOSE_MUG },
       h("h2", null, "Merry Christmas, ya filthy animals."),
       h("p", null, `${q.length} ${q.length === 1 ? "song" : "songs"} sung${state.runSet ? ", every bulb lit" : ""}.`),
       h("div", { class: "row" },
@@ -520,17 +585,18 @@ function renderSing() {
   body.append(h("p", { class: "sing-song" }, s.title));
   if (ld) body.append(h("p", { class: "sing-leader" }, "Song leader: " + ld));
   const nextSong = q[state.si + 1] ? BY[q[state.si + 1]] : null;
-  const job = h("p", { class: "job" }, h("b", null, "Kevin's job: "), s.job);
+  const job = h("p", { class: "job" }, h("b", null, "For little helpers: "), s.job);
   if (verse) {
     const sec = secs[state.ci];
+    drawSongLights(secs.length, state.ci);
     body.append(
-      h("div", { class: "progress", "aria-hidden": "true" }, secs.map((_, i) => h("i", { class: i < state.ci ? "done" : i === state.ci ? "now" : "" }))),
       h("p", { class: "sec-label" }, sec.label),
       h("p", { class: "lyric " + sec.kind }, sec.text));
     if (state.ci === 0) body.append(job);
     prev.disabled = state.si === 0 && state.ci === 0;
     next.textContent = state.ci < secs.length - 1 ? "Next · " + shortLabel(secs[state.ci + 1].label) : nextSong ? "Next song: " + nextSong.title : "Finish";
   } else {
+    drawSongLights(secs.length, 0);
     body.append(job);
     for (const sec of secs) body.append(h("section", { class: "blk" }, h("p", { class: "sec-label" }, sec.label), h("p", { class: "lyric " + sec.kind }, sec.text)));
     prev.disabled = state.si === 0;
@@ -554,7 +620,10 @@ function go(dir: number) {
 function openSing() {
   const was = sing.hidden;
   sing.hidden = false; document.body.classList.add("locked"); renderSing();
-  if (was) { lock(); ($("#next").hidden ? $("#prev") : $("#next")).focus(); }
+  if (was) {
+    lock(); ($("#next").hidden ? $("#prev") : $("#next")).focus();
+    if (state.runSet) lightingCeremony();
+  }
 }
 function closeSing() { location.hash = state.from; }
 function hideSing() {
@@ -605,13 +674,14 @@ function setupOffline() {
     const urls = new Set([location.pathname, "/favicon.svg"]);
     for (const e of performance.getEntriesByType("resource")) {
       const u = new URL(e.name);
-      if (u.origin === location.origin) urls.add(u.pathname);
+      if (u.origin === location.origin) urls.add(u.pathname + u.search);
     }
-    const cache = await caches.open("carols-v1");
+    const cache = await caches.open("carols-v2"); // keep in step with public/carols/sw.js
     await cache.addAll([...urls]);
     // Drop hashed files left over from earlier deploys.
     for (const req of await cache.keys()) {
-      if (!urls.has(new URL(req.url).pathname)) await cache.delete(req);
+      const u = new URL(req.url);
+      if (!urls.has(u.pathname + u.search)) await cache.delete(req);
     }
     if (!store.get(K("offline"), false)) { store.set(K("offline"), true); toast("Saved for offline. No signal can stop this caroling."); }
   }).catch(() => { /* offline support is a bonus; the page works without it */ });
@@ -642,6 +712,7 @@ document.addEventListener("keydown", (e) => {
   else if (e.key === "Escape") closeSing();
 });
 let tx = 0, ty = 0;
+$("#sing-body").addEventListener("scroll", trackScroll, { passive: true });
 $("#sing-body").addEventListener("touchstart", (e) => { tx = e.changedTouches[0].clientX; ty = e.changedTouches[0].clientY; }, { passive: true });
 $("#sing-body").addEventListener("touchend", (e) => {
   const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
