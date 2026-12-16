@@ -1,10 +1,14 @@
 """Unit tests for crawler_report. Run: python3 -m unittest discover scripts"""
 
+import io
+import json
 import unittest
-
+from contextlib import redirect_stderr
 from datetime import datetime, timezone
+from subprocess import CompletedProcess
+from unittest.mock import patch
 
-from crawler_report import build_filter, classify, render, summarize
+from crawler_report import LIMIT, build_filter, classify, fetch, render, summarize
 
 
 def entry(ua: str, url: str = "https://www.wanderlund.com/", status: int = 200,
@@ -26,6 +30,12 @@ class ClassifyTest(unittest.TestCase):
         bing = "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0)"
         self.assertEqual(classify(bing), ("bingbot", "index"))
         self.assertEqual(classify("Googlebot/2.1"), ("Googlebot", "index"))
+
+    def test_assistant_bots_added_dec_2026(self) -> None:
+        apple = "Mozilla/5.0 (Macintosh) AppleWebKit/605.1.15 (KHTML, like Gecko) Safari (Applebot/0.1)"
+        self.assertEqual(classify(apple), ("Applebot", "index"))
+        self.assertEqual(classify("DuckAssistBot/1.2"), ("DuckAssistBot", "search"))
+        self.assertEqual(classify("Mozilla/5.0 MistralAI-User/1.0"), ("MistralAI-User", "user-triggered"))
 
     def test_regular_browser_is_ignored(self) -> None:
         self.assertIsNone(classify("Mozilla/5.0 (Macintosh) Safari/605.1.15"))
@@ -55,6 +65,22 @@ class SummarizeTest(unittest.TestCase):
 
     def test_render_empty(self) -> None:
         self.assertIn("No AI crawler hits", render({}, 7, 5))
+
+
+class FetchTest(unittest.TestCase):
+    def _fetch(self, n: int) -> str:
+        """Run fetch against n fake entries and return what it wrote to stderr."""
+        out = CompletedProcess([], 0, stdout=json.dumps([entry("GPTBot/1.2")] * n), stderr="")
+        err = io.StringIO()
+        with patch("crawler_report.subprocess.run", return_value=out), redirect_stderr(err):
+            self.assertEqual(len(fetch(30)), n)
+        return err.getvalue()
+
+    def test_warns_when_limit_reached(self) -> None:
+        self.assertIn("limit", self._fetch(LIMIT))
+
+    def test_silent_under_limit(self) -> None:
+        self.assertEqual(self._fetch(LIMIT - 1), "")
 
 
 if __name__ == "__main__":

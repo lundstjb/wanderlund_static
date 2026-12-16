@@ -32,14 +32,21 @@ BOTS: dict[str, str] = {
     "OAI-SearchBot": "search",
     "Claude-SearchBot": "search",
     "PerplexityBot": "search",
+    "DuckAssistBot": "search",
     "ChatGPT-User": "user-triggered",
     "Claude-User": "user-triggered",
     "Perplexity-User": "user-triggered",
+    "MistralAI-User": "user-triggered",
     "meta-externalfetcher": "user-triggered",
-    # Search indexes that ground assistants: Bing feeds ChatGPT search, Google feeds Gemini.
+    # Search indexes that ground assistants: Bing feeds ChatGPT search, Google feeds Gemini,
+    # Applebot feeds Siri and Apple Intelligence.
     "bingbot": "index",
     "Googlebot": "index",
+    "Applebot": "index",
 }
+
+# Most entries gcloud returns. It returns newest first, so hitting this drops the oldest days.
+LIMIT = 100_000
 
 # Requests whose user agent contains this marker are our own test traffic.
 TEST_MARKER = "logging-test"
@@ -101,12 +108,19 @@ def fetch(days: int) -> list[dict]:
     since = datetime.now(timezone.utc) - timedelta(days=days)
     cmd = [
         "gcloud", "logging", "read", build_filter(since),
-        f"--project={PROJECT}", "--format=json", "--limit=100000",
+        f"--project={PROJECT}", "--format=json", f"--limit={LIMIT}",
     ]
     result = subprocess.run(cmd, capture_output=True, text=True)
     if result.returncode != 0:
         sys.exit(f"gcloud failed:\n{result.stderr}")
-    return json.loads(result.stdout or "[]")
+    entries = json.loads(result.stdout or "[]")
+    if len(entries) >= LIMIT:
+        print(
+            f"warning: hit the {LIMIT}-entry limit; the oldest days are missing. "
+            "Use a shorter --days.",
+            file=sys.stderr,
+        )
+    return entries
 
 
 def render(stats: dict[str, BotStats], days: int, top: int) -> str:
