@@ -66,3 +66,41 @@ Each item unblocks one page. Rough notes are fine; the pages get drafted from th
 
 - [ ] **Crawler report.** Run `python3 scripts/crawler_report.py --days 30` and note which AI crawlers are visiting.
 - [ ] **Prompt panel.** Ask ChatGPT, Claude, Gemini, and Perplexity the same set of questions (for example "best vacation rental near Neyland Stadium" and "short-term rental management companies in Knoxville"). Record whether Wanderlund appears and which sources they cite.
+
+## Prompt panel follow-ups (from the 2026-12-16 baseline)
+
+The first panel (`docs/geo/prompt-panel-2026-12-16.csv`, 42 runs across ChatGPT, Perplexity and Gemini) found that assistants describe Wanderlund well when asked by name but rarely recommend it otherwise. Gemini surfaced it on non-brand queries only through the Google Maps profile. ChatGPT found no business listing and warned users on "is Wanderlund in Knoxville legit". Every guest query (game day, Old City, Covenant Health Park) returned hotels only. Every fee answer cited only managers with published numbers.
+
+Work these in order. Each item names the panel queries it should move, so the 2027-01-08 recheck shows whether it worked.
+
+### Now (before the January recheck)
+
+- [ ] **Business email first.** Finish the Phase 1 business email before any listing below. Perplexity flagged the Gmail address as a sign of a very small business. Queries: 12.
+- [ ] **Fix the Google Business Profile.** The profile exists (5.0, 1 review), but it shows "open 24 hours" and no service area. Set real contact hours, add Knoxville as the service area, add the description and photos from Phase 2, and switch the email.
+  - Done when: hours, service area and email match the canonical details.
+  - Send back: the profile share link, for `sameAs`.
+  - Queries: 2, 4, 9, 12 on Gemini.
+- [ ] **Ask for Google reviews.** Halo wins non-brand queries with 182 reviews. Send a review request to recent guests and to current owners, and aim for 10 or more new reviews by the recheck. This is the Phase 4 review request, started now.
+  - Done when: the profile shows 10 or more reviews.
+  - Queries: 4, 9.
+- [ ] **Bing Places.** Import from the fixed Google profile (Phase 2). This is the main gap for ChatGPT, which found no listing.
+  - Done when: the listing is published.
+  - Queries: 12, 4 on ChatGPT.
+- [ ] **Decide on publishing fees.** Every answer to "how much does an airbnb property manager cost in knoxville" cited only managers with public numbers. Halo's 20 to 25% came from Thumbtack. The Services page says exact numbers are shared after a walkthrough. Publishing a range (for example the management percentage band) would make Wanderlund citable.
+  - Done when: decided. If yes, send the range and it goes on the Services page and in its FAQ schema.
+  - Queries: 10, 9.
+
+### Next (January to February)
+
+- [ ] **Directory listings.** BBB, Yelp and the Knoxville Chamber, with the canonical details (Phase 2). Perplexity noted the missing BBB profile. The name "Wanderlund Knoxville" in each also helps separate the brand from Wander.com, which ChatGPT mixed up with it.
+  - Queries: 12, 2.
+- [ ] **Comparison and data sites.** Assistants built their manager rankings from Comparent, AirROI and AirDNA, plus the Well Worth the Stay roundup that ranked Wanderlund second. Check whether Wanderlund can be listed on Comparent, and ask one more local blog or roundup to review it.
+  - Done when: listed on at least one comparison site, or ruled out with a reason.
+  - Queries: 9, 4.
+- [ ] **Game-day and Covenant Health Park content.** Hotels own queries 5 and 11. Supply the Phase 3 game-day inputs, plus walk times from each property to Covenant Health Park, so both guides can name the properties with real distances. The existing Old City guide was not cited by any assistant, so update it with the same specific facts.
+  - Queries: 5, 6, 11.
+
+### Checked, no action needed
+
+- **Stale White Lily URL.** ChatGPT cited `/properties/white-lily-old-city-knoxville/index.html`. The site already sets a canonical without `index.html`, so this should clear as Bing recrawls.
+- **Bing Webmaster Tools.** Verified, and the sitemap was submitted on 2026-12-16. IndexNow is receiving URLs. The Phase 1 checkbox can be ticked.
