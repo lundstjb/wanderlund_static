@@ -65,6 +65,7 @@ ${listings}
 ## Property management services
 
 - [Management Services](${SITE}/services/): Full-service short-term rental management for furnished residential properties in Knoxville. Covers Airbnb and VRBO listing management, dynamic pricing, guest services, turnover cleaning, routine inspections, and monthly financial reporting. Fees: a percentage management fee on the accommodation rate, a one-time onboarding fee, and a flat monthly supply fee.
+- [Rental Protection](${SITE}/services/rental-protection/): What Airbnb (AirCover) and Vrbo ($1M liability program, damage deposits) cover for Knoxville rental owners, where the gaps are, and why owners carry their own short-term rental insurance.
 - [About](${SITE}/about/): A small, hands-on firm that limits how many properties it manages.
 
 ${guidesSection(guides)}${CONTACT}
