@@ -30,6 +30,8 @@ export interface Property {
    * other sites (Airbnb, VRBO), so these stay out of the JSON-LD.
    */
   reviews?: PropertyReviews;
+  /** Site path of the interactive 3D view, a standalone page under public/. */
+  tour3d?: string;
   isActive: boolean;
 }
 
@@ -55,6 +57,7 @@ export const properties: Property[] = [
     isActive: true,
     slug: "jackson-flat-old-city-knoxville",
     title: "Jackson Flat Old City Knoxville",
+    tour3d: "/jackson-flat-3d/",
     metaTitle: "Jackson Flat: 2BR Old City Condo, Knoxville",
     metaDescription:
       "2BR/2BA condo in the historic JFG Flats building in Old City, Knoxville. Sleeps 6 with free parking, a full kitchen and a short walk to Covenant Health Park.",

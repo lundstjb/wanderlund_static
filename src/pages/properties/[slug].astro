@@ -61,6 +61,32 @@ const { property } = Astro.props;
             <p>{property.description}</p>
           </div>
 
+          {
+            property.tour3d && (
+              <div class="tour-section">
+                <h2>See the layout in 3D</h2>
+                <a class="tour-image" href={property.tour3d} tabindex="-1" aria-hidden="true">
+                  <img
+                    src={`${property.tour3d}preview.jpg`}
+                    alt=""
+                    width="1200"
+                    height="800"
+                    loading="lazy"
+                  />
+                </a>
+                <p>
+                  Turn the whole flat around, step into any room and compare it
+                  with the listing photos.
+                </p>
+                <a class="btn btn-primary" href={property.tour3d}>Explore in 3D</a>
+                <p class="tour-note">
+                  Illustration based on photos. Layout and sizes are
+                  approximate.
+                </p>
+              </div>
+            )
+          }
+
           <div class="amenities-section">
             <h2>Amenities</h2>
             <div class="amenities-grid">
@@ -198,6 +224,7 @@ const { property } = Astro.props;
   }
 
   .description h2,
+  .tour-section h2,
   .amenities-section h2,
   .reviews-section h2 {
     font-size: 2rem;
@@ -209,6 +236,28 @@ const { property } = Astro.props;
   .description p {
     font-size: 1.15rem;
     line-height: 1.8;
+  }
+
+  .tour-section {
+    margin-bottom: 5rem;
+  }
+
+  .tour-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 1.5rem;
+    border-radius: 1.5rem;
+  }
+
+  .tour-section .btn {
+    margin-top: 1rem;
+  }
+
+  .tour-note {
+    margin-top: 1rem;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
   }
 
   .reviews-section {
