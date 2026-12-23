@@ -17,7 +17,7 @@ const { property } = Astro.props;
 {
   property.hospitablePropertyId ? (
     <div class="booking-widget">
-      <p class="widget-loading">Loading the calendar&hellip;</p>
+      <p class="widget-loading" role="status">Loading the calendar&hellip;</p>
       <script
         is:inline
         src="https://cdn.hsptb.com/direct-booking-widget/widget-loader.prod.js"
@@ -33,6 +33,22 @@ const { property } = Astro.props;
   )
 }
 
+<script>
+  // If Hospitable's widget is blocked or down, point guests to us instead.
+  const widget = document.querySelector(".booking-widget");
+  const status = widget?.querySelector(".widget-loading");
+  if (widget && status) {
+    setTimeout(() => {
+      if (widget.querySelector("iframe")) return;
+      const link = document.createElement("a");
+      link.href = "/contact/";
+      link.textContent = "Contact us to book";
+      status.replaceChildren("The calendar isn't loading. ", link, ".");
+      widget.classList.add("is-unavailable");
+    }, 10000);
+  }
+</script>
+
 <style>
   /* Holds the space while Hospitable's iframe loads, so there is no blank gap. */
   .booking-widget {
@@ -45,6 +61,16 @@ const { property } = Astro.props;
     inset: 2rem 0 auto;
     text-align: center;
     font-size: 0.875rem;
+    color: var(--text-secondary);
+  }
+
+  .widget-loading :global(a) {
+    color: var(--accent-text);
+    text-decoration: underline;
+  }
+
+  .booking-widget.is-unavailable {
+    min-height: 7rem;
   }
 
   .booking-widget :global(iframe) {
