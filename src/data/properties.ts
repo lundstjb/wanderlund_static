@@ -385,6 +385,7 @@ export const properties: Property[] = [
     isActive: true,
     slug: "lilys-landing-old-city-knoxville",
     title: "Lily's Landing",
+    tour3d: "/lilys-landing-3d/",
     metaTitle: "Lily's Landing: 2BR Old City Condo, No Stairs",
     metaDescription:
       "First-floor 2BR/2BA condo with no stairs in the White Lily Building, Old City Knoxville. Sleeps 6, dedicated parking and a remote work set-up.",
