@@ -44,7 +44,10 @@ export default defineConfig({
     sitemap({
       filter: includeInSitemap,
       // Standalone pages in public/, which Astro does not list by itself.
-      customPages: ["https://www.wanderlund.com/jackson-flat-3d/"],
+      customPages: [
+        "https://www.wanderlund.com/jackson-flat-3d/",
+        "https://www.wanderlund.com/white-lily-3d/",
+      ],
     }),
   ],
 });
