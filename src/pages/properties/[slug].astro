@@ -18,6 +18,7 @@ export async function getStaticPaths() {
 }
 
 const { property } = Astro.props;
+const bookable = Boolean(property.hospitablePropertyId);
 ---
 
 <Layout
@@ -34,7 +35,7 @@ const { property } = Astro.props;
   ]}
   analyticsItem={analyticsItem(property)}
 >
-  <Header />
+  <Header bookHref={bookable ? "#book" : undefined} />
 
   <main>
     <section class="property-hero">
@@ -135,6 +136,14 @@ const { property } = Astro.props;
               <Bath size={18} /> {property.bathrooms} Bathrooms
             </span>
           </div>
+          {
+            bookable && (
+              <p class="direct-note">
+                <strong>Book direct and save.</strong> Our nightly rates are
+                lower here than on Airbnb.
+              </p>
+            )
+          }
           <BookingWidget property={property} />
           {
             property.hospitablePropertyId && (
@@ -149,7 +158,29 @@ const { property } = Astro.props;
   </main>
 
   <Footer />
+
+  {
+    bookable && (
+      <div class="book-bar" id="book-bar">
+        <span>Book direct and save</span>
+        <a class="btn btn-primary" href="#book">
+          Check dates
+        </a>
+      </div>
+    )
+  }
 </Layout>
+
+<script>
+  // Hide the phone and tablet booking bar while the calendar itself is in view.
+  const bar = document.getElementById("book-bar");
+  const card = document.getElementById("book");
+  if (bar && card) {
+    new IntersectionObserver(([entry]) => {
+      bar.classList.toggle("is-hidden", entry.isIntersecting);
+    }).observe(card);
+  }
+</script>
 
 <style>
   .property-hero {
@@ -173,6 +204,20 @@ const { property } = Astro.props;
   .booking-card {
     position: sticky;
     top: 6rem;
+  }
+
+  .direct-note {
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  .direct-note strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .book-bar {
+    display: none;
   }
 
   .airbnb-link {
@@ -328,6 +373,39 @@ const { property } = Astro.props;
 
     .booking-card {
       position: static;
+      scroll-margin-top: 90px;
+    }
+
+    .book-bar {
+      position: fixed;
+      inset: auto 0 0;
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem 1.5rem calc(0.75rem + env(safe-area-inset-bottom));
+      background: var(--bg-primary);
+      border-top: 1px solid var(--border);
+      font-size: 0.875rem;
+      color: var(--text-primary);
+      transition: transform 0.3s ease, visibility 0.3s;
+    }
+
+    .book-bar .btn {
+      width: auto;
+      padding: 0.75rem 1.5rem;
+      white-space: nowrap;
+    }
+
+    .book-bar.is-hidden {
+      transform: translateY(100%);
+      visibility: hidden;
+    }
+
+    /* Keep the footer's last line clear of the bar. */
+    :global(body:has(.book-bar)) {
+      padding-bottom: 80px;
     }
 
     .amenities-grid {
