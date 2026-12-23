@@ -18,6 +18,31 @@ const { property } = Astro.props;
   property.hospitablePropertyId ? (
     <div class="booking-widget">
       <p class="widget-loading" role="status">Loading the calendar&hellip;</p>
+      <script is:inline>
+        // Clear the message once Hospitable's calendar has loaded. If it is
+        // blocked or down, point guests to us instead.
+        (function () {
+          const widget = document.currentScript.parentElement;
+          const status = widget.querySelector(".widget-loading");
+          widget.addEventListener(
+            "load",
+            (event) => {
+              if (event.target.tagName !== "IFRAME") return;
+              status.hidden = true;
+              widget.classList.remove("is-unavailable");
+            },
+            true,
+          );
+          setTimeout(() => {
+            if (widget.querySelector("iframe")) return;
+            const link = document.createElement("a");
+            link.href = "/contact/";
+            link.textContent = "Contact us to book";
+            status.replaceChildren("The calendar isn't loading. ", link, ".");
+            widget.classList.add("is-unavailable");
+          }, 10000);
+        })();
+      </script>
       <script
         is:inline
         src="https://cdn.hsptb.com/direct-booking-widget/widget-loader.prod.js"
@@ -32,22 +57,6 @@ const { property } = Astro.props;
     </a>
   )
 }
-
-<script>
-  // If Hospitable's widget is blocked or down, point guests to us instead.
-  const widget = document.querySelector(".booking-widget");
-  const status = widget?.querySelector(".widget-loading");
-  if (widget && status) {
-    setTimeout(() => {
-      if (widget.querySelector("iframe")) return;
-      const link = document.createElement("a");
-      link.href = "/contact/";
-      link.textContent = "Contact us to book";
-      status.replaceChildren("The calendar isn't loading. ", link, ".");
-      widget.classList.add("is-unavailable");
-    }, 10000);
-  }
-</script>
 
 <style>
   /* Holds the space while Hospitable's iframe loads, so there is no blank gap. */
