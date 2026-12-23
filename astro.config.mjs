@@ -46,6 +46,7 @@ export default defineConfig({
       // Standalone pages in public/, which Astro does not list by itself.
       customPages: [
         "https://www.wanderlund.com/jackson-flat-3d/",
+        "https://www.wanderlund.com/lilys-landing-3d/",
         "https://www.wanderlund.com/sokno-101-3d/",
       ],
     }),
