@@ -144,6 +144,7 @@ export const properties: Property[] = [
     isActive: true,
     slug: "white-lily-old-city-knoxville",
     title: "White Lily Old City Knoxville",
+    tour3d: "/white-lily-3d/",
     metaTitle: "White Lily: 2BR Industrial Old City Condo",
     metaDescription:
       "Industrial 2BR condo in Old City Knoxville with two king beds, a queen pull-out, free parking and a full kitchen. Sleeps 6.",
