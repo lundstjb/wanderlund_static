@@ -262,6 +262,7 @@ export const properties: Property[] = [
     isActive: true,
     slug: "sokno-101",
     title: "SoKno 101 Getaway",
+    tour3d: "/sokno-101-3d/",
     metaTitle: "SoKno 101: 2BR Townhome in South Knoxville",
     metaDescription:
       "Two-story 2BR/2.5BA townhome in South Knoxville. Sleeps 8, free parking for multiple cars, near Urban Wilderness trails and downtown.",
