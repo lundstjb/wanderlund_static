@@ -4,6 +4,13 @@ import { publishedGuides } from "../lib/guides";
 
 // The Guides link appears once the first guide is published.
 const hasGuides = (await publishedGuides()).length > 0;
+
+interface Props {
+  /** Where "Book a Stay" goes. Property pages point it at their own calendar. */
+  bookHref?: string;
+}
+
+const { bookHref = "/properties/" } = Astro.props;
 ---
 
 <header class="header">
@@ -29,7 +36,7 @@ const hasGuides = (await publishedGuides()).length > 0;
     </nav>
 
     <div class="cta">
-      <a href="/properties/" class="btn btn-primary">Book a Stay</a>
+      <a href={bookHref} class="btn btn-primary">Book a Stay</a>
     </div>
 
     <button
@@ -59,7 +66,7 @@ const hasGuides = (await publishedGuides()).length > 0;
         </li>
         <li class="mt-8">
           <a
-            href="/properties/"
+            href={bookHref}
             class="btn btn-primary w-full text-center">Book a Stay</a
           >
         </li>
