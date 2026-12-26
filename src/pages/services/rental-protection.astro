@@ -1,0 +1,223 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import { breadcrumbSchema, webPageSchema } from "../../lib/schema";
+
+const TITLE = "Knoxville Rental Protection: Airbnb, Vrbo & Insurance";
+const PATH = "/services/rental-protection/";
+
+const faqs = [
+  {
+    q: "Is Airbnb's AirCover the same as insurance?",
+    a: "No. Airbnb says its host damage protection isn't insurance, and it applies only to stays booked on Airbnb. Most owners carry their own short-term rental policy as well.",
+  },
+  {
+    q: "Does Vrbo cover damage to my home?",
+    a: "Vrbo's $1M program is liability coverage. Damage to your home and furnishings is handled through the Property Damage Protection or damage deposit set on your listing, and through your own insurance.",
+  },
+  {
+    q: "Will my homeowners insurance cover a short-term rental?",
+    a: "Often not. Many standard homeowners policies limit or exclude short-term rental use, so check with your agent about a home-sharing endorsement or a dedicated short-term rental policy.",
+  },
+];
+---
+
+<Layout
+  title={TITLE}
+  description="What Airbnb and Vrbo cover when you rent your Knoxville home, where the gaps are, and the insurance owners carry so they're covered two ways."
+  jsonLd={[
+    webPageSchema({ path: PATH, name: TITLE }),
+    breadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Property Management", path: "/services/" },
+      { name: "Rental Protection", path: PATH },
+    ]),
+  ]}
+>
+  <Header />
+
+  <main>
+    <section class="section">
+      <div class="container narrow">
+        <p class="crumb"><a href="/services/">Property management</a> / Rental protection</p>
+        <h1>How Your Knoxville Rental Is Protected: Airbnb, Vrbo and Insurance</h1>
+        <p class="lead">
+          When you rent your home on Airbnb or Vrbo, you're protected in two
+          layers: what the platform provides on each booking, and your own
+          short-term rental insurance. Here's what each one covers, where the
+          gaps are, and how we help keep claims from happening in the first
+          place.
+        </p>
+      </div>
+    </section>
+
+    <section class="section bg-secondary">
+      <div class="container narrow">
+        <h2>Layer 1: What Airbnb provides</h2>
+        <p>
+          Every Airbnb booking comes with
+          <a href="https://www.airbnb.com/aircover-for-hosts" rel="noopener">AirCover for Hosts</a>.
+          Airbnb lists it as including up to $3 million in host damage
+          protection, $1 million in host liability insurance, guest identity
+          verification, background checks where the law allows, and reservation
+          screening designed to reduce the chance of disruptive parties and
+          property damage.
+        </p>
+        <p>
+          What to know: Airbnb says its host damage protection isn't insurance,
+          and it only applies during stays booked on Airbnb.
+        </p>
+
+        <h2>Layer 1: What Vrbo provides</h2>
+        <p>
+          Vrbo includes a
+          <a href="https://www.vrbo.com/l/liability-insurance" rel="noopener">$1M Liability Insurance</a>
+          program on eligible bookings, provided through Generali Global
+          Assistance, covering claims up to $1 million per property, per policy
+          year.
+        </p>
+        <p>
+          What to know: that program is liability coverage. It doesn't cover
+          damage guests cause to your home or furnishings. For that, Vrbo lets
+          hosts offer guests Property Damage Protection or require a damage
+          deposit on the listing.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container narrow">
+        <h2>Layer 2: Your own short-term rental insurance</h2>
+        <p>
+          Platform protection is a safety net, not a full policy. Many standard
+          homeowners policies limit or exclude regular short-term renting, and
+          platform protection doesn't reach stays booked directly with you.
+          That's why most owners carry their own coverage: either a home-sharing
+          endorsement on their homeowners policy or a dedicated short-term rental
+          policy.
+        </p>
+        <p>
+          A simple way to think about it: platform protection on each booking,
+          your own short-term rental policy underneath it, and a damage deposit
+          or damage-protection plan for the smaller, more frequent mishaps.
+        </p>
+        <p class="note">
+          We're not insurance agents. Confirm your coverage with a licensed
+          agent who knows short-term rentals.
+        </p>
+      </div>
+    </section>
+
+    <section class="section bg-secondary">
+      <div class="container narrow">
+        <h2>How we help prevent claims</h2>
+        <p>The best claim is the one you never have to file.</p>
+        <ul class="plain-list">
+          <li>
+            <strong>24/7 guest support</strong>, including after-hours
+            emergencies, so small problems don't become big ones.
+          </li>
+          <li>
+            <strong>Routine inspections</strong> between stays, to catch damage
+            and wear early.
+          </li>
+          <li>
+            <strong>Clear house rules</strong> on every listing, which guests
+            agree to before they book.
+          </li>
+        </ul>
+        <p>
+          See everything included in our
+          <a href="/services/">vacation rental property management</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container narrow">
+        <h2>Owner questions</h2>
+        <div class="faq">
+          {
+            faqs.map(({ q, a }) => (
+              <div class="faq-item">
+                <h3>{q}</h3>
+                <p>{a}</p>
+              </div>
+            ))
+          }
+        </div>
+        <p class="updated">
+          Platform programs change. Coverage details reflect Airbnb's and Vrbo's
+          published terms as of December 2026.
+        </p>
+        <div class="cta-actions">
+          <a href="/contact/" class="btn btn-primary">Talk to us about your property</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .bg-secondary {
+    background: var(--bg-secondary);
+  }
+  .narrow {
+    max-width: 46rem;
+  }
+  .narrow h1 {
+    font-size: clamp(2rem, 4.5vw, 2.75rem);
+    margin-bottom: 1.25rem;
+  }
+  .narrow h2 {
+    font-size: 2rem;
+    margin: 0 0 1rem;
+  }
+  .narrow h2:not(:first-child) {
+    margin-top: 2.5rem;
+  }
+  .narrow p {
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+  .narrow a:not(.btn) {
+    text-decoration: underline;
+  }
+  .lead {
+    font-size: 1.15rem;
+  }
+  .crumb {
+    font-size: 0.9rem;
+    opacity: 0.75;
+  }
+  .note,
+  .updated {
+    font-size: 0.95rem;
+    opacity: 0.8;
+  }
+  .plain-list {
+    margin: 0 0 1rem;
+    padding-left: 1.25rem;
+    display: grid;
+    gap: 0.6rem;
+    line-height: 1.6;
+  }
+  .faq {
+    display: grid;
+    gap: 1.75rem;
+    margin: 1.5rem 0 2rem;
+  }
+  .faq-item h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+  }
+  .faq-item p {
+    margin: 0;
+  }
+  .cta-actions {
+    margin-top: 2rem;
+  }
+</style>

@@ -193,6 +193,13 @@ const faqs = [
             ))
           }
         </div>
+
+        <p class="callout-link">
+          <a href="/services/rental-protection/" class="text-link"
+            >How is your home protected on each booking? Read how Airbnb, Vrbo
+            and insurance protect your rental &rarr;</a
+          >
+        </p>
       </div>
     </section>
 
@@ -292,7 +299,7 @@ const faqs = [
         <p>
           We manage vacation rentals across Knoxville, with a focus on the Old
           City, downtown and South Knoxville: walkable neighborhoods where guests
-          want to stay. See the homes we manage on our <a href="/properties/"
+          want to stay. See the homes we manage on our <a href="/properties/" class="text-link"
             >properties page</a
           >.
         </p>
@@ -396,6 +403,22 @@ const faqs = [
   .narrow p {
     line-height: 1.7;
     margin-bottom: 1rem;
+  }
+
+  .text-link {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  .text-link:hover {
+    opacity: 0.8;
+  }
+  .callout-link {
+    text-align: center;
+    margin-top: 2.5rem;
+    font-size: 1.1rem;
   }
 
   .plain-list {
