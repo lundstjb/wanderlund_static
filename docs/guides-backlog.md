@@ -18,7 +18,7 @@ reorder topics freely. Put `(next)` after a topic to make it go first.
 ## Owner guides
 
 - [x] What a short-term rental manager actually does in Knoxville, week to week (drafted 2026-12-08)
-- [ ] Knoxville short-term rental rules and permits: what owners need to know (next)
+- [x] Knoxville short-term rental rules and permits: what owners need to know (drafted 2026-12-21)
   - Check permit fees at knoxvilletn.gov before merging. The audit's $70 and $120 figures are unverified.
 - [ ] Self-managing vs hiring a manager: an honest comparison for Knoxville owners
 - [ ] Getting a Knoxville condo ready for short-term rental: furnishing and setup
